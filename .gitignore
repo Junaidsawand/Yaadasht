@@ -25,6 +25,7 @@ mobile/android/app/debug/
 mobile/android/app/release/
 mobile/android/app/profile/
 *.g.dart
+!mobile/lib/core/database/*.g.dart
 *.freezed.dart
 
 # Python
