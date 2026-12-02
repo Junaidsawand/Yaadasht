@@ -1,0 +1,137 @@
+{
+  "@@locale": "en",
+  "appName": "Yaadasht",
+  "appTagline": "Multilingual Cognitive Screening Prototype",
+  "researchDisclaimerTitle": "Research Prototype Notice",
+  "researchDisclaimerBody": "Yaadasht is an academic cognitive screening prototype. It does not diagnose Alzheimer's disease, dementia, or any medical condition. All data stays offline on this device.",
+  "onboardingWelcomeTitle": "Welcome to Yaadasht",
+  "onboardingWelcomeSubtitle": "Simple, calm cognitive screening activities designed for older adults, caregivers, and researchers.",
+  "onboardingOfflineNote": "Works 100% offline. No account or internet connection required.",
+  "chooseLanguage": "Choose Language",
+  "languageEnglish": "English",
+  "languageUrdu": "اردو (Urdu)",
+  "languageSindhi": "سنڌي (Sindhi)",
+  "continueAction": "Continue",
+  "getStarted": "Get Started",
+  "backAction": "Back",
+  "cancelAction": "Cancel",
+  "saveAction": "Save",
+  "deleteAction": "Delete",
+  "editAction": "Edit",
+  "selectAction": "Select",
+  "navDashboard": "Home",
+  "navAssessments": "Activities",
+  "navHistory": "History",
+  "navReports": "Reports",
+  "navProfiles": "Profiles",
+  "navSettings": "Settings",
+  "dashboardWelcome": "Welcome",
+  "dashboardWelcomeWithName": "Welcome, {name}",
+  "@dashboardWelcomeWithName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardSubtitle": "Offline cognitive screening workspace",
+  "activeProfileLabel": "Active Profile",
+  "noActiveProfile": "No profile selected",
+  "createOrSelectProfilePrompt": "Create or select a local profile to begin.",
+  "switchProfileAction": "Switch Profile",
+  "createProfileAction": "Create Profile",
+  "quickLanguageLabel": "Language",
+  "cardAssessmentsTitle": "Cognitive Activities",
+  "cardAssessmentsSubtitle": "4 screening domains (Memory, Attention, Executive, Visuospatial)",
+  "cardHistoryTitle": "Assessment History",
+  "cardHistorySubtitle": "Past screening sessions and records",
+  "cardProgressTitle": "Progress & Trends",
+  "cardProgressSubtitle": "Longitudinal performance insights",
+  "cardReportsTitle": "PDF Reports",
+  "cardReportsSubtitle": "Offline printable session summaries",
+  "cardProfilesTitle": "User Profiles",
+  "cardProfilesSubtitle": "Manage older adult, caregiver, and researcher profiles",
+  "cardSettingsTitle": "Settings & Privacy",
+  "cardSettingsSubtitle": "Language, text size, and offline privacy details",
+  "statusUpcoming": "Upcoming (Milestone 2–5)",
+  "statusUnavailable": "Not Yet Active",
+  "statusReady": "Active",
+  "profilesTitle": "User Profiles",
+  "profilesEmptyTitle": "No Local Profiles Yet",
+  "profilesEmptyBody": "Create a local profile to store your preferred language and future screening sessions offline.",
+  "newProfileTitle": "New Profile",
+  "editProfileTitle": "Edit Profile",
+  "profileNameLabel": "Display Name or Alias",
+  "profileNameHint": "e.g., Abdul Rehman",
+  "profileNameRequired": "Please enter a name (at least 2 characters).",
+  "profileNameTooLong": "Name must be 40 characters or fewer.",
+  "profileRoleLabel": "Profile Category",
+  "roleOlderAdult": "Older Adult",
+  "roleCaregiver": "Caregiver",
+  "roleResearcher": "Researcher",
+  "profileAgeBracketLabel": "Age Group (Optional)",
+  "ageBracketUnder60": "Under 60",
+  "ageBracket60To69": "60–69",
+  "ageBracket70To79": "70–79",
+  "ageBracket80Plus": "80+",
+  "ageBracketNotSpecified": "Prefer not to say",
+  "profileLanguageLabel": "Preferred Language",
+  "profileLargeTextLabel": "Extra Large Readable Text",
+  "profileLargeTextHint": "Increases font size for easier reading.",
+  "activeBadge": "Active",
+  "deleteProfileTitle": "Delete Profile?",
+  "deleteProfileMessage": "Are you sure you want to delete \"{name}\"? Any linked local records on this device will also be removed.",
+  "@deleteProfileMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSavedMessage": "Profile saved locally.",
+  "profileDeletedMessage": "Profile deleted.",
+  "profileSelectedMessage": "Active profile set to {name}.",
+  "@profileSelectedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assessmentsTitle": "Assessment Categories",
+  "assessmentsNotice": "Cognitive screening tasks will be unlocked in Milestones 2 and 3. Below are the four planned non-diagnostic domains.",
+  "domainMemoryTitle": "Memory",
+  "domainMemoryDesc": "Visual object recall and recognition speed.",
+  "domainAttentionTitle": "Attention",
+  "domainAttentionDesc": "Target identification and focus accuracy.",
+  "domainExecutiveTitle": "Executive Function",
+  "domainExecutiveDesc": "Sequencing and structured planning steps.",
+  "domainVisuospatialTitle": "Visuospatial Function",
+  "domainVisuospatialDesc": "Visual pattern matching and spatial arrangement.",
+  "milestone2Badge": "Planned: Milestone 2",
+  "milestone3Badge": "Planned: Milestone 3",
+  "historyTitle": "Assessment History",
+  "historyEmptyTitle": "No Completed Sessions Yet",
+  "historyEmptyBody": "Historical performance charts and session logs will become available in Milestone 4 once screening activities are active.",
+  "historySessionCount": "Recorded sessions in local database: {count}",
+  "@historySessionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTitle": "Offline Reports",
+  "reportsEmptyTitle": "PDF Reporting Coming in Milestone 5",
+  "reportsEmptyBody": "Offline multilingual PDF report generation and printing will be enabled after assessment analytics are completed.",
+  "settingsTitle": "Settings & Privacy",
+  "settingsLanguageSection": "Application Language",
+  "settingsAccessibilitySection": "Accessibility",
+  "settingsLargeTextToggle": "Large Text Mode",
+  "settingsLargeTextSubtitle": "Scales interface typography for better legibility.",
+  "settingsPrivacySection": "Offline Storage & Privacy",
+  "settingsPrivacyBody": "All profile details and future screening records are stored locally in SQLite on this device. No personal identifiers (CNIC, phone, address) are collected.",
+  "settingsRevisitOnboarding": "View Welcome & Disclaimer Again",
+  "errorGenericLoad": "Could not load local data. Please try again.",
+  "retryAction": "Retry"
+}

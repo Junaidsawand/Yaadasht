@@ -8,11 +8,15 @@
 
 ## Project Overview
 
-Yaadasht is designed primarily for older adults in Pakistan, supporting caregivers and researchers with accessible, offline-first cognitive screening activities across four domains:
-1. **Memory** (Visual object/image recall)
-2. **Attention** (Target identification & pattern recognition)
-3. **Executive Function** (Sequencing & planning tasks)
-4. **Visuospatial Function** (Visual pattern & spatial arrangement tasks)
+Yaadasht is designed primarily for older adults in Pakistan, supporting caregivers and researchers with accessible, offline-first cognitive screening activities across four planned domains:
+1. **Memory** (Milestone 2)
+2. **Attention** (Milestone 2)
+3. **Executive Function** (Milestone 3)
+4. **Visuospatial Function** (Milestone 3)
+
+### Current Milestone Status
+- **Milestone 0 (Complete):** Repository structure, environment discovery, architecture & database planning, FastAPI health scaffold.
+- **Milestone 1 (Implemented & Tested):** Offline Flutter foundation (Riverpod, GoRouter, Material 3 healthcare theme), English/Urdu/Sindhi localization with RTL layout & bundled `NotoNaskhArabic` / `NotoNastaliqUrdu` fonts, Drift SQLite schema (6 tables) with full User Profile CRUD & active profile persistence, Onboarding, Home Dashboard, Profiles, Settings, and honest upcoming placeholders for Assessments, History, and Reports.
 
 ### Supported Languages
 - **English** (`en`, LTR)
@@ -41,20 +45,21 @@ Yaadasht/
 - [Limitations](docs/LIMITATIONS.md)
 - [Development Log](docs/DEVELOPMENT_LOG.md)
 
-## Quick Start (Current Scaffold)
+## Quick Start
 
 ### Mobile (Flutter)
-```bash
+```powershell
 cd mobile
 flutter pub get
+flutter gen-l10n
 flutter analyze
 flutter test
-flutter run -d chrome   # or -d <android_emulator_id> once Android licenses are accepted
+flutter run -d chrome   # or -d <android_device_id> once Android Gradle/SDK setup completes
 ```
 
 ### Backend (FastAPI — Optional Companion)
-```bash
+```powershell
 cd backend
+python -m pytest -v
 uvicorn app.main:app --reload
-pytest
 ```

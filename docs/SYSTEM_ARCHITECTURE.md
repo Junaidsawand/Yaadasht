@@ -1,34 +1,36 @@
 # System Architecture — Yaadasht
 
-**Status:** Initial Architecture & Scaffold (December 2, 2026)
+**Status:** Milestone 1 Implemented (December 2, 2026)
 
 ## 1. Architectural Style
 Yaadasht uses an **Offline-First Local-Core Architecture** in Flutter paired with an **Optional Companion Research API** in Python/FastAPI:
 
-- **Primary Runtime (On-Device Mobile App):** All UI, localization, assessment engines, SQLite/Drift persistence, behavioral feature extraction, explainable rule-based analysis, `fl_chart` visualizations, and PDF generation run completely on the user's device with zero network dependency.
-- **Secondary Runtime (Optional Backend & Analytics Pipeline):** FastAPI + SQLAlchemy + Scikit-learn/Pandas/NumPy provide an optional local/research server for receiving anonymized session exports and running reproducible Python statistical/ML experiments.
+- **Primary Runtime (On-Device Mobile App):** All UI, localization, state management, SQLite/Drift persistence, and upcoming assessment/analytics/PDF modules execute locally on-device with zero internet dependency.
+- **Secondary Runtime (Optional Backend & Analytics Pipeline):** FastAPI + SQLAlchemy + Scikit-learn/Pandas/NumPy provide an optional companion API and Python research workspace.
 
-## 2. Mobile Application Layers (`mobile/lib/`)
+## 2. Implemented Mobile Application Layers (`mobile/lib/`)
 
 ```text
-Presentation Layer (Screens, Widgets, Theme, l10n)
-        │  watches / triggers
+Presentation Layer (app/theme.dart, features/* screens, shared/widgets/*, core/l10n/)
+        │  watches / dispatches via Riverpod
         ▼
-Application State Layer (Riverpod Providers / Notifiers)
-        │  calls
+Application State Layer (core/providers/app_providers.dart, app/router.dart)
+        │  calls repository / prefs
         ▼
-Domain & Engine Layer (Assessment Engines, Feature Extractor, Explainable Analyzer, PDF Builder)
-        │  reads / writes
-        ▼
-Data Layer (Drift ORM + SQLite DAOs + Local Preferences)
+Data & Persistence Layer (core/database/app_database.dart, tables.dart, profile_repository.dart)
 ```
 
-### Key Technical Decisions
-1. **Flutter 3.29 + Material 3 + Riverpod + GoRouter:** Provides strong typing, reactive session state, and deterministic route guards (e.g., onboarding/language check before dashboard).
-2. **Drift ORM over raw `sqflite`:** Compile-time checked SQL queries, reactive streams for history dashboards, and clean schema migrations.
-3. **Custom Sindhi (`sd`) Localization Delegate:** Verified in Flutter 3.29.3 (`C:\flutter\packages\flutter_localizations\lib\src\l10n`) that `ur` is built in while `sd` is absent. Therefore, Yaadasht will implement custom `MaterialLocalizations` and `CupertinoLocalizations` delegates for `sd` backed by RTL `TextDirection.rtl` and bundled fonts.
-4. **On-Device Analytics First:** Descriptive statistics (accuracy %, mean/median/SD reaction time, omission/commission counts, intra-session consistency, baseline delta) execute in pure Dart immediately after each session, requiring no Python server.
+### Implemented Key Decisions (Milestone 1)
+1. **State Management (`flutter_riverpod`):** Manages `LocaleController`, `LargeTextController`, `OnboardingController`, `ActiveProfileIdController`, `profilesStreamProvider`, `activeProfileProvider`, and `sessionCountProvider`. Preferences (`locale_code`, `active_profile_id`, `onboarding_done`, `large_text`) persist across app restarts via `SharedPreferences`.
+2. **Navigation (`go_router`):** Routes `/onboarding`, `/dashboard`, `/profiles`, `/profiles/new`, `/profiles/:id/edit`, `/assessments`, `/history`, `/reports`, and `/settings`, with initial location driven by persisted onboarding status and standard back-stack behavior.
+3. **Localization (`en`, `ur`, `sd`):**
+   - ARB resources in `mobile/lib/core/l10n/` (`app_en.arb`, `app_ur.arb`, `app_sd.arb`) compiled via `flutter gen-l10n` (`synthetic-package: false`).
+   - Built-in Flutter Material/Cupertino/Widgets delegates handle `en` and `ur`.
+   - Lightweight `SindhiMaterialFallbackDelegate`, `SindhiCupertinoFallbackDelegate`, and `SindhiWidgetsFallbackDelegate` in `locale_support.dart` delegate Sindhi (`sd`) Material/Cupertino strings to `ur` RTL defaults while keeping `Locale('sd')` active for `AppLocalizations` and wrapping `MaterialApp.router` with explicit `Directionality`.
+   - Bundled offline fonts in `mobile/assets/fonts/` (`NotoNaskhArabic.ttf`, `NotoNastaliqUrdu.ttf`); `NotoNaskhArabic` is applied across RTL UI text (`height: 1.55`) for readability by older adults.
+4. **Design System (`app/theme.dart`):** Material 3 calm healthcare palette (`#0F6B66` primary, `#F6F8F7` background), `56dp` minimum button heights, clear status pills separating active features from upcoming Milestone 2–5 features, and optional Large Text scaling (`1.12x`).
+5. **Android Build Environment Note:** Gradle `8.10.2` failed under bundled Java `25.0.3`; Flutter was pointed to local JDK `21.0.12` via `flutter config --jdk-dir`, and `mobile/android/gradle.properties` was tuned to `-Xmx2G -XX:MaxMetaspaceSize=512m -Djava.net.preferIPv4Stack=true`.
 
 ## 3. Companion Backend & Analytics (`backend/`, `analytics/`)
-- **FastAPI (`backend/app/`)**: Currently scaffolded with `GET /api/v1/health`. Future endpoints will accept anonymized session feature payloads for research aggregation.
-- **Analytics (`analytics/`)**: Isolated Python workspace for exploring genuinely sourced, publicly licensed cognitive/reaction-time reference datasets (if suitable data is verified) using Pandas, NumPy, and Scikit-learn.
+- **FastAPI (`backend/app/`)**: Scaffolded with `GET /api/v1/health`.
+- **Analytics (`analytics/`)**: Workspace reserved for Phase 4 dataset auditing and feature/ML evaluation.
