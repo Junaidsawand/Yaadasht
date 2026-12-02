@@ -120,11 +120,11 @@ class HomeDashboardScreen extends ConsumerWidget {
                   const SizedBox(height: 12),
                   YaadashtNavCard(
                     icon: Icons.insights_rounded,
-                    title: l10n.cardProgressTitle,
-                    subtitle: l10n.cardProgressSubtitle,
-                    statusLabel: l10n.statusUpcoming,
-                    isUpcoming: true,
-                    onTap: () => context.push('/history'),
+                    title: l10n.analyticsDashboardTitle,
+                    subtitle: l10n.cardProgressActiveSubtitle,
+                    statusLabel: l10n.statusReady,
+                    isUpcoming: false,
+                    onTap: () => context.push('/analytics'),
                   ),
                   const SizedBox(height: 12),
                   YaadashtNavCard(

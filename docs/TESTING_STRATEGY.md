@@ -1,6 +1,6 @@
 # Testing Strategy — Yaadasht
 
-**Status:** Milestone 4.2 Frozen & Automated Test Suite Passing (`68/68` Flutter tests; `0` analyzer issues)
+**Status:** Milestone 5.0 Automated Test Suite Passing (`68/68` Flutter tests; `0` analyzer issues)
 
 ## 1. Testing Pyramid
 

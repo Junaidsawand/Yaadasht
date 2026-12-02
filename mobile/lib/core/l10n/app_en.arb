@@ -377,5 +377,36 @@
       }
     }
   },
-  "analyticsNoComparableBaseline": "No prior comparable baseline yet"
+  "analyticsNoComparableBaseline": "No prior comparable baseline yet",
+  "analyticsDashboardTitle": "Profile Analytics",
+  "analyticsDashboardSubtitle": "Descriptive overview of offline screening sessions",
+  "analyticsSectionOverview": "Assessment Overview",
+  "analyticsTotalRecorded": "Total Recorded",
+  "analyticsValidCompletedLabel": "Valid Completed",
+  "analyticsIncompleteBlockedLabel": "Incomplete / Blocked",
+  "analyticsCoveredActivitiesLabel": "Activities Covered",
+  "analyticsSectionActivities": "Activity Performance Overview",
+  "analyticsSectionRecent": "Recent Assessment Activity",
+  "analyticsSectionProgress": "Progress & Comparability",
+  "analyticsViewDetailedHistory": "View Detailed Assessment History",
+  "analyticsNoCompletedDesc": "Complete at least one screening activity to view domain, activity, and progress summaries.",
+  "analyticsNoProgressYet": "Complete two comparable sessions of the same activity to view longitudinal comparisons.",
+  "analyticsCoveredLabel": "Covered: {items}",
+  "@analyticsCoveredLabel": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "analyticsMissingLabel": "Not yet covered: {items}",
+  "@analyticsMissingLabel": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "analyticsWarningsPresent": "Quality / context notes present",
+  "cardProgressActiveSubtitle": "Profile summary, domain coverage, and comparability overview"
 }

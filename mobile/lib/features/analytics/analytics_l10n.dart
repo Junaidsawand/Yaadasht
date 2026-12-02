@@ -1,5 +1,6 @@
 import '../../core/l10n/app_localizations.dart';
 import '../assessments/shared/assessment_l10n_helper.dart';
+import '../assessments/shared/assessment_models.dart';
 import 'analysis_result_model.dart';
 
 /// Resolves language-independent M4 ExplanationItems into localized en/ur/sd text
@@ -217,5 +218,86 @@ abstract final class AnalyticsL10n {
       default:
         return item.templateKey;
     }
+  }
+
+  /// Formats local date-time timestamp isolated with Unicode LRI/PDI markers.
+  static String formatSessionTimestamp(int epochMs) {
+    final dt = DateTime.fromMillisecondsSinceEpoch(epochMs).toLocal();
+    String two(int v) => v.toString().padLeft(2, '0');
+    return '\u2066${dt.year}-${two(dt.month)}-${two(dt.day)} ${two(dt.hour)}:${two(dt.minute)}\u2069';
+  }
+
+  /// Formats an eligible [MetricObservation] or explicitly explains a withheld/unavailable state.
+  static String formatMetricObservation(
+    AppLocalizations l10n,
+    MetricObservation? obs, {
+    bool isDurationSeconds = false,
+  }) {
+    if (obs == null || !obs.isAvailable || obs.value == null) {
+      final code = obs?.eligibility.reasonCode;
+      if (obs != null &&
+          (obs.metricId == 'session.mean_rt_ms' ||
+              obs.metricId == 'session.median_rt_ms') &&
+          code == AnalyticsConstants.eligNoValidRt) {
+        return l10n.metricsNotAvailableRt;
+      }
+      return code != null
+          ? '${l10n.analyticsMetricWithheld} ($code)'
+          : l10n.analyticsMetricWithheld;
+    }
+
+    final val = obs.value!;
+    if (isDurationSeconds) {
+      return l10n.secondsUnit(formatIsoNum(val / 1000.0));
+    }
+    if (obs.unit == 'ms') {
+      return l10n.millisecondsUnit(formatIsoNum(val, decimals: 0));
+    }
+    if (obs.unit == '%') {
+      return '${formatIsoNum(val)}%';
+    }
+    if (obs.unit == 'trials') {
+      return formatIsoInt(val);
+    }
+    if (obs.metricId == 'session.response_consistency_index') {
+      return '${formatIsoNum(val)} / 100';
+    }
+    return formatIsoNum(val);
+  }
+
+  /// Extracts labeled key exploratory/partial activity metrics from [session].
+  static List<({String label, String value, bool isExploratory})>
+  activityHighlightMetrics(AppLocalizations l10n, SessionAnalytics session) {
+    final act = session.activityAnalytics;
+    if (act == null) return const [];
+    final out = <({String label, String value, bool isExploratory})>[];
+
+    void addMetric(String id) {
+      final obs = act.metrics[id];
+      if (obs == null) return;
+      out.add((
+        label: metricLabel(l10n, id),
+        value: formatMetricObservation(l10n, obs),
+        isExploratory: obs.isExploratory,
+      ));
+    }
+
+    switch (session.activityCode) {
+      case ActivityCodes.memoryObjectRecall:
+        addMetric('mem_recall.mean_partial_recall_pct');
+      case ActivityCodes.attentionTargetScan:
+        addMetric('att_scan.mean_partial_hit_pct');
+      case ActivityCodes.executiveCueSwitch:
+        addMetric('exec_switch.switch_cost_rt_ms');
+      case ActivityCodes.executiveStepSequencing:
+        addMetric('exec_seq.positional_match_pct');
+        addMetric('exec_seq.first_response_latency_ms');
+      case ActivityCodes.visuospatialPatternMatrix:
+        addMetric('vis_matrix.jaccard_overlap_pct');
+      case ActivityCodes.visuospatialMentalRotation:
+        addMetric('vis_rot.mirror_error_count');
+        addMetric('vis_rot.disparity_delta_ms');
+    }
+    return out;
   }
 }

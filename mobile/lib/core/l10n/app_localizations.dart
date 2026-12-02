@@ -1704,6 +1704,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No prior comparable baseline yet'**
   String get analyticsNoComparableBaseline;
+
+  /// No description provided for @analyticsDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Analytics'**
+  String get analyticsDashboardTitle;
+
+  /// No description provided for @analyticsDashboardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Descriptive overview of offline screening sessions'**
+  String get analyticsDashboardSubtitle;
+
+  /// No description provided for @analyticsSectionOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment Overview'**
+  String get analyticsSectionOverview;
+
+  /// No description provided for @analyticsTotalRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Recorded'**
+  String get analyticsTotalRecorded;
+
+  /// No description provided for @analyticsValidCompletedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid Completed'**
+  String get analyticsValidCompletedLabel;
+
+  /// No description provided for @analyticsIncompleteBlockedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete / Blocked'**
+  String get analyticsIncompleteBlockedLabel;
+
+  /// No description provided for @analyticsCoveredActivitiesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities Covered'**
+  String get analyticsCoveredActivitiesLabel;
+
+  /// No description provided for @analyticsSectionActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Performance Overview'**
+  String get analyticsSectionActivities;
+
+  /// No description provided for @analyticsSectionRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Assessment Activity'**
+  String get analyticsSectionRecent;
+
+  /// No description provided for @analyticsSectionProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress & Comparability'**
+  String get analyticsSectionProgress;
+
+  /// No description provided for @analyticsViewDetailedHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View Detailed Assessment History'**
+  String get analyticsViewDetailedHistory;
+
+  /// No description provided for @analyticsNoCompletedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete at least one screening activity to view domain, activity, and progress summaries.'**
+  String get analyticsNoCompletedDesc;
+
+  /// No description provided for @analyticsNoProgressYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete two comparable sessions of the same activity to view longitudinal comparisons.'**
+  String get analyticsNoProgressYet;
+
+  /// No description provided for @analyticsCoveredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Covered: {items}'**
+  String analyticsCoveredLabel(String items);
+
+  /// No description provided for @analyticsMissingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet covered: {items}'**
+  String analyticsMissingLabel(String items);
+
+  /// No description provided for @analyticsWarningsPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality / context notes present'**
+  String get analyticsWarningsPresent;
+
+  /// No description provided for @cardProgressActiveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile summary, domain coverage, and comparability overview'**
+  String get cardProgressActiveSubtitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

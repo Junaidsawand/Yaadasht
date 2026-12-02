@@ -11,7 +11,7 @@ Yaadasht uses an **Offline-First Local-Core Architecture** in Flutter paired wit
 ## 2. Implemented Mobile Application Layers (`mobile/lib/`)
 
 ```text
-Presentation Layer (app/theme.dart, onboarding, profile, dashboard, assessments/{shared,memory,attention,executive,visuospatial}, settings)
+Presentation Layer (app/theme.dart, onboarding, profile, dashboard, history, analytics/analytics_dashboard_screen.dart, assessments/{shared,memory,attention,executive,visuospatial}, settings)
         │  watches / dispatches via Riverpod
         ▼
 Application State & Session Layer (core/providers/app_providers.dart, assessment_session_controller.dart, app/router.dart)

@@ -267,5 +267,22 @@
   "analyticsIncompleteCountNote": "مقامی ریکارڈ میں نامکمل یا مسدود سیشنز: {count}",
   "analyticsStartFirstActivity": "سرگرمیوں پر جائیں",
   "analyticsValidCompletedCount": "{total} ریکارڈ شدہ سیشنز میں سے {valid} معتبر مکمل",
-  "analyticsNoComparableBaseline": "ابھی تک کوئی سابقہ تقابلی بنیادی سیشن موجود نہیں"
+  "analyticsNoComparableBaseline": "ابھی تک کوئی سابقہ تقابلی بنیادی سیشن موجود نہیں",
+  "analyticsDashboardTitle": "پروفائل تجزیات",
+  "analyticsDashboardSubtitle": "آف لائن اسکریننگ سیشنز کا وضاحتی خلاصہ",
+  "analyticsSectionOverview": "اسکریننگ کا مجموعی جائزہ",
+  "analyticsTotalRecorded": "کل ریکارڈ شدہ",
+  "analyticsValidCompletedLabel": "معتبر مکمل",
+  "analyticsIncompleteBlockedLabel": "نامکمل / مسدود",
+  "analyticsCoveredActivitiesLabel": "شامل سرگرمیاں",
+  "analyticsSectionActivities": "سرگرمیوں کی کارکردگی کا خلاصہ",
+  "analyticsSectionRecent": "حالیہ سیشن سرگرمی",
+  "analyticsSectionProgress": "پیش رفت اور تقابلی حالت",
+  "analyticsViewDetailedHistory": "تفصیلی سیشن تاریخ دیکھیں",
+  "analyticsNoCompletedDesc": "ڈومین، سرگرمی اور پیش رفت کا خلاصہ دیکھنے کے لیے کم از کم ایک سرگرمی مکمل کریں۔",
+  "analyticsNoProgressYet": "دو تقابلی سیشن مکمل کرنے کے بعد وقت کے ساتھ تبدیلی کا موازنہ یہاں ظاہر ہوگا۔",
+  "analyticsCoveredLabel": "شامل: {items}",
+  "analyticsMissingLabel": "ابھی شامل نہیں: {items}",
+  "analyticsWarningsPresent": "معیار / وضاحتی نوٹس موجود ہیں",
+  "cardProgressActiveSubtitle": "پروفائل خلاصہ، ڈومین احاطہ اور تقابلی جائزہ"
 }

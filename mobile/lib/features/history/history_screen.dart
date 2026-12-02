@@ -353,84 +353,6 @@ class _SessionHistoryCard extends StatelessWidget {
   final SessionAnalytics session;
   final List<LongitudinalComparison> comparisons;
 
-  String _formatTimestamp(int epochMs) {
-    final dt = DateTime.fromMillisecondsSinceEpoch(epochMs).toLocal();
-    String two(int v) => v.toString().padLeft(2, '0');
-    return '\u2066${dt.year}-${two(dt.month)}-${two(dt.day)} ${two(dt.hour)}:${two(dt.minute)}\u2069';
-  }
-
-  String _formatMetricValue(
-    AppLocalizations l10n,
-    MetricObservation? obs, {
-    bool isDurationSeconds = false,
-  }) {
-    if (obs == null || !obs.isAvailable || obs.value == null) {
-      final code = obs?.eligibility.reasonCode;
-      if (obs != null &&
-          (obs.metricId == 'session.mean_rt_ms' ||
-              obs.metricId == 'session.median_rt_ms') &&
-          code == AnalyticsConstants.eligNoValidRt) {
-        return l10n.metricsNotAvailableRt;
-      }
-      return code != null
-          ? '${l10n.analyticsMetricWithheld} ($code)'
-          : l10n.analyticsMetricWithheld;
-    }
-
-    final val = obs.value!;
-    if (isDurationSeconds) {
-      return l10n.secondsUnit(AnalyticsL10n.formatIsoNum(val / 1000.0));
-    }
-    if (obs.unit == 'ms') {
-      return l10n.millisecondsUnit(AnalyticsL10n.formatIsoNum(val, decimals: 0));
-    }
-    if (obs.unit == '%') {
-      return '${AnalyticsL10n.formatIsoNum(val)}%';
-    }
-    if (obs.unit == 'trials') {
-      return AnalyticsL10n.formatIsoInt(val);
-    }
-    if (obs.metricId == 'session.response_consistency_index') {
-      return '${AnalyticsL10n.formatIsoNum(val)} / 100';
-    }
-    return AnalyticsL10n.formatIsoNum(val);
-  }
-
-  List<(String label, String value)> _activitySpecificRows(
-    AppLocalizations l10n,
-  ) {
-    final act = session.activityAnalytics;
-    if (act == null) return const [];
-    final rows = <(String, String)>[];
-
-    void addMetric(String id) {
-      final obs = act.metrics[id];
-      if (obs == null) return;
-      rows.add((
-        AnalyticsL10n.metricLabel(l10n, id),
-        _formatMetricValue(l10n, obs),
-      ));
-    }
-
-    switch (session.activityCode) {
-      case 'memory_object_recall':
-        addMetric('mem_recall.mean_partial_recall_pct');
-      case 'attention_target_scan':
-        addMetric('att_scan.mean_partial_hit_pct');
-      case 'executive_cue_switch':
-        addMetric('exec_switch.switch_cost_rt_ms');
-      case 'executive_step_sequencing':
-        addMetric('exec_seq.positional_match_pct');
-        addMetric('exec_seq.first_response_latency_ms');
-      case 'visuospatial_pattern_matrix':
-        addMetric('vis_matrix.jaccard_overlap_pct');
-      case 'visuospatial_mental_rotation':
-        addMetric('vis_rot.mirror_error_count');
-        addMetric('vis_rot.disparity_delta_ms');
-    }
-    return rows;
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -477,7 +399,9 @@ class _SessionHistoryCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        _formatTimestamp(session.startedAtEpochMs),
+                        AnalyticsL10n.formatSessionTimestamp(
+                          session.startedAtEpochMs,
+                        ),
                         style: theme.textTheme.bodyMedium,
                       ),
                     ],
@@ -528,26 +452,29 @@ class _SessionHistoryCard extends StatelessWidget {
             const Divider(height: 1),
             _HistoryMetricRow(
               label: l10n.metricAccuracy,
-              value: _formatMetricValue(l10n, accObs),
+              value: AnalyticsL10n.formatMetricObservation(l10n, accObs),
             ),
             _HistoryMetricRow(
               label: l10n.metricMedianRt,
-              value: _formatMetricValue(l10n, medRtObs),
+              value: AnalyticsL10n.formatMetricObservation(l10n, medRtObs),
             ),
             _HistoryMetricRow(
               label: l10n.metricConsistency,
-              value: _formatMetricValue(l10n, consObs),
+              value: AnalyticsL10n.formatMetricObservation(l10n, consObs),
             ),
             _HistoryMetricRow(
               label: l10n.metricDuration,
-              value: _formatMetricValue(
+              value: AnalyticsL10n.formatMetricObservation(
                 l10n,
                 durObs,
                 isDurationSeconds: true,
               ),
             ),
-            for (final pair in _activitySpecificRows(l10n))
-              _HistoryMetricRow(label: pair.$1, value: pair.$2),
+            for (final item in AnalyticsL10n.activityHighlightMetrics(
+              l10n,
+              session,
+            ))
+              _HistoryMetricRow(label: item.label, value: item.value),
             if (hasOnlyNoBaselineCmp) ...[
               const SizedBox(height: 6),
               Text(

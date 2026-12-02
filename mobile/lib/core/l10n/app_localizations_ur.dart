@@ -893,4 +893,59 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get analyticsNoComparableBaseline => 'ابھی تک کوئی سابقہ تقابلی بنیادی سیشن موجود نہیں';
+
+  @override
+  String get analyticsDashboardTitle => 'پروفائل تجزیات';
+
+  @override
+  String get analyticsDashboardSubtitle => 'آف لائن اسکریننگ سیشنز کا وضاحتی خلاصہ';
+
+  @override
+  String get analyticsSectionOverview => 'اسکریننگ کا مجموعی جائزہ';
+
+  @override
+  String get analyticsTotalRecorded => 'کل ریکارڈ شدہ';
+
+  @override
+  String get analyticsValidCompletedLabel => 'معتبر مکمل';
+
+  @override
+  String get analyticsIncompleteBlockedLabel => 'نامکمل / مسدود';
+
+  @override
+  String get analyticsCoveredActivitiesLabel => 'شامل سرگرمیاں';
+
+  @override
+  String get analyticsSectionActivities => 'سرگرمیوں کی کارکردگی کا خلاصہ';
+
+  @override
+  String get analyticsSectionRecent => 'حالیہ سیشن سرگرمی';
+
+  @override
+  String get analyticsSectionProgress => 'پیش رفت اور تقابلی حالت';
+
+  @override
+  String get analyticsViewDetailedHistory => 'تفصیلی سیشن تاریخ دیکھیں';
+
+  @override
+  String get analyticsNoCompletedDesc => 'ڈومین، سرگرمی اور پیش رفت کا خلاصہ دیکھنے کے لیے کم از کم ایک سرگرمی مکمل کریں۔';
+
+  @override
+  String get analyticsNoProgressYet => 'دو تقابلی سیشن مکمل کرنے کے بعد وقت کے ساتھ تبدیلی کا موازنہ یہاں ظاہر ہوگا۔';
+
+  @override
+  String analyticsCoveredLabel(String items) {
+    return 'شامل: $items';
+  }
+
+  @override
+  String analyticsMissingLabel(String items) {
+    return 'ابھی شامل نہیں: $items';
+  }
+
+  @override
+  String get analyticsWarningsPresent => 'معیار / وضاحتی نوٹس موجود ہیں';
+
+  @override
+  String get cardProgressActiveSubtitle => 'پروفائل خلاصہ، ڈومین احاطہ اور تقابلی جائزہ';
 }

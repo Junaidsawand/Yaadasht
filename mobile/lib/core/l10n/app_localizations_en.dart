@@ -893,4 +893,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get analyticsNoComparableBaseline => 'No prior comparable baseline yet';
+
+  @override
+  String get analyticsDashboardTitle => 'Profile Analytics';
+
+  @override
+  String get analyticsDashboardSubtitle => 'Descriptive overview of offline screening sessions';
+
+  @override
+  String get analyticsSectionOverview => 'Assessment Overview';
+
+  @override
+  String get analyticsTotalRecorded => 'Total Recorded';
+
+  @override
+  String get analyticsValidCompletedLabel => 'Valid Completed';
+
+  @override
+  String get analyticsIncompleteBlockedLabel => 'Incomplete / Blocked';
+
+  @override
+  String get analyticsCoveredActivitiesLabel => 'Activities Covered';
+
+  @override
+  String get analyticsSectionActivities => 'Activity Performance Overview';
+
+  @override
+  String get analyticsSectionRecent => 'Recent Assessment Activity';
+
+  @override
+  String get analyticsSectionProgress => 'Progress & Comparability';
+
+  @override
+  String get analyticsViewDetailedHistory => 'View Detailed Assessment History';
+
+  @override
+  String get analyticsNoCompletedDesc => 'Complete at least one screening activity to view domain, activity, and progress summaries.';
+
+  @override
+  String get analyticsNoProgressYet => 'Complete two comparable sessions of the same activity to view longitudinal comparisons.';
+
+  @override
+  String analyticsCoveredLabel(String items) {
+    return 'Covered: $items';
+  }
+
+  @override
+  String analyticsMissingLabel(String items) {
+    return 'Not yet covered: $items';
+  }
+
+  @override
+  String get analyticsWarningsPresent => 'Quality / context notes present';
+
+  @override
+  String get cardProgressActiveSubtitle => 'Profile summary, domain coverage, and comparability overview';
 }

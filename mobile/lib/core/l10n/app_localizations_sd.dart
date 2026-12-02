@@ -893,4 +893,59 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get analyticsNoComparableBaseline => 'اڃا تائين ڪو به اڳوڻو تقابلي بنيادي سيشن موجود ناهي';
+
+  @override
+  String get analyticsDashboardTitle => 'پروفائيل تجزيا';
+
+  @override
+  String get analyticsDashboardSubtitle => 'آف لائين اسڪريننگ سيشنن جو وضاحتي خلاصو';
+
+  @override
+  String get analyticsSectionOverview => 'اسڪريننگ جو مجموعي جائزو';
+
+  @override
+  String get analyticsTotalRecorded => 'ڪل رڪارڊ ٿيل';
+
+  @override
+  String get analyticsValidCompletedLabel => 'معتبر مڪمل';
+
+  @override
+  String get analyticsIncompleteBlockedLabel => 'اڻپورو / رڪاوٽ';
+
+  @override
+  String get analyticsCoveredActivitiesLabel => 'شامل سرگرميون';
+
+  @override
+  String get analyticsSectionActivities => 'سرگرمين جي ڪارڪردگي جو خلاصو';
+
+  @override
+  String get analyticsSectionRecent => 'تازي سيشن سرگرمي';
+
+  @override
+  String get analyticsSectionProgress => 'اڳڀرائي ۽ تقابلي حالت';
+
+  @override
+  String get analyticsViewDetailedHistory => 'تفصيلي سيشن تاريخ ڏسو';
+
+  @override
+  String get analyticsNoCompletedDesc => 'ڊومين، سرگرمي ۽ اڳڀرائي جو خلاصو ڏسڻ لاءِ گهٽ ۾ گهٽ هڪ سرگرمي مڪمل ڪريو.';
+
+  @override
+  String get analyticsNoProgressYet => 'هڪ ئي سرگرمي جا ٻه تقابلي سيشن مڪمل ڪرڻ کان پوءِ وقت سان فرق هتي ظاهر ٿيندو.';
+
+  @override
+  String analyticsCoveredLabel(String items) {
+    return 'شامل: $items';
+  }
+
+  @override
+  String analyticsMissingLabel(String items) {
+    return 'اڃا شامل ناهي: $items';
+  }
+
+  @override
+  String get analyticsWarningsPresent => 'معيار / وضاحتي نوٽ موجود آهن';
+
+  @override
+  String get cardProgressActiveSubtitle => 'پروفائيل خلاصو، ڊومين احاطو ۽ تقابلي جائزو';
 }

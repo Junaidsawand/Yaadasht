@@ -140,11 +140,28 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Tap Assessment History card on Dashboard (scroll into view on 360x640).
-        final historyCardIcon = find.byIcon(Icons.history_rounded);
-        await tester.ensureVisible(historyCardIcon);
+        // Navigate first to Profile Analytics Dashboard (/analytics), then link through to History (/history).
+        final analyticsCardIcon = find.byIcon(Icons.insights_rounded);
+        await tester.ensureVisible(analyticsCardIcon);
         await tester.pumpAndSettle();
-        await tester.tap(historyCardIcon);
+        await tester.tap(analyticsCardIcon);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Tariq $code'), findsOneWidget);
+        if (code == 'en') {
+          expect(find.text('Profile Analytics'), findsOneWidget);
+          expect(find.text('Assessment Overview'), findsOneWidget);
+          expect(find.text('Domain Overview'), findsOneWidget);
+          expect(find.text('Activity Performance Overview'), findsOneWidget);
+          expect(find.text('Recent Assessment Activity'), findsOneWidget);
+          expect(find.text('Progress & Comparability'), findsOneWidget);
+        }
+
+        // Follow the Recent Assessment Activity link into Detailed History.
+        final viewHistoryIcon = find.byIcon(Icons.history_rounded);
+        await tester.ensureVisible(viewHistoryIcon);
+        await tester.pumpAndSettle();
+        await tester.tap(viewHistoryIcon);
         await tester.pumpAndSettle();
 
         // Verifies Domain Overview, Session cards, and Expandable Explanations render without overflow.

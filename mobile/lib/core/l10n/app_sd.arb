@@ -267,5 +267,22 @@
   "analyticsIncompleteCountNote": "مقامي ريڪارڊ ۾ اڻپورا يا رڪاوٽ وارا سيشن: {count}",
   "analyticsStartFirstActivity": "سرگرمين ڏانهن وڃو",
   "analyticsValidCompletedCount": "{total} رڪارڊ ٿيل سيشنن مان {valid} معتبر مڪمل",
-  "analyticsNoComparableBaseline": "اڃا تائين ڪو به اڳوڻو تقابلي بنيادي سيشن موجود ناهي"
+  "analyticsNoComparableBaseline": "اڃا تائين ڪو به اڳوڻو تقابلي بنيادي سيشن موجود ناهي",
+  "analyticsDashboardTitle": "پروفائيل تجزيا",
+  "analyticsDashboardSubtitle": "آف لائين اسڪريننگ سيشنن جو وضاحتي خلاصو",
+  "analyticsSectionOverview": "اسڪريننگ جو مجموعي جائزو",
+  "analyticsTotalRecorded": "ڪل رڪارڊ ٿيل",
+  "analyticsValidCompletedLabel": "معتبر مڪمل",
+  "analyticsIncompleteBlockedLabel": "اڻپورو / رڪاوٽ",
+  "analyticsCoveredActivitiesLabel": "شامل سرگرميون",
+  "analyticsSectionActivities": "سرگرمين جي ڪارڪردگي جو خلاصو",
+  "analyticsSectionRecent": "تازي سيشن سرگرمي",
+  "analyticsSectionProgress": "اڳڀرائي ۽ تقابلي حالت",
+  "analyticsViewDetailedHistory": "تفصيلي سيشن تاريخ ڏسو",
+  "analyticsNoCompletedDesc": "ڊومين، سرگرمي ۽ اڳڀرائي جو خلاصو ڏسڻ لاءِ گهٽ ۾ گهٽ هڪ سرگرمي مڪمل ڪريو.",
+  "analyticsNoProgressYet": "هڪ ئي سرگرمي جا ٻه تقابلي سيشن مڪمل ڪرڻ کان پوءِ وقت سان فرق هتي ظاهر ٿيندو.",
+  "analyticsCoveredLabel": "شامل: {items}",
+  "analyticsMissingLabel": "اڃا شامل ناهي: {items}",
+  "analyticsWarningsPresent": "معيار / وضاحتي نوٽ موجود آهن",
+  "cardProgressActiveSubtitle": "پروفائيل خلاصو، ڊومين احاطو ۽ تقابلي جائزو"
 }
