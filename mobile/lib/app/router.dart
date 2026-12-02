@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/providers/app_providers.dart';
 import '../features/assessments/shared/assessment_categories_screen.dart';
+import '../features/assessments/shared/assessment_runner_screen.dart';
 import '../features/dashboard/home_dashboard_screen.dart';
 import '../features/history/history_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
@@ -42,6 +43,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/assessments',
         builder: (context, state) => const AssessmentCategoriesScreen(),
+      ),
+      GoRoute(
+        path: '/assessments/run/:activityCode',
+        builder:
+            (context, state) => AssessmentRunnerScreen(
+              activityCode: state.pathParameters['activityCode'],
+            ),
+      ),
+      GoRoute(
+        path: '/assessments/resume/:sessionId',
+        builder:
+            (context, state) => AssessmentRunnerScreen(
+              resumeSessionId: state.pathParameters['sessionId'],
+            ),
       ),
       GoRoute(
         path: '/history',

@@ -333,4 +333,259 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get retryAction => 'ٻيهر ڪوشش ڪريو';
+
+  @override
+  String get assessmentsActiveNotice => 'يادگيري ۽ ڌيان جون سرگرميون هاڻي آف لائن فعال آهن. انتظامي ۽ بصري-مکاني شعبا مرحلي ۳ ۾ شامل ٿيندا.';
+
+  @override
+  String get profileRequiredNotice => 'سرگرمي شروع ڪرڻ کان اڳ مهرباني ڪري پروفائل ٺاهيو يا چونڊيو.';
+
+  @override
+  String get startActivityAction => 'سرگرمي شروع ڪريو';
+
+  @override
+  String get resumeSessionBannerTitle => 'اڻپوري سرگرمي موجود آهي';
+
+  @override
+  String resumeSessionBannerBody(String activity, int completed, int total) {
+    return 'توهان جو $activity سيشن اڻپورو آهي ($total مان $completed مرحلا محفوظ آهن). اتي ئي کان جاري رکو يا نئون شروع ڪريو.';
+  }
+
+  @override
+  String get resumeAction => 'جاري رکو';
+
+  @override
+  String get discardAction => 'نئون شروع ڪريو';
+
+  @override
+  String get caregiverAssistedLabel => 'سار سنڀال ڪندڙ هن سيشن ۾ مدد ڪئي';
+
+  @override
+  String get activityMemoryRecallTitle => 'روزمره شين جي يادگيري';
+
+  @override
+  String get activityMemoryRecallDesc => 'روزمره شين کي غور سان ڏسو، پوءِ ڏٺل شيون چونڊيو.';
+
+  @override
+  String get activityMemoryRecallInst => 'اسڪرين تي ڏيکاريل شين کي غور سان ڏسو. ٿوري وقفي کان پوءِ ساڳيون شيون چونڊي تصديق دٻايو.';
+
+  @override
+  String get activityMemoryPairTitle => 'بصري جوڙن جي سڃاڻپ';
+
+  @override
+  String get activityMemoryPairDesc => 'ڪارڊ الٽڻ کان اڳ هر شيءِ جي جڳهه ياد رکو.';
+
+  @override
+  String get activityMemoryPairInst => 'بورڊ تي هر شيءِ جي جڳهه ياد رکو. ڪارڊ الٽڻ کان پوءِ پڇيل شيءِ جي جڳهه تي ٽيپ ڪريو.';
+
+  @override
+  String get activityAttentionScanTitle => 'گھربل نشان جي سڃاڻپ';
+
+  @override
+  String get activityAttentionScanDesc => 'گرڊ ۾ مٿي ڏيکاريل سڀ هڪجهڙا نشان ڳولهيو.';
+
+  @override
+  String get activityAttentionScanInst => 'مٿي ڏيکاريل نشان ڏسو. گرڊ ۾ هر هڪجهڙي نشان تي ٽيپ ڪريو ۽ تصديق دٻايو.';
+
+  @override
+  String get activityAttentionRuleTitle => 'اصول تي ٻڌل انگ ۽ علامت جاچ';
+
+  @override
+  String get activityAttentionRuleDesc => 'فيصلو ڪريو ته ڏيکاريل انگ يا جوڙو اصول مطابق آهي يا نه.';
+
+  @override
+  String get activityAttentionRuleInst => 'هر مرحلي جي مٿان ڏنل اصول پڙهو. جيڪڏهن اصول پورو ٿئي ته \'صحيح\' نه ته \'مختلف\' دٻايو.';
+
+  @override
+  String get objectCup => 'پيالو';
+
+  @override
+  String get objectKey => 'چاٻي';
+
+  @override
+  String get objectBook => 'ڪتاب';
+
+  @override
+  String get objectLamp => 'ڏيئو';
+
+  @override
+  String get objectClock => 'گھڙيال';
+
+  @override
+  String get objectApple => 'صوف';
+
+  @override
+  String get objectSpoon => 'چمچو';
+
+  @override
+  String get objectUmbrella => 'ڇٽي';
+
+  @override
+  String get practiceBannerTitle => 'بغير اسڪور مشق';
+
+  @override
+  String get practiceMemoryRecallPrompt => 'مشق: هن شيءِ کي ياد رکو، پوءِ ايندڙ مرحلي ۾ ان کي چونڊيو.';
+
+  @override
+  String get practiceMemoryPairPrompt => 'مشق: ياد رکو ته پيالو ڪهڙي ڪارڊ ۾ آهي، پوءِ ان جي جڳهه تي ٽيپ ڪريو.';
+
+  @override
+  String get practiceAttentionScanPrompt => 'مشق: هيٺ تاري جي نشان تي ٽيپ ڪريو، پوءِ تصديق دٻايو.';
+
+  @override
+  String get practiceAttentionRuleTitle => 'اصول سمجهڻ جي جاچ';
+
+  @override
+  String get practiceAttentionRulePrompt1 => 'جاچ ۱ از ۲ — اصول: جيڪڏهن انگ 5 هجي ته \'صحيح\' دٻايو.';
+
+  @override
+  String get practiceAttentionRulePrompt2 => 'جاچ ۲ از ۲ — اصول: جيڪڏهن ٻئي انگ ساڳيا هجن ته \'صحيح\' دٻايو.';
+
+  @override
+  String get practiceCorrectFeedback => 'شاباس! هاڻي توهان سرگرمي شروع ڪري سگهو ٿا.';
+
+  @override
+  String get practiceTryAgainFeedback => 'ڪا ڳالهه ناهي، هي مشقي مرحلو ٻيهر ڪوشش ڪريو.';
+
+  @override
+  String get beginScoredTrialsAction => 'سرگرمي شروع ڪريو';
+
+  @override
+  String trialProgressLabel(int current, int total) {
+    return 'مرحلو $current از $total';
+  }
+
+  @override
+  String get pauseAction => 'وقفو';
+
+  @override
+  String get exitAction => 'ٻاهر نڪرو';
+
+  @override
+  String get pausedOverlayTitle => 'سرگرمي عارضي طور روڪيل آهي';
+
+  @override
+  String get pausedOverlayBody => 'آرام سان وقت وٺو. ٻيهر شروع ڪرڻ تي هي مرحلو نئين سر شروع ٿيندو.';
+
+  @override
+  String get abandonDialogTitle => 'سرگرمي ڇڏي ڏيو؟';
+
+  @override
+  String get abandonDialogBody => 'هاڻي نڪرڻ سان هي سيشن ڇڏيل طور محفوظ ٿيندو ۽ پوءِ جاري نه ٿي سگهندو.';
+
+  @override
+  String get stayAction => 'جاري رکو';
+
+  @override
+  String get leaveAction => 'ڇڏي ڏيو';
+
+  @override
+  String get studyPhasePrompt => 'غور سان ڏسو ۽ هي شيون ياد رکو';
+
+  @override
+  String get retentionPhasePrompt => 'جواب ڏيڻ لاءِ تيار رهو...';
+
+  @override
+  String recallSelectPrompt(int count) {
+    return 'ڏٺل $count شيون چونڊيو';
+  }
+
+  @override
+  String pairMatchQuestion(String objectName) {
+    return 'هي شيءِ ڪهڙي جڳهه تي هئي: $objectName؟';
+  }
+
+  @override
+  String get attentionTargetLabel => 'اهي سڀ نشان ڳولهيو:';
+
+  @override
+  String get ruleEqualsFive => 'اصول: جيڪڏهن انگ 5 هجي ته \'صحيح\' دٻايو';
+
+  @override
+  String get ruleIdenticalPair => 'اصول: جيڪڏهن ٻئي انگ هڪجهڙا هجن ته \'صحيح\' دٻايو';
+
+  @override
+  String get ruleAscendingPlusOne => 'اصول: جيڪڏهن ٻيو انگ پهرين کان ۱ وڌيڪ هجي (مثال 3 → 4) ته \'صحيح\' دٻايو';
+
+  @override
+  String get confirmAction => 'تصديق ڪريو';
+
+  @override
+  String get matchAction => 'صحيح';
+
+  @override
+  String get differentAction => 'مختلف';
+
+  @override
+  String get timeoutNotice => 'وقت پورو — ايندڙ مرحلي ڏانهن وڌي رهيا آهيون.';
+
+  @override
+  String get completionTitle => 'سرگرمي مڪمل';
+
+  @override
+  String get completionSubtitle => 'وضاحتي سيشن خلاصو (غير تشخيصي)';
+
+  @override
+  String get metricAccuracy => 'مڪمل درستگي';
+
+  @override
+  String get metricPartialRecall => 'جزوي شين جي يادگيري';
+
+  @override
+  String get metricCorrectTrials => 'صحيح مرحلا';
+
+  @override
+  String get metricIncorrectTrials => 'غلط مرحلا';
+
+  @override
+  String get metricMissedTrials => 'وقت پورو ٿيل مرحلا';
+
+  @override
+  String get metricValidTimed => 'وقت ٿيل جواب';
+
+  @override
+  String get metricMeanRt => 'سراسري جوابي وقت';
+
+  @override
+  String get metricMedianRt => 'وچون جوابي وقت';
+
+  @override
+  String get metricRtStd => 'جوابي وقت جو معياري فرق';
+
+  @override
+  String get metricConsistency => 'جوابي تسلسل انڊيڪس';
+
+  @override
+  String get metricDuration => 'فعال مدو';
+
+  @override
+  String get metricsNotAvailableRt => 'ڪوبه وقت ٿيل جواب رڪارڊ نه ٿيو';
+
+  @override
+  String millisecondsUnit(String ms) {
+    return '$ms ملي سيڪنڊ';
+  }
+
+  @override
+  String secondsUnit(String sec) {
+    return '$sec سيڪنڊ';
+  }
+
+  @override
+  String get summaryBandAllResponded => 'سڀ مرحلا جوابن سميت مڪمل ٿيا.';
+
+  @override
+  String get summaryBandWithTimeouts => 'ڪجهه مرحلا وقت پورو ٿيڻ سان مڪمل ٿيا.';
+
+  @override
+  String get summaryBandZeroTimed => 'بغير ڪنهن وقت ٿيل جواب جي مڪمل ٿيو.';
+
+  @override
+  String get backToActivitiesAction => 'سرگرمين ڏانهن واپس';
+
+  @override
+  String get backToDashboardAction => 'گھر ڏانهن واپس';
+
+  @override
+  String get cardAssessmentsActiveSubtitle => 'يادگيري ۽ ڌيان فعال • باقي ۲ شعبا جلد ايندا';
 }

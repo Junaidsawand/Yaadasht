@@ -333,4 +333,259 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retryAction => 'Retry';
+
+  @override
+  String get assessmentsActiveNotice => 'Memory and Attention screening activities are now active offline. Executive Function and Visuospatial domains will arrive in Milestone 3.';
+
+  @override
+  String get profileRequiredNotice => 'Please create or select an active profile before starting an activity.';
+
+  @override
+  String get startActivityAction => 'Start Activity';
+
+  @override
+  String get resumeSessionBannerTitle => 'Unfinished Activity Found';
+
+  @override
+  String resumeSessionBannerBody(String activity, int completed, int total) {
+    return 'You have an unfinished $activity session ($completed of $total steps saved). Resume where you left off or discard it.';
+  }
+
+  @override
+  String get resumeAction => 'Resume';
+
+  @override
+  String get discardAction => 'Start Fresh';
+
+  @override
+  String get caregiverAssistedLabel => 'Caregiver assisted this session';
+
+  @override
+  String get activityMemoryRecallTitle => 'Everyday Object Recall';
+
+  @override
+  String get activityMemoryRecallDesc => 'Study everyday objects briefly, then select the exact objects you saw.';
+
+  @override
+  String get activityMemoryRecallInst => 'Look carefully at the objects shown on the screen. After a short pause, tap every object you saw and press Confirm.';
+
+  @override
+  String get activityMemoryPairTitle => 'Visual Pair Association';
+
+  @override
+  String get activityMemoryPairDesc => 'Remember which position held each object before the cards flip.';
+
+  @override
+  String get activityMemoryPairInst => 'Remember where each object is placed on the board. When the cards turn over, tap the spot matching the asked object.';
+
+  @override
+  String get activityAttentionScanTitle => 'Selective Target Identification';
+
+  @override
+  String get activityAttentionScanDesc => 'Find and tap all matching target symbols in the grid.';
+
+  @override
+  String get activityAttentionScanInst => 'Look at the target symbol shown at the top. Find and tap every matching symbol in the grid, then press Confirm.';
+
+  @override
+  String get activityAttentionRuleTitle => 'Rule-Based Symbol-Digit Check';
+
+  @override
+  String get activityAttentionRuleDesc => 'Decide whether each displayed number or pair matches the shown rule.';
+
+  @override
+  String get activityAttentionRuleInst => 'Read the rule at the top of each step. Tap Match if the numbers follow the rule, or Different if they do not.';
+
+  @override
+  String get objectCup => 'Cup';
+
+  @override
+  String get objectKey => 'Key';
+
+  @override
+  String get objectBook => 'Book';
+
+  @override
+  String get objectLamp => 'Lamp';
+
+  @override
+  String get objectClock => 'Clock';
+
+  @override
+  String get objectApple => 'Apple';
+
+  @override
+  String get objectSpoon => 'Spoon';
+
+  @override
+  String get objectUmbrella => 'Umbrella';
+
+  @override
+  String get practiceBannerTitle => 'Ungraded Practice';
+
+  @override
+  String get practiceMemoryRecallPrompt => 'Practice: Remember this object, then select it on the next step.';
+
+  @override
+  String get practiceMemoryPairPrompt => 'Practice: Remember which card holds the Cup, then tap its spot.';
+
+  @override
+  String get practiceAttentionScanPrompt => 'Practice: Tap the Star symbol below, then tap Confirm.';
+
+  @override
+  String get practiceAttentionRuleTitle => 'Rule Comprehension Check';
+
+  @override
+  String get practiceAttentionRulePrompt1 => 'Check 1 of 2 — Rule: Tap Match when the number is 5.';
+
+  @override
+  String get practiceAttentionRulePrompt2 => 'Check 2 of 2 — Rule: Tap Match when both numbers are the same.';
+
+  @override
+  String get practiceCorrectFeedback => 'Correct! You are ready to begin.';
+
+  @override
+  String get practiceTryAgainFeedback => 'Not quite—take a moment and try this practice step again.';
+
+  @override
+  String get beginScoredTrialsAction => 'Begin Activity';
+
+  @override
+  String trialProgressLabel(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get pauseAction => 'Pause';
+
+  @override
+  String get exitAction => 'Exit';
+
+  @override
+  String get pausedOverlayTitle => 'Activity Paused';
+
+  @override
+  String get pausedOverlayBody => 'Take your time. Hidden items will restart cleanly when you resume.';
+
+  @override
+  String get abandonDialogTitle => 'Leave Activity?';
+
+  @override
+  String get abandonDialogBody => 'Leaving now will mark this session as abandoned and it cannot be resumed later.';
+
+  @override
+  String get stayAction => 'Keep Going';
+
+  @override
+  String get leaveAction => 'Leave Activity';
+
+  @override
+  String get studyPhasePrompt => 'Look carefully and remember these items';
+
+  @override
+  String get retentionPhasePrompt => 'Get ready to recall...';
+
+  @override
+  String recallSelectPrompt(int count) {
+    return 'Select $count objects you saw';
+  }
+
+  @override
+  String pairMatchQuestion(String objectName) {
+    return 'Which spot held: $objectName?';
+  }
+
+  @override
+  String get attentionTargetLabel => 'Find all matching:';
+
+  @override
+  String get ruleEqualsFive => 'Rule: Tap Match if the number is 5';
+
+  @override
+  String get ruleIdenticalPair => 'Rule: Tap Match if both numbers are identical';
+
+  @override
+  String get ruleAscendingPlusOne => 'Rule: Tap Match if the second number is +1 higher (e.g., 3 → 4)';
+
+  @override
+  String get confirmAction => 'Confirm';
+
+  @override
+  String get matchAction => 'Match';
+
+  @override
+  String get differentAction => 'Different';
+
+  @override
+  String get timeoutNotice => 'Time ended — moving to the next step.';
+
+  @override
+  String get completionTitle => 'Activity Complete';
+
+  @override
+  String get completionSubtitle => 'Descriptive Session Summary (Non-Diagnostic)';
+
+  @override
+  String get metricAccuracy => 'Exact-Match Accuracy';
+
+  @override
+  String get metricPartialRecall => 'Partial Item Recall';
+
+  @override
+  String get metricCorrectTrials => 'Correct Steps';
+
+  @override
+  String get metricIncorrectTrials => 'Incorrect Steps';
+
+  @override
+  String get metricMissedTrials => 'Timed-Out Steps';
+
+  @override
+  String get metricValidTimed => 'Timed Responses';
+
+  @override
+  String get metricMeanRt => 'Mean Response Time';
+
+  @override
+  String get metricMedianRt => 'Median Response Time';
+
+  @override
+  String get metricRtStd => 'Response Time SD (Pop.)';
+
+  @override
+  String get metricConsistency => 'Response Consistency Index';
+
+  @override
+  String get metricDuration => 'Active Duration';
+
+  @override
+  String get metricsNotAvailableRt => 'No timed responses recorded';
+
+  @override
+  String millisecondsUnit(String ms) {
+    return '$ms ms';
+  }
+
+  @override
+  String secondsUnit(String sec) {
+    return '$sec s';
+  }
+
+  @override
+  String get summaryBandAllResponded => 'All steps completed with responses recorded.';
+
+  @override
+  String get summaryBandWithTimeouts => 'Completed with some timed-out steps.';
+
+  @override
+  String get summaryBandZeroTimed => 'Completed with zero timed responses.';
+
+  @override
+  String get backToActivitiesAction => 'Back to Activities';
+
+  @override
+  String get backToDashboardAction => 'Back to Home';
+
+  @override
+  String get cardAssessmentsActiveSubtitle => 'Memory & Attention active • Executive & Visuospatial upcoming';
 }

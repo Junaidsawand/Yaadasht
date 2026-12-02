@@ -732,6 +732,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retryAction;
+
+  /// No description provided for @assessmentsActiveNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory and Attention screening activities are now active offline. Executive Function and Visuospatial domains will arrive in Milestone 3.'**
+  String get assessmentsActiveNotice;
+
+  /// No description provided for @profileRequiredNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Please create or select an active profile before starting an activity.'**
+  String get profileRequiredNotice;
+
+  /// No description provided for @startActivityAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Activity'**
+  String get startActivityAction;
+
+  /// No description provided for @resumeSessionBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished Activity Found'**
+  String get resumeSessionBannerTitle;
+
+  /// No description provided for @resumeSessionBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an unfinished {activity} session ({completed} of {total} steps saved). Resume where you left off or discard it.'**
+  String resumeSessionBannerBody(String activity, int completed, int total);
+
+  /// No description provided for @resumeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resumeAction;
+
+  /// No description provided for @discardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Fresh'**
+  String get discardAction;
+
+  /// No description provided for @caregiverAssistedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver assisted this session'**
+  String get caregiverAssistedLabel;
+
+  /// No description provided for @activityMemoryRecallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday Object Recall'**
+  String get activityMemoryRecallTitle;
+
+  /// No description provided for @activityMemoryRecallDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Study everyday objects briefly, then select the exact objects you saw.'**
+  String get activityMemoryRecallDesc;
+
+  /// No description provided for @activityMemoryRecallInst.
+  ///
+  /// In en, this message translates to:
+  /// **'Look carefully at the objects shown on the screen. After a short pause, tap every object you saw and press Confirm.'**
+  String get activityMemoryRecallInst;
+
+  /// No description provided for @activityMemoryPairTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visual Pair Association'**
+  String get activityMemoryPairTitle;
+
+  /// No description provided for @activityMemoryPairDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember which position held each object before the cards flip.'**
+  String get activityMemoryPairDesc;
+
+  /// No description provided for @activityMemoryPairInst.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember where each object is placed on the board. When the cards turn over, tap the spot matching the asked object.'**
+  String get activityMemoryPairInst;
+
+  /// No description provided for @activityAttentionScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Selective Target Identification'**
+  String get activityAttentionScanTitle;
+
+  /// No description provided for @activityAttentionScanDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and tap all matching target symbols in the grid.'**
+  String get activityAttentionScanDesc;
+
+  /// No description provided for @activityAttentionScanInst.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the target symbol shown at the top. Find and tap every matching symbol in the grid, then press Confirm.'**
+  String get activityAttentionScanInst;
+
+  /// No description provided for @activityAttentionRuleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule-Based Symbol-Digit Check'**
+  String get activityAttentionRuleTitle;
+
+  /// No description provided for @activityAttentionRuleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide whether each displayed number or pair matches the shown rule.'**
+  String get activityAttentionRuleDesc;
+
+  /// No description provided for @activityAttentionRuleInst.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the rule at the top of each step. Tap Match if the numbers follow the rule, or Different if they do not.'**
+  String get activityAttentionRuleInst;
+
+  /// No description provided for @objectCup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cup'**
+  String get objectCup;
+
+  /// No description provided for @objectKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get objectKey;
+
+  /// No description provided for @objectBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get objectBook;
+
+  /// No description provided for @objectLamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Lamp'**
+  String get objectLamp;
+
+  /// No description provided for @objectClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock'**
+  String get objectClock;
+
+  /// No description provided for @objectApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple'**
+  String get objectApple;
+
+  /// No description provided for @objectSpoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoon'**
+  String get objectSpoon;
+
+  /// No description provided for @objectUmbrella.
+  ///
+  /// In en, this message translates to:
+  /// **'Umbrella'**
+  String get objectUmbrella;
+
+  /// No description provided for @practiceBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ungraded Practice'**
+  String get practiceBannerTitle;
+
+  /// No description provided for @practiceMemoryRecallPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice: Remember this object, then select it on the next step.'**
+  String get practiceMemoryRecallPrompt;
+
+  /// No description provided for @practiceMemoryPairPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice: Remember which card holds the Cup, then tap its spot.'**
+  String get practiceMemoryPairPrompt;
+
+  /// No description provided for @practiceAttentionScanPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice: Tap the Star symbol below, then tap Confirm.'**
+  String get practiceAttentionScanPrompt;
+
+  /// No description provided for @practiceAttentionRuleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule Comprehension Check'**
+  String get practiceAttentionRuleTitle;
+
+  /// No description provided for @practiceAttentionRulePrompt1.
+  ///
+  /// In en, this message translates to:
+  /// **'Check 1 of 2 — Rule: Tap Match when the number is 5.'**
+  String get practiceAttentionRulePrompt1;
+
+  /// No description provided for @practiceAttentionRulePrompt2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check 2 of 2 — Rule: Tap Match when both numbers are the same.'**
+  String get practiceAttentionRulePrompt2;
+
+  /// No description provided for @practiceCorrectFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct! You are ready to begin.'**
+  String get practiceCorrectFeedback;
+
+  /// No description provided for @practiceTryAgainFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite—take a moment and try this practice step again.'**
+  String get practiceTryAgainFeedback;
+
+  /// No description provided for @beginScoredTrialsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin Activity'**
+  String get beginScoredTrialsAction;
+
+  /// No description provided for @trialProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String trialProgressLabel(int current, int total);
+
+  /// No description provided for @pauseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pauseAction;
+
+  /// No description provided for @exitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get exitAction;
+
+  /// No description provided for @pausedOverlayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Paused'**
+  String get pausedOverlayTitle;
+
+  /// No description provided for @pausedOverlayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take your time. Hidden items will restart cleanly when you resume.'**
+  String get pausedOverlayBody;
+
+  /// No description provided for @abandonDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave Activity?'**
+  String get abandonDialogTitle;
+
+  /// No description provided for @abandonDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving now will mark this session as abandoned and it cannot be resumed later.'**
+  String get abandonDialogBody;
+
+  /// No description provided for @stayAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Going'**
+  String get stayAction;
+
+  /// No description provided for @leaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave Activity'**
+  String get leaveAction;
+
+  /// No description provided for @studyPhasePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Look carefully and remember these items'**
+  String get studyPhasePrompt;
+
+  /// No description provided for @retentionPhasePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready to recall...'**
+  String get retentionPhasePrompt;
+
+  /// No description provided for @recallSelectPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {count} objects you saw'**
+  String recallSelectPrompt(int count);
+
+  /// No description provided for @pairMatchQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Which spot held: {objectName}?'**
+  String pairMatchQuestion(String objectName);
+
+  /// No description provided for @attentionTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Find all matching:'**
+  String get attentionTargetLabel;
+
+  /// No description provided for @ruleEqualsFive.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule: Tap Match if the number is 5'**
+  String get ruleEqualsFive;
+
+  /// No description provided for @ruleIdenticalPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule: Tap Match if both numbers are identical'**
+  String get ruleIdenticalPair;
+
+  /// No description provided for @ruleAscendingPlusOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule: Tap Match if the second number is +1 higher (e.g., 3 → 4)'**
+  String get ruleAscendingPlusOne;
+
+  /// No description provided for @confirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirmAction;
+
+  /// No description provided for @matchAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Match'**
+  String get matchAction;
+
+  /// No description provided for @differentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Different'**
+  String get differentAction;
+
+  /// No description provided for @timeoutNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Time ended — moving to the next step.'**
+  String get timeoutNotice;
+
+  /// No description provided for @completionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Complete'**
+  String get completionTitle;
+
+  /// No description provided for @completionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Descriptive Session Summary (Non-Diagnostic)'**
+  String get completionSubtitle;
+
+  /// No description provided for @metricAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact-Match Accuracy'**
+  String get metricAccuracy;
+
+  /// No description provided for @metricPartialRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial Item Recall'**
+  String get metricPartialRecall;
+
+  /// No description provided for @metricCorrectTrials.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct Steps'**
+  String get metricCorrectTrials;
+
+  /// No description provided for @metricIncorrectTrials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect Steps'**
+  String get metricIncorrectTrials;
+
+  /// No description provided for @metricMissedTrials.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed-Out Steps'**
+  String get metricMissedTrials;
+
+  /// No description provided for @metricValidTimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed Responses'**
+  String get metricValidTimed;
+
+  /// No description provided for @metricMeanRt.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean Response Time'**
+  String get metricMeanRt;
+
+  /// No description provided for @metricMedianRt.
+  ///
+  /// In en, this message translates to:
+  /// **'Median Response Time'**
+  String get metricMedianRt;
+
+  /// No description provided for @metricRtStd.
+  ///
+  /// In en, this message translates to:
+  /// **'Response Time SD (Pop.)'**
+  String get metricRtStd;
+
+  /// No description provided for @metricConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Response Consistency Index'**
+  String get metricConsistency;
+
+  /// No description provided for @metricDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Duration'**
+  String get metricDuration;
+
+  /// No description provided for @metricsNotAvailableRt.
+  ///
+  /// In en, this message translates to:
+  /// **'No timed responses recorded'**
+  String get metricsNotAvailableRt;
+
+  /// No description provided for @millisecondsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{ms} ms'**
+  String millisecondsUnit(String ms);
+
+  /// No description provided for @secondsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{sec} s'**
+  String secondsUnit(String sec);
+
+  /// No description provided for @summaryBandAllResponded.
+  ///
+  /// In en, this message translates to:
+  /// **'All steps completed with responses recorded.'**
+  String get summaryBandAllResponded;
+
+  /// No description provided for @summaryBandWithTimeouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed with some timed-out steps.'**
+  String get summaryBandWithTimeouts;
+
+  /// No description provided for @summaryBandZeroTimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed with zero timed responses.'**
+  String get summaryBandZeroTimed;
+
+  /// No description provided for @backToActivitiesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Activities'**
+  String get backToActivitiesAction;
+
+  /// No description provided for @backToDashboardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get backToDashboardAction;
+
+  /// No description provided for @cardAssessmentsActiveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory & Attention active • Executive & Visuospatial upcoming'**
+  String get cardAssessmentsActiveSubtitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

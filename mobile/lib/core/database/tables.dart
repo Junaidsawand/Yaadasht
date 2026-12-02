@@ -44,6 +44,12 @@ class AssessmentSessions extends Table {
       text().references(UserProfiles, #id, onDelete: KeyAction.cascade)();
   TextColumn get assessmentTypeId =>
       text().references(AssessmentTypes, #id, onDelete: KeyAction.restrict)();
+  TextColumn get activityCode =>
+      text().withDefault(const Constant('default'))();
+  IntColumn get activityVersion => integer().withDefault(const Constant(1))();
+  IntColumn get trialSeed => integer().withDefault(const Constant(0))();
+  TextColumn get sessionPlanJson => text().nullable()();
+  IntColumn get activeElapsedMs => integer().withDefault(const Constant(0))();
   TextColumn get localeUsed => text()();
   BoolColumn get assistedByCaregiver =>
       boolean().withDefault(const Constant(false))();
@@ -59,6 +65,11 @@ class AssessmentSessions extends Table {
 /// Trial-level response record belonging to an assessment session.
 @DataClassName('AssessmentResponseRecord')
 @TableIndex(name: 'idx_responses_session', columns: {#sessionId})
+@TableIndex(
+  name: 'uq_responses_session_trial',
+  columns: {#sessionId, #trialKey},
+  unique: true,
+)
 class AssessmentResponses extends Table {
   TextColumn get id => text()();
   TextColumn get sessionId => text().references(
@@ -95,12 +106,14 @@ class PerformanceFeatures extends Table {
   IntColumn get correctCount => integer()();
   IntColumn get incorrectCount => integer()();
   IntColumn get missedCount => integer()();
+  IntColumn get validTimedResponseCount =>
+      integer().withDefault(const Constant(0))();
   RealColumn get accuracyPct => real()();
   RealColumn get meanRtMs => real()();
   RealColumn get medianRtMs => real()();
   RealColumn get rtStdMs => real()();
   IntColumn get completionTimeMs => integer()();
-  RealColumn get consistencyScore => real()();
+  RealColumn get responseConsistencyIndex => real()();
   IntColumn get computedAt => integer()();
 
   @override

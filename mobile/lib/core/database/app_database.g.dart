@@ -1014,6 +1014,65 @@ class $AssessmentSessionsTable extends AssessmentSessions
       'REFERENCES assessment_types (id) ON DELETE RESTRICT',
     ),
   );
+  static const VerificationMeta _activityCodeMeta = const VerificationMeta(
+    'activityCode',
+  );
+  @override
+  late final GeneratedColumn<String> activityCode = GeneratedColumn<String>(
+    'activity_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('default'),
+  );
+  static const VerificationMeta _activityVersionMeta = const VerificationMeta(
+    'activityVersion',
+  );
+  @override
+  late final GeneratedColumn<int> activityVersion = GeneratedColumn<int>(
+    'activity_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _trialSeedMeta = const VerificationMeta(
+    'trialSeed',
+  );
+  @override
+  late final GeneratedColumn<int> trialSeed = GeneratedColumn<int>(
+    'trial_seed',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _sessionPlanJsonMeta = const VerificationMeta(
+    'sessionPlanJson',
+  );
+  @override
+  late final GeneratedColumn<String> sessionPlanJson = GeneratedColumn<String>(
+    'session_plan_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _activeElapsedMsMeta = const VerificationMeta(
+    'activeElapsedMs',
+  );
+  @override
+  late final GeneratedColumn<int> activeElapsedMs = GeneratedColumn<int>(
+    'active_elapsed_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   static const VerificationMeta _localeUsedMeta = const VerificationMeta(
     'localeUsed',
   );
@@ -1087,6 +1146,11 @@ class $AssessmentSessionsTable extends AssessmentSessions
     id,
     profileId,
     assessmentTypeId,
+    activityCode,
+    activityVersion,
+    trialSeed,
+    sessionPlanJson,
+    activeElapsedMs,
     localeUsed,
     assistedByCaregiver,
     status,
@@ -1129,6 +1193,48 @@ class $AssessmentSessionsTable extends AssessmentSessions
       );
     } else if (isInserting) {
       context.missing(_assessmentTypeIdMeta);
+    }
+    if (data.containsKey('activity_code')) {
+      context.handle(
+        _activityCodeMeta,
+        activityCode.isAcceptableOrUnknown(
+          data['activity_code']!,
+          _activityCodeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('activity_version')) {
+      context.handle(
+        _activityVersionMeta,
+        activityVersion.isAcceptableOrUnknown(
+          data['activity_version']!,
+          _activityVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('trial_seed')) {
+      context.handle(
+        _trialSeedMeta,
+        trialSeed.isAcceptableOrUnknown(data['trial_seed']!, _trialSeedMeta),
+      );
+    }
+    if (data.containsKey('session_plan_json')) {
+      context.handle(
+        _sessionPlanJsonMeta,
+        sessionPlanJson.isAcceptableOrUnknown(
+          data['session_plan_json']!,
+          _sessionPlanJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('active_elapsed_ms')) {
+      context.handle(
+        _activeElapsedMsMeta,
+        activeElapsedMs.isAcceptableOrUnknown(
+          data['active_elapsed_ms']!,
+          _activeElapsedMsMeta,
+        ),
+      );
     }
     if (data.containsKey('locale_used')) {
       context.handle(
@@ -1206,6 +1312,30 @@ class $AssessmentSessionsTable extends AssessmentSessions
             DriftSqlType.string,
             data['${effectivePrefix}assessment_type_id'],
           )!,
+      activityCode:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}activity_code'],
+          )!,
+      activityVersion:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}activity_version'],
+          )!,
+      trialSeed:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}trial_seed'],
+          )!,
+      sessionPlanJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}session_plan_json'],
+      ),
+      activeElapsedMs:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}active_elapsed_ms'],
+          )!,
       localeUsed:
           attachedDatabase.typeMapping.read(
             DriftSqlType.string,
@@ -1248,6 +1378,11 @@ class AssessmentSessionRecord extends DataClass
   final String id;
   final String profileId;
   final String assessmentTypeId;
+  final String activityCode;
+  final int activityVersion;
+  final int trialSeed;
+  final String? sessionPlanJson;
+  final int activeElapsedMs;
   final String localeUsed;
   final bool assistedByCaregiver;
   final String status;
@@ -1258,6 +1393,11 @@ class AssessmentSessionRecord extends DataClass
     required this.id,
     required this.profileId,
     required this.assessmentTypeId,
+    required this.activityCode,
+    required this.activityVersion,
+    required this.trialSeed,
+    this.sessionPlanJson,
+    required this.activeElapsedMs,
     required this.localeUsed,
     required this.assistedByCaregiver,
     required this.status,
@@ -1271,6 +1411,13 @@ class AssessmentSessionRecord extends DataClass
     map['id'] = Variable<String>(id);
     map['profile_id'] = Variable<String>(profileId);
     map['assessment_type_id'] = Variable<String>(assessmentTypeId);
+    map['activity_code'] = Variable<String>(activityCode);
+    map['activity_version'] = Variable<int>(activityVersion);
+    map['trial_seed'] = Variable<int>(trialSeed);
+    if (!nullToAbsent || sessionPlanJson != null) {
+      map['session_plan_json'] = Variable<String>(sessionPlanJson);
+    }
+    map['active_elapsed_ms'] = Variable<int>(activeElapsedMs);
     map['locale_used'] = Variable<String>(localeUsed);
     map['assisted_by_caregiver'] = Variable<bool>(assistedByCaregiver);
     map['status'] = Variable<String>(status);
@@ -1289,6 +1436,14 @@ class AssessmentSessionRecord extends DataClass
       id: Value(id),
       profileId: Value(profileId),
       assessmentTypeId: Value(assessmentTypeId),
+      activityCode: Value(activityCode),
+      activityVersion: Value(activityVersion),
+      trialSeed: Value(trialSeed),
+      sessionPlanJson:
+          sessionPlanJson == null && nullToAbsent
+              ? const Value.absent()
+              : Value(sessionPlanJson),
+      activeElapsedMs: Value(activeElapsedMs),
       localeUsed: Value(localeUsed),
       assistedByCaregiver: Value(assistedByCaregiver),
       status: Value(status),
@@ -1313,6 +1468,11 @@ class AssessmentSessionRecord extends DataClass
       id: serializer.fromJson<String>(json['id']),
       profileId: serializer.fromJson<String>(json['profileId']),
       assessmentTypeId: serializer.fromJson<String>(json['assessmentTypeId']),
+      activityCode: serializer.fromJson<String>(json['activityCode']),
+      activityVersion: serializer.fromJson<int>(json['activityVersion']),
+      trialSeed: serializer.fromJson<int>(json['trialSeed']),
+      sessionPlanJson: serializer.fromJson<String?>(json['sessionPlanJson']),
+      activeElapsedMs: serializer.fromJson<int>(json['activeElapsedMs']),
       localeUsed: serializer.fromJson<String>(json['localeUsed']),
       assistedByCaregiver: serializer.fromJson<bool>(
         json['assistedByCaregiver'],
@@ -1330,6 +1490,11 @@ class AssessmentSessionRecord extends DataClass
       'id': serializer.toJson<String>(id),
       'profileId': serializer.toJson<String>(profileId),
       'assessmentTypeId': serializer.toJson<String>(assessmentTypeId),
+      'activityCode': serializer.toJson<String>(activityCode),
+      'activityVersion': serializer.toJson<int>(activityVersion),
+      'trialSeed': serializer.toJson<int>(trialSeed),
+      'sessionPlanJson': serializer.toJson<String?>(sessionPlanJson),
+      'activeElapsedMs': serializer.toJson<int>(activeElapsedMs),
       'localeUsed': serializer.toJson<String>(localeUsed),
       'assistedByCaregiver': serializer.toJson<bool>(assistedByCaregiver),
       'status': serializer.toJson<String>(status),
@@ -1343,6 +1508,11 @@ class AssessmentSessionRecord extends DataClass
     String? id,
     String? profileId,
     String? assessmentTypeId,
+    String? activityCode,
+    int? activityVersion,
+    int? trialSeed,
+    Value<String?> sessionPlanJson = const Value.absent(),
+    int? activeElapsedMs,
     String? localeUsed,
     bool? assistedByCaregiver,
     String? status,
@@ -1353,6 +1523,12 @@ class AssessmentSessionRecord extends DataClass
     id: id ?? this.id,
     profileId: profileId ?? this.profileId,
     assessmentTypeId: assessmentTypeId ?? this.assessmentTypeId,
+    activityCode: activityCode ?? this.activityCode,
+    activityVersion: activityVersion ?? this.activityVersion,
+    trialSeed: trialSeed ?? this.trialSeed,
+    sessionPlanJson:
+        sessionPlanJson.present ? sessionPlanJson.value : this.sessionPlanJson,
+    activeElapsedMs: activeElapsedMs ?? this.activeElapsedMs,
     localeUsed: localeUsed ?? this.localeUsed,
     assistedByCaregiver: assistedByCaregiver ?? this.assistedByCaregiver,
     status: status ?? this.status,
@@ -1369,6 +1545,23 @@ class AssessmentSessionRecord extends DataClass
           data.assessmentTypeId.present
               ? data.assessmentTypeId.value
               : this.assessmentTypeId,
+      activityCode:
+          data.activityCode.present
+              ? data.activityCode.value
+              : this.activityCode,
+      activityVersion:
+          data.activityVersion.present
+              ? data.activityVersion.value
+              : this.activityVersion,
+      trialSeed: data.trialSeed.present ? data.trialSeed.value : this.trialSeed,
+      sessionPlanJson:
+          data.sessionPlanJson.present
+              ? data.sessionPlanJson.value
+              : this.sessionPlanJson,
+      activeElapsedMs:
+          data.activeElapsedMs.present
+              ? data.activeElapsedMs.value
+              : this.activeElapsedMs,
       localeUsed:
           data.localeUsed.present ? data.localeUsed.value : this.localeUsed,
       assistedByCaregiver:
@@ -1392,6 +1585,11 @@ class AssessmentSessionRecord extends DataClass
           ..write('id: $id, ')
           ..write('profileId: $profileId, ')
           ..write('assessmentTypeId: $assessmentTypeId, ')
+          ..write('activityCode: $activityCode, ')
+          ..write('activityVersion: $activityVersion, ')
+          ..write('trialSeed: $trialSeed, ')
+          ..write('sessionPlanJson: $sessionPlanJson, ')
+          ..write('activeElapsedMs: $activeElapsedMs, ')
           ..write('localeUsed: $localeUsed, ')
           ..write('assistedByCaregiver: $assistedByCaregiver, ')
           ..write('status: $status, ')
@@ -1407,6 +1605,11 @@ class AssessmentSessionRecord extends DataClass
     id,
     profileId,
     assessmentTypeId,
+    activityCode,
+    activityVersion,
+    trialSeed,
+    sessionPlanJson,
+    activeElapsedMs,
     localeUsed,
     assistedByCaregiver,
     status,
@@ -1421,6 +1624,11 @@ class AssessmentSessionRecord extends DataClass
           other.id == this.id &&
           other.profileId == this.profileId &&
           other.assessmentTypeId == this.assessmentTypeId &&
+          other.activityCode == this.activityCode &&
+          other.activityVersion == this.activityVersion &&
+          other.trialSeed == this.trialSeed &&
+          other.sessionPlanJson == this.sessionPlanJson &&
+          other.activeElapsedMs == this.activeElapsedMs &&
           other.localeUsed == this.localeUsed &&
           other.assistedByCaregiver == this.assistedByCaregiver &&
           other.status == this.status &&
@@ -1434,6 +1642,11 @@ class AssessmentSessionsCompanion
   final Value<String> id;
   final Value<String> profileId;
   final Value<String> assessmentTypeId;
+  final Value<String> activityCode;
+  final Value<int> activityVersion;
+  final Value<int> trialSeed;
+  final Value<String?> sessionPlanJson;
+  final Value<int> activeElapsedMs;
   final Value<String> localeUsed;
   final Value<bool> assistedByCaregiver;
   final Value<String> status;
@@ -1445,6 +1658,11 @@ class AssessmentSessionsCompanion
     this.id = const Value.absent(),
     this.profileId = const Value.absent(),
     this.assessmentTypeId = const Value.absent(),
+    this.activityCode = const Value.absent(),
+    this.activityVersion = const Value.absent(),
+    this.trialSeed = const Value.absent(),
+    this.sessionPlanJson = const Value.absent(),
+    this.activeElapsedMs = const Value.absent(),
     this.localeUsed = const Value.absent(),
     this.assistedByCaregiver = const Value.absent(),
     this.status = const Value.absent(),
@@ -1457,6 +1675,11 @@ class AssessmentSessionsCompanion
     required String id,
     required String profileId,
     required String assessmentTypeId,
+    this.activityCode = const Value.absent(),
+    this.activityVersion = const Value.absent(),
+    this.trialSeed = const Value.absent(),
+    this.sessionPlanJson = const Value.absent(),
+    this.activeElapsedMs = const Value.absent(),
     required String localeUsed,
     this.assistedByCaregiver = const Value.absent(),
     this.status = const Value.absent(),
@@ -1473,6 +1696,11 @@ class AssessmentSessionsCompanion
     Expression<String>? id,
     Expression<String>? profileId,
     Expression<String>? assessmentTypeId,
+    Expression<String>? activityCode,
+    Expression<int>? activityVersion,
+    Expression<int>? trialSeed,
+    Expression<String>? sessionPlanJson,
+    Expression<int>? activeElapsedMs,
     Expression<String>? localeUsed,
     Expression<bool>? assistedByCaregiver,
     Expression<String>? status,
@@ -1485,6 +1713,11 @@ class AssessmentSessionsCompanion
       if (id != null) 'id': id,
       if (profileId != null) 'profile_id': profileId,
       if (assessmentTypeId != null) 'assessment_type_id': assessmentTypeId,
+      if (activityCode != null) 'activity_code': activityCode,
+      if (activityVersion != null) 'activity_version': activityVersion,
+      if (trialSeed != null) 'trial_seed': trialSeed,
+      if (sessionPlanJson != null) 'session_plan_json': sessionPlanJson,
+      if (activeElapsedMs != null) 'active_elapsed_ms': activeElapsedMs,
       if (localeUsed != null) 'locale_used': localeUsed,
       if (assistedByCaregiver != null)
         'assisted_by_caregiver': assistedByCaregiver,
@@ -1500,6 +1733,11 @@ class AssessmentSessionsCompanion
     Value<String>? id,
     Value<String>? profileId,
     Value<String>? assessmentTypeId,
+    Value<String>? activityCode,
+    Value<int>? activityVersion,
+    Value<int>? trialSeed,
+    Value<String?>? sessionPlanJson,
+    Value<int>? activeElapsedMs,
     Value<String>? localeUsed,
     Value<bool>? assistedByCaregiver,
     Value<String>? status,
@@ -1512,6 +1750,11 @@ class AssessmentSessionsCompanion
       id: id ?? this.id,
       profileId: profileId ?? this.profileId,
       assessmentTypeId: assessmentTypeId ?? this.assessmentTypeId,
+      activityCode: activityCode ?? this.activityCode,
+      activityVersion: activityVersion ?? this.activityVersion,
+      trialSeed: trialSeed ?? this.trialSeed,
+      sessionPlanJson: sessionPlanJson ?? this.sessionPlanJson,
+      activeElapsedMs: activeElapsedMs ?? this.activeElapsedMs,
       localeUsed: localeUsed ?? this.localeUsed,
       assistedByCaregiver: assistedByCaregiver ?? this.assistedByCaregiver,
       status: status ?? this.status,
@@ -1533,6 +1776,21 @@ class AssessmentSessionsCompanion
     }
     if (assessmentTypeId.present) {
       map['assessment_type_id'] = Variable<String>(assessmentTypeId.value);
+    }
+    if (activityCode.present) {
+      map['activity_code'] = Variable<String>(activityCode.value);
+    }
+    if (activityVersion.present) {
+      map['activity_version'] = Variable<int>(activityVersion.value);
+    }
+    if (trialSeed.present) {
+      map['trial_seed'] = Variable<int>(trialSeed.value);
+    }
+    if (sessionPlanJson.present) {
+      map['session_plan_json'] = Variable<String>(sessionPlanJson.value);
+    }
+    if (activeElapsedMs.present) {
+      map['active_elapsed_ms'] = Variable<int>(activeElapsedMs.value);
     }
     if (localeUsed.present) {
       map['locale_used'] = Variable<String>(localeUsed.value);
@@ -1564,6 +1822,11 @@ class AssessmentSessionsCompanion
           ..write('id: $id, ')
           ..write('profileId: $profileId, ')
           ..write('assessmentTypeId: $assessmentTypeId, ')
+          ..write('activityCode: $activityCode, ')
+          ..write('activityVersion: $activityVersion, ')
+          ..write('trialSeed: $trialSeed, ')
+          ..write('sessionPlanJson: $sessionPlanJson, ')
+          ..write('activeElapsedMs: $activeElapsedMs, ')
           ..write('localeUsed: $localeUsed, ')
           ..write('assistedByCaregiver: $assistedByCaregiver, ')
           ..write('status: $status, ')
@@ -2305,6 +2568,18 @@ class $PerformanceFeaturesTable extends PerformanceFeatures
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _validTimedResponseCountMeta =
+      const VerificationMeta('validTimedResponseCount');
+  @override
+  late final GeneratedColumn<int> validTimedResponseCount =
+      GeneratedColumn<int>(
+        'valid_timed_response_count',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0),
+      );
   static const VerificationMeta _accuracyPctMeta = const VerificationMeta(
     'accuracyPct',
   );
@@ -2360,17 +2635,17 @@ class $PerformanceFeaturesTable extends PerformanceFeatures
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _consistencyScoreMeta = const VerificationMeta(
-    'consistencyScore',
-  );
+  static const VerificationMeta _responseConsistencyIndexMeta =
+      const VerificationMeta('responseConsistencyIndex');
   @override
-  late final GeneratedColumn<double> consistencyScore = GeneratedColumn<double>(
-    'consistency_score',
-    aliasedName,
-    false,
-    type: DriftSqlType.double,
-    requiredDuringInsert: true,
-  );
+  late final GeneratedColumn<double> responseConsistencyIndex =
+      GeneratedColumn<double>(
+        'response_consistency_index',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: true,
+      );
   static const VerificationMeta _computedAtMeta = const VerificationMeta(
     'computedAt',
   );
@@ -2389,12 +2664,13 @@ class $PerformanceFeaturesTable extends PerformanceFeatures
     correctCount,
     incorrectCount,
     missedCount,
+    validTimedResponseCount,
     accuracyPct,
     meanRtMs,
     medianRtMs,
     rtStdMs,
     completionTimeMs,
-    consistencyScore,
+    responseConsistencyIndex,
     computedAt,
   ];
   @override
@@ -2455,6 +2731,15 @@ class $PerformanceFeaturesTable extends PerformanceFeatures
     } else if (isInserting) {
       context.missing(_missedCountMeta);
     }
+    if (data.containsKey('valid_timed_response_count')) {
+      context.handle(
+        _validTimedResponseCountMeta,
+        validTimedResponseCount.isAcceptableOrUnknown(
+          data['valid_timed_response_count']!,
+          _validTimedResponseCountMeta,
+        ),
+      );
+    }
     if (data.containsKey('accuracy_pct')) {
       context.handle(
         _accuracyPctMeta,
@@ -2504,16 +2789,16 @@ class $PerformanceFeaturesTable extends PerformanceFeatures
     } else if (isInserting) {
       context.missing(_completionTimeMsMeta);
     }
-    if (data.containsKey('consistency_score')) {
+    if (data.containsKey('response_consistency_index')) {
       context.handle(
-        _consistencyScoreMeta,
-        consistencyScore.isAcceptableOrUnknown(
-          data['consistency_score']!,
-          _consistencyScoreMeta,
+        _responseConsistencyIndexMeta,
+        responseConsistencyIndex.isAcceptableOrUnknown(
+          data['response_consistency_index']!,
+          _responseConsistencyIndexMeta,
         ),
       );
     } else if (isInserting) {
-      context.missing(_consistencyScoreMeta);
+      context.missing(_responseConsistencyIndexMeta);
     }
     if (data.containsKey('computed_at')) {
       context.handle(
@@ -2560,6 +2845,11 @@ class $PerformanceFeaturesTable extends PerformanceFeatures
             DriftSqlType.int,
             data['${effectivePrefix}missed_count'],
           )!,
+      validTimedResponseCount:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}valid_timed_response_count'],
+          )!,
       accuracyPct:
           attachedDatabase.typeMapping.read(
             DriftSqlType.double,
@@ -2585,10 +2875,10 @@ class $PerformanceFeaturesTable extends PerformanceFeatures
             DriftSqlType.int,
             data['${effectivePrefix}completion_time_ms'],
           )!,
-      consistencyScore:
+      responseConsistencyIndex:
           attachedDatabase.typeMapping.read(
             DriftSqlType.double,
-            data['${effectivePrefix}consistency_score'],
+            data['${effectivePrefix}response_consistency_index'],
           )!,
       computedAt:
           attachedDatabase.typeMapping.read(
@@ -2611,12 +2901,13 @@ class PerformanceFeatureRecord extends DataClass
   final int correctCount;
   final int incorrectCount;
   final int missedCount;
+  final int validTimedResponseCount;
   final double accuracyPct;
   final double meanRtMs;
   final double medianRtMs;
   final double rtStdMs;
   final int completionTimeMs;
-  final double consistencyScore;
+  final double responseConsistencyIndex;
   final int computedAt;
   const PerformanceFeatureRecord({
     required this.id,
@@ -2624,12 +2915,13 @@ class PerformanceFeatureRecord extends DataClass
     required this.correctCount,
     required this.incorrectCount,
     required this.missedCount,
+    required this.validTimedResponseCount,
     required this.accuracyPct,
     required this.meanRtMs,
     required this.medianRtMs,
     required this.rtStdMs,
     required this.completionTimeMs,
-    required this.consistencyScore,
+    required this.responseConsistencyIndex,
     required this.computedAt,
   });
   @override
@@ -2640,12 +2932,15 @@ class PerformanceFeatureRecord extends DataClass
     map['correct_count'] = Variable<int>(correctCount);
     map['incorrect_count'] = Variable<int>(incorrectCount);
     map['missed_count'] = Variable<int>(missedCount);
+    map['valid_timed_response_count'] = Variable<int>(validTimedResponseCount);
     map['accuracy_pct'] = Variable<double>(accuracyPct);
     map['mean_rt_ms'] = Variable<double>(meanRtMs);
     map['median_rt_ms'] = Variable<double>(medianRtMs);
     map['rt_std_ms'] = Variable<double>(rtStdMs);
     map['completion_time_ms'] = Variable<int>(completionTimeMs);
-    map['consistency_score'] = Variable<double>(consistencyScore);
+    map['response_consistency_index'] = Variable<double>(
+      responseConsistencyIndex,
+    );
     map['computed_at'] = Variable<int>(computedAt);
     return map;
   }
@@ -2657,12 +2952,13 @@ class PerformanceFeatureRecord extends DataClass
       correctCount: Value(correctCount),
       incorrectCount: Value(incorrectCount),
       missedCount: Value(missedCount),
+      validTimedResponseCount: Value(validTimedResponseCount),
       accuracyPct: Value(accuracyPct),
       meanRtMs: Value(meanRtMs),
       medianRtMs: Value(medianRtMs),
       rtStdMs: Value(rtStdMs),
       completionTimeMs: Value(completionTimeMs),
-      consistencyScore: Value(consistencyScore),
+      responseConsistencyIndex: Value(responseConsistencyIndex),
       computedAt: Value(computedAt),
     );
   }
@@ -2678,12 +2974,17 @@ class PerformanceFeatureRecord extends DataClass
       correctCount: serializer.fromJson<int>(json['correctCount']),
       incorrectCount: serializer.fromJson<int>(json['incorrectCount']),
       missedCount: serializer.fromJson<int>(json['missedCount']),
+      validTimedResponseCount: serializer.fromJson<int>(
+        json['validTimedResponseCount'],
+      ),
       accuracyPct: serializer.fromJson<double>(json['accuracyPct']),
       meanRtMs: serializer.fromJson<double>(json['meanRtMs']),
       medianRtMs: serializer.fromJson<double>(json['medianRtMs']),
       rtStdMs: serializer.fromJson<double>(json['rtStdMs']),
       completionTimeMs: serializer.fromJson<int>(json['completionTimeMs']),
-      consistencyScore: serializer.fromJson<double>(json['consistencyScore']),
+      responseConsistencyIndex: serializer.fromJson<double>(
+        json['responseConsistencyIndex'],
+      ),
       computedAt: serializer.fromJson<int>(json['computedAt']),
     );
   }
@@ -2696,12 +2997,17 @@ class PerformanceFeatureRecord extends DataClass
       'correctCount': serializer.toJson<int>(correctCount),
       'incorrectCount': serializer.toJson<int>(incorrectCount),
       'missedCount': serializer.toJson<int>(missedCount),
+      'validTimedResponseCount': serializer.toJson<int>(
+        validTimedResponseCount,
+      ),
       'accuracyPct': serializer.toJson<double>(accuracyPct),
       'meanRtMs': serializer.toJson<double>(meanRtMs),
       'medianRtMs': serializer.toJson<double>(medianRtMs),
       'rtStdMs': serializer.toJson<double>(rtStdMs),
       'completionTimeMs': serializer.toJson<int>(completionTimeMs),
-      'consistencyScore': serializer.toJson<double>(consistencyScore),
+      'responseConsistencyIndex': serializer.toJson<double>(
+        responseConsistencyIndex,
+      ),
       'computedAt': serializer.toJson<int>(computedAt),
     };
   }
@@ -2712,12 +3018,13 @@ class PerformanceFeatureRecord extends DataClass
     int? correctCount,
     int? incorrectCount,
     int? missedCount,
+    int? validTimedResponseCount,
     double? accuracyPct,
     double? meanRtMs,
     double? medianRtMs,
     double? rtStdMs,
     int? completionTimeMs,
-    double? consistencyScore,
+    double? responseConsistencyIndex,
     int? computedAt,
   }) => PerformanceFeatureRecord(
     id: id ?? this.id,
@@ -2725,12 +3032,15 @@ class PerformanceFeatureRecord extends DataClass
     correctCount: correctCount ?? this.correctCount,
     incorrectCount: incorrectCount ?? this.incorrectCount,
     missedCount: missedCount ?? this.missedCount,
+    validTimedResponseCount:
+        validTimedResponseCount ?? this.validTimedResponseCount,
     accuracyPct: accuracyPct ?? this.accuracyPct,
     meanRtMs: meanRtMs ?? this.meanRtMs,
     medianRtMs: medianRtMs ?? this.medianRtMs,
     rtStdMs: rtStdMs ?? this.rtStdMs,
     completionTimeMs: completionTimeMs ?? this.completionTimeMs,
-    consistencyScore: consistencyScore ?? this.consistencyScore,
+    responseConsistencyIndex:
+        responseConsistencyIndex ?? this.responseConsistencyIndex,
     computedAt: computedAt ?? this.computedAt,
   );
   PerformanceFeatureRecord copyWithCompanion(
@@ -2749,6 +3059,10 @@ class PerformanceFeatureRecord extends DataClass
               : this.incorrectCount,
       missedCount:
           data.missedCount.present ? data.missedCount.value : this.missedCount,
+      validTimedResponseCount:
+          data.validTimedResponseCount.present
+              ? data.validTimedResponseCount.value
+              : this.validTimedResponseCount,
       accuracyPct:
           data.accuracyPct.present ? data.accuracyPct.value : this.accuracyPct,
       meanRtMs: data.meanRtMs.present ? data.meanRtMs.value : this.meanRtMs,
@@ -2759,10 +3073,10 @@ class PerformanceFeatureRecord extends DataClass
           data.completionTimeMs.present
               ? data.completionTimeMs.value
               : this.completionTimeMs,
-      consistencyScore:
-          data.consistencyScore.present
-              ? data.consistencyScore.value
-              : this.consistencyScore,
+      responseConsistencyIndex:
+          data.responseConsistencyIndex.present
+              ? data.responseConsistencyIndex.value
+              : this.responseConsistencyIndex,
       computedAt:
           data.computedAt.present ? data.computedAt.value : this.computedAt,
     );
@@ -2776,12 +3090,13 @@ class PerformanceFeatureRecord extends DataClass
           ..write('correctCount: $correctCount, ')
           ..write('incorrectCount: $incorrectCount, ')
           ..write('missedCount: $missedCount, ')
+          ..write('validTimedResponseCount: $validTimedResponseCount, ')
           ..write('accuracyPct: $accuracyPct, ')
           ..write('meanRtMs: $meanRtMs, ')
           ..write('medianRtMs: $medianRtMs, ')
           ..write('rtStdMs: $rtStdMs, ')
           ..write('completionTimeMs: $completionTimeMs, ')
-          ..write('consistencyScore: $consistencyScore, ')
+          ..write('responseConsistencyIndex: $responseConsistencyIndex, ')
           ..write('computedAt: $computedAt')
           ..write(')'))
         .toString();
@@ -2794,12 +3109,13 @@ class PerformanceFeatureRecord extends DataClass
     correctCount,
     incorrectCount,
     missedCount,
+    validTimedResponseCount,
     accuracyPct,
     meanRtMs,
     medianRtMs,
     rtStdMs,
     completionTimeMs,
-    consistencyScore,
+    responseConsistencyIndex,
     computedAt,
   );
   @override
@@ -2811,12 +3127,13 @@ class PerformanceFeatureRecord extends DataClass
           other.correctCount == this.correctCount &&
           other.incorrectCount == this.incorrectCount &&
           other.missedCount == this.missedCount &&
+          other.validTimedResponseCount == this.validTimedResponseCount &&
           other.accuracyPct == this.accuracyPct &&
           other.meanRtMs == this.meanRtMs &&
           other.medianRtMs == this.medianRtMs &&
           other.rtStdMs == this.rtStdMs &&
           other.completionTimeMs == this.completionTimeMs &&
-          other.consistencyScore == this.consistencyScore &&
+          other.responseConsistencyIndex == this.responseConsistencyIndex &&
           other.computedAt == this.computedAt);
 }
 
@@ -2827,12 +3144,13 @@ class PerformanceFeaturesCompanion
   final Value<int> correctCount;
   final Value<int> incorrectCount;
   final Value<int> missedCount;
+  final Value<int> validTimedResponseCount;
   final Value<double> accuracyPct;
   final Value<double> meanRtMs;
   final Value<double> medianRtMs;
   final Value<double> rtStdMs;
   final Value<int> completionTimeMs;
-  final Value<double> consistencyScore;
+  final Value<double> responseConsistencyIndex;
   final Value<int> computedAt;
   final Value<int> rowid;
   const PerformanceFeaturesCompanion({
@@ -2841,12 +3159,13 @@ class PerformanceFeaturesCompanion
     this.correctCount = const Value.absent(),
     this.incorrectCount = const Value.absent(),
     this.missedCount = const Value.absent(),
+    this.validTimedResponseCount = const Value.absent(),
     this.accuracyPct = const Value.absent(),
     this.meanRtMs = const Value.absent(),
     this.medianRtMs = const Value.absent(),
     this.rtStdMs = const Value.absent(),
     this.completionTimeMs = const Value.absent(),
-    this.consistencyScore = const Value.absent(),
+    this.responseConsistencyIndex = const Value.absent(),
     this.computedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -2856,12 +3175,13 @@ class PerformanceFeaturesCompanion
     required int correctCount,
     required int incorrectCount,
     required int missedCount,
+    this.validTimedResponseCount = const Value.absent(),
     required double accuracyPct,
     required double meanRtMs,
     required double medianRtMs,
     required double rtStdMs,
     required int completionTimeMs,
-    required double consistencyScore,
+    required double responseConsistencyIndex,
     required int computedAt,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -2874,7 +3194,7 @@ class PerformanceFeaturesCompanion
        medianRtMs = Value(medianRtMs),
        rtStdMs = Value(rtStdMs),
        completionTimeMs = Value(completionTimeMs),
-       consistencyScore = Value(consistencyScore),
+       responseConsistencyIndex = Value(responseConsistencyIndex),
        computedAt = Value(computedAt);
   static Insertable<PerformanceFeatureRecord> custom({
     Expression<String>? id,
@@ -2882,12 +3202,13 @@ class PerformanceFeaturesCompanion
     Expression<int>? correctCount,
     Expression<int>? incorrectCount,
     Expression<int>? missedCount,
+    Expression<int>? validTimedResponseCount,
     Expression<double>? accuracyPct,
     Expression<double>? meanRtMs,
     Expression<double>? medianRtMs,
     Expression<double>? rtStdMs,
     Expression<int>? completionTimeMs,
-    Expression<double>? consistencyScore,
+    Expression<double>? responseConsistencyIndex,
     Expression<int>? computedAt,
     Expression<int>? rowid,
   }) {
@@ -2897,12 +3218,15 @@ class PerformanceFeaturesCompanion
       if (correctCount != null) 'correct_count': correctCount,
       if (incorrectCount != null) 'incorrect_count': incorrectCount,
       if (missedCount != null) 'missed_count': missedCount,
+      if (validTimedResponseCount != null)
+        'valid_timed_response_count': validTimedResponseCount,
       if (accuracyPct != null) 'accuracy_pct': accuracyPct,
       if (meanRtMs != null) 'mean_rt_ms': meanRtMs,
       if (medianRtMs != null) 'median_rt_ms': medianRtMs,
       if (rtStdMs != null) 'rt_std_ms': rtStdMs,
       if (completionTimeMs != null) 'completion_time_ms': completionTimeMs,
-      if (consistencyScore != null) 'consistency_score': consistencyScore,
+      if (responseConsistencyIndex != null)
+        'response_consistency_index': responseConsistencyIndex,
       if (computedAt != null) 'computed_at': computedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -2914,12 +3238,13 @@ class PerformanceFeaturesCompanion
     Value<int>? correctCount,
     Value<int>? incorrectCount,
     Value<int>? missedCount,
+    Value<int>? validTimedResponseCount,
     Value<double>? accuracyPct,
     Value<double>? meanRtMs,
     Value<double>? medianRtMs,
     Value<double>? rtStdMs,
     Value<int>? completionTimeMs,
-    Value<double>? consistencyScore,
+    Value<double>? responseConsistencyIndex,
     Value<int>? computedAt,
     Value<int>? rowid,
   }) {
@@ -2929,12 +3254,15 @@ class PerformanceFeaturesCompanion
       correctCount: correctCount ?? this.correctCount,
       incorrectCount: incorrectCount ?? this.incorrectCount,
       missedCount: missedCount ?? this.missedCount,
+      validTimedResponseCount:
+          validTimedResponseCount ?? this.validTimedResponseCount,
       accuracyPct: accuracyPct ?? this.accuracyPct,
       meanRtMs: meanRtMs ?? this.meanRtMs,
       medianRtMs: medianRtMs ?? this.medianRtMs,
       rtStdMs: rtStdMs ?? this.rtStdMs,
       completionTimeMs: completionTimeMs ?? this.completionTimeMs,
-      consistencyScore: consistencyScore ?? this.consistencyScore,
+      responseConsistencyIndex:
+          responseConsistencyIndex ?? this.responseConsistencyIndex,
       computedAt: computedAt ?? this.computedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -2958,6 +3286,11 @@ class PerformanceFeaturesCompanion
     if (missedCount.present) {
       map['missed_count'] = Variable<int>(missedCount.value);
     }
+    if (validTimedResponseCount.present) {
+      map['valid_timed_response_count'] = Variable<int>(
+        validTimedResponseCount.value,
+      );
+    }
     if (accuracyPct.present) {
       map['accuracy_pct'] = Variable<double>(accuracyPct.value);
     }
@@ -2973,8 +3306,10 @@ class PerformanceFeaturesCompanion
     if (completionTimeMs.present) {
       map['completion_time_ms'] = Variable<int>(completionTimeMs.value);
     }
-    if (consistencyScore.present) {
-      map['consistency_score'] = Variable<double>(consistencyScore.value);
+    if (responseConsistencyIndex.present) {
+      map['response_consistency_index'] = Variable<double>(
+        responseConsistencyIndex.value,
+      );
     }
     if (computedAt.present) {
       map['computed_at'] = Variable<int>(computedAt.value);
@@ -2993,12 +3328,13 @@ class PerformanceFeaturesCompanion
           ..write('correctCount: $correctCount, ')
           ..write('incorrectCount: $incorrectCount, ')
           ..write('missedCount: $missedCount, ')
+          ..write('validTimedResponseCount: $validTimedResponseCount, ')
           ..write('accuracyPct: $accuracyPct, ')
           ..write('meanRtMs: $meanRtMs, ')
           ..write('medianRtMs: $medianRtMs, ')
           ..write('rtStdMs: $rtStdMs, ')
           ..write('completionTimeMs: $completionTimeMs, ')
-          ..write('consistencyScore: $consistencyScore, ')
+          ..write('responseConsistencyIndex: $responseConsistencyIndex, ')
           ..write('computedAt: $computedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -3657,6 +3993,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_responses_session',
     'CREATE INDEX idx_responses_session ON assessment_responses (session_id)',
   );
+  late final Index uqResponsesSessionTrial = Index(
+    'uq_responses_session_trial',
+    'CREATE UNIQUE INDEX uq_responses_session_trial ON assessment_responses (session_id, trial_key)',
+  );
   late final Index idxFeaturesSession = Index(
     'idx_features_session',
     'CREATE INDEX idx_features_session ON performance_features (session_id)',
@@ -3679,6 +4019,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxUserProfilesUpdated,
     idxSessionsProfileStarted,
     idxResponsesSession,
+    uqResponsesSessionTrial,
     idxFeaturesSession,
     idxAnalysisSession,
   ];
@@ -4473,6 +4814,11 @@ typedef $$AssessmentSessionsTableCreateCompanionBuilder =
       required String id,
       required String profileId,
       required String assessmentTypeId,
+      Value<String> activityCode,
+      Value<int> activityVersion,
+      Value<int> trialSeed,
+      Value<String?> sessionPlanJson,
+      Value<int> activeElapsedMs,
       required String localeUsed,
       Value<bool> assistedByCaregiver,
       Value<String> status,
@@ -4486,6 +4832,11 @@ typedef $$AssessmentSessionsTableUpdateCompanionBuilder =
       Value<String> id,
       Value<String> profileId,
       Value<String> assessmentTypeId,
+      Value<String> activityCode,
+      Value<int> activityVersion,
+      Value<int> trialSeed,
+      Value<String?> sessionPlanJson,
+      Value<int> activeElapsedMs,
       Value<String> localeUsed,
       Value<bool> assistedByCaregiver,
       Value<String> status,
@@ -4641,6 +4992,31 @@ class $$AssessmentSessionsTableFilterComposer
   });
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get activityCode => $composableBuilder(
+    column: $table.activityCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get activityVersion => $composableBuilder(
+    column: $table.activityVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get trialSeed => $composableBuilder(
+    column: $table.trialSeed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sessionPlanJson => $composableBuilder(
+    column: $table.sessionPlanJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get activeElapsedMs => $composableBuilder(
+    column: $table.activeElapsedMs,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4810,6 +5186,31 @@ class $$AssessmentSessionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get activityCode => $composableBuilder(
+    column: $table.activityCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get activityVersion => $composableBuilder(
+    column: $table.activityVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get trialSeed => $composableBuilder(
+    column: $table.trialSeed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sessionPlanJson => $composableBuilder(
+    column: $table.sessionPlanJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get activeElapsedMs => $composableBuilder(
+    column: $table.activeElapsedMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get localeUsed => $composableBuilder(
     column: $table.localeUsed,
     builder: (column) => ColumnOrderings(column),
@@ -4898,6 +5299,29 @@ class $$AssessmentSessionsTableAnnotationComposer
   });
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get activityCode => $composableBuilder(
+    column: $table.activityCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get activityVersion => $composableBuilder(
+    column: $table.activityVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get trialSeed =>
+      $composableBuilder(column: $table.trialSeed, builder: (column) => column);
+
+  GeneratedColumn<String> get sessionPlanJson => $composableBuilder(
+    column: $table.sessionPlanJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get activeElapsedMs => $composableBuilder(
+    column: $table.activeElapsedMs,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get localeUsed => $composableBuilder(
     column: $table.localeUsed,
@@ -5097,6 +5521,11 @@ class $$AssessmentSessionsTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> profileId = const Value.absent(),
                 Value<String> assessmentTypeId = const Value.absent(),
+                Value<String> activityCode = const Value.absent(),
+                Value<int> activityVersion = const Value.absent(),
+                Value<int> trialSeed = const Value.absent(),
+                Value<String?> sessionPlanJson = const Value.absent(),
+                Value<int> activeElapsedMs = const Value.absent(),
                 Value<String> localeUsed = const Value.absent(),
                 Value<bool> assistedByCaregiver = const Value.absent(),
                 Value<String> status = const Value.absent(),
@@ -5108,6 +5537,11 @@ class $$AssessmentSessionsTableTableManager
                 id: id,
                 profileId: profileId,
                 assessmentTypeId: assessmentTypeId,
+                activityCode: activityCode,
+                activityVersion: activityVersion,
+                trialSeed: trialSeed,
+                sessionPlanJson: sessionPlanJson,
+                activeElapsedMs: activeElapsedMs,
                 localeUsed: localeUsed,
                 assistedByCaregiver: assistedByCaregiver,
                 status: status,
@@ -5121,6 +5555,11 @@ class $$AssessmentSessionsTableTableManager
                 required String id,
                 required String profileId,
                 required String assessmentTypeId,
+                Value<String> activityCode = const Value.absent(),
+                Value<int> activityVersion = const Value.absent(),
+                Value<int> trialSeed = const Value.absent(),
+                Value<String?> sessionPlanJson = const Value.absent(),
+                Value<int> activeElapsedMs = const Value.absent(),
                 required String localeUsed,
                 Value<bool> assistedByCaregiver = const Value.absent(),
                 Value<String> status = const Value.absent(),
@@ -5132,6 +5571,11 @@ class $$AssessmentSessionsTableTableManager
                 id: id,
                 profileId: profileId,
                 assessmentTypeId: assessmentTypeId,
+                activityCode: activityCode,
+                activityVersion: activityVersion,
+                trialSeed: trialSeed,
+                sessionPlanJson: sessionPlanJson,
+                activeElapsedMs: activeElapsedMs,
                 localeUsed: localeUsed,
                 assistedByCaregiver: assistedByCaregiver,
                 status: status,
@@ -5764,12 +6208,13 @@ typedef $$PerformanceFeaturesTableCreateCompanionBuilder =
       required int correctCount,
       required int incorrectCount,
       required int missedCount,
+      Value<int> validTimedResponseCount,
       required double accuracyPct,
       required double meanRtMs,
       required double medianRtMs,
       required double rtStdMs,
       required int completionTimeMs,
-      required double consistencyScore,
+      required double responseConsistencyIndex,
       required int computedAt,
       Value<int> rowid,
     });
@@ -5780,12 +6225,13 @@ typedef $$PerformanceFeaturesTableUpdateCompanionBuilder =
       Value<int> correctCount,
       Value<int> incorrectCount,
       Value<int> missedCount,
+      Value<int> validTimedResponseCount,
       Value<double> accuracyPct,
       Value<double> meanRtMs,
       Value<double> medianRtMs,
       Value<double> rtStdMs,
       Value<int> completionTimeMs,
-      Value<double> consistencyScore,
+      Value<double> responseConsistencyIndex,
       Value<int> computedAt,
       Value<int> rowid,
     });
@@ -5878,6 +6324,11 @@ class $$PerformanceFeaturesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get validTimedResponseCount => $composableBuilder(
+    column: $table.validTimedResponseCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<double> get accuracyPct => $composableBuilder(
     column: $table.accuracyPct,
     builder: (column) => ColumnFilters(column),
@@ -5903,8 +6354,8 @@ class $$PerformanceFeaturesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get consistencyScore => $composableBuilder(
-    column: $table.consistencyScore,
+  ColumnFilters<double> get responseConsistencyIndex => $composableBuilder(
+    column: $table.responseConsistencyIndex,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5991,6 +6442,11 @@ class $$PerformanceFeaturesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get validTimedResponseCount => $composableBuilder(
+    column: $table.validTimedResponseCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<double> get accuracyPct => $composableBuilder(
     column: $table.accuracyPct,
     builder: (column) => ColumnOrderings(column),
@@ -6016,8 +6472,8 @@ class $$PerformanceFeaturesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get consistencyScore => $composableBuilder(
-    column: $table.consistencyScore,
+  ColumnOrderings<double> get responseConsistencyIndex => $composableBuilder(
+    column: $table.responseConsistencyIndex,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -6077,6 +6533,11 @@ class $$PerformanceFeaturesTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<int> get validTimedResponseCount => $composableBuilder(
+    column: $table.validTimedResponseCount,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<double> get accuracyPct => $composableBuilder(
     column: $table.accuracyPct,
     builder: (column) => column,
@@ -6098,8 +6559,8 @@ class $$PerformanceFeaturesTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<double> get consistencyScore => $composableBuilder(
-    column: $table.consistencyScore,
+  GeneratedColumn<double> get responseConsistencyIndex => $composableBuilder(
+    column: $table.responseConsistencyIndex,
     builder: (column) => column,
   );
 
@@ -6202,12 +6663,13 @@ class $$PerformanceFeaturesTableTableManager
                 Value<int> correctCount = const Value.absent(),
                 Value<int> incorrectCount = const Value.absent(),
                 Value<int> missedCount = const Value.absent(),
+                Value<int> validTimedResponseCount = const Value.absent(),
                 Value<double> accuracyPct = const Value.absent(),
                 Value<double> meanRtMs = const Value.absent(),
                 Value<double> medianRtMs = const Value.absent(),
                 Value<double> rtStdMs = const Value.absent(),
                 Value<int> completionTimeMs = const Value.absent(),
-                Value<double> consistencyScore = const Value.absent(),
+                Value<double> responseConsistencyIndex = const Value.absent(),
                 Value<int> computedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PerformanceFeaturesCompanion(
@@ -6216,12 +6678,13 @@ class $$PerformanceFeaturesTableTableManager
                 correctCount: correctCount,
                 incorrectCount: incorrectCount,
                 missedCount: missedCount,
+                validTimedResponseCount: validTimedResponseCount,
                 accuracyPct: accuracyPct,
                 meanRtMs: meanRtMs,
                 medianRtMs: medianRtMs,
                 rtStdMs: rtStdMs,
                 completionTimeMs: completionTimeMs,
-                consistencyScore: consistencyScore,
+                responseConsistencyIndex: responseConsistencyIndex,
                 computedAt: computedAt,
                 rowid: rowid,
               ),
@@ -6232,12 +6695,13 @@ class $$PerformanceFeaturesTableTableManager
                 required int correctCount,
                 required int incorrectCount,
                 required int missedCount,
+                Value<int> validTimedResponseCount = const Value.absent(),
                 required double accuracyPct,
                 required double meanRtMs,
                 required double medianRtMs,
                 required double rtStdMs,
                 required int completionTimeMs,
-                required double consistencyScore,
+                required double responseConsistencyIndex,
                 required int computedAt,
                 Value<int> rowid = const Value.absent(),
               }) => PerformanceFeaturesCompanion.insert(
@@ -6246,12 +6710,13 @@ class $$PerformanceFeaturesTableTableManager
                 correctCount: correctCount,
                 incorrectCount: incorrectCount,
                 missedCount: missedCount,
+                validTimedResponseCount: validTimedResponseCount,
                 accuracyPct: accuracyPct,
                 meanRtMs: meanRtMs,
                 medianRtMs: medianRtMs,
                 rtStdMs: rtStdMs,
                 completionTimeMs: completionTimeMs,
-                consistencyScore: consistencyScore,
+                responseConsistencyIndex: responseConsistencyIndex,
                 computedAt: computedAt,
                 rowid: rowid,
               ),

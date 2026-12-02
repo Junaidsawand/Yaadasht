@@ -103,9 +103,9 @@ class HomeDashboardScreen extends ConsumerWidget {
                   YaadashtNavCard(
                     icon: Icons.extension_rounded,
                     title: l10n.cardAssessmentsTitle,
-                    subtitle: l10n.cardAssessmentsSubtitle,
-                    statusLabel: l10n.statusUpcoming,
-                    isUpcoming: true,
+                    subtitle: l10n.cardAssessmentsActiveSubtitle,
+                    statusLabel: l10n.statusReady,
+                    isUpcoming: false,
                     onTap: () => context.push('/assessments'),
                   ),
                   const SizedBox(height: 12),

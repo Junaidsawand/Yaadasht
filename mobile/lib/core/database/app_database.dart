@@ -25,7 +25,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -34,7 +34,38 @@ class AppDatabase extends _$AppDatabase {
       await _seedAssessmentTypes();
     },
     onUpgrade: (Migrator m, int from, int to) async {
-      // Reserved for future schema migrations in Milestones 2–5.
+      if (from < 2) {
+        await m.addColumn(assessmentSessions, assessmentSessions.activityCode);
+        await m.addColumn(
+          assessmentSessions,
+          assessmentSessions.activityVersion,
+        );
+        await m.addColumn(assessmentSessions, assessmentSessions.trialSeed);
+        await m.addColumn(
+          assessmentSessions,
+          assessmentSessions.sessionPlanJson,
+        );
+        await m.addColumn(
+          assessmentSessions,
+          assessmentSessions.activeElapsedMs,
+        );
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS uq_responses_session_trial '
+          'ON assessment_responses (session_id, trial_key)',
+        );
+        await m.addColumn(
+          performanceFeatures,
+          performanceFeatures.validTimedResponseCount,
+        );
+        await customStatement(
+          'ALTER TABLE performance_features '
+          'RENAME COLUMN consistency_score TO response_consistency_index',
+        );
+        await customStatement(
+          "UPDATE assessment_types SET is_active = 1 "
+          "WHERE id IN ('memory', 'attention')",
+        );
+      }
     },
     beforeOpen: (OpeningDetails details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -48,14 +79,14 @@ class AppDatabase extends _$AppDatabase {
         id: 'memory',
         domainCode: 'memory',
         defaultTrialCount: 8,
-        isActive: const Value(false),
+        isActive: const Value(true),
         createdAt: now,
       ),
       AssessmentTypesCompanion.insert(
         id: 'attention',
         domainCode: 'attention',
         defaultTrialCount: 12,
-        isActive: const Value(false),
+        isActive: const Value(true),
         createdAt: now,
       ),
       AssessmentTypesCompanion.insert(

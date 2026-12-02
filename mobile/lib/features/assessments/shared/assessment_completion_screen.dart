@@ -1,0 +1,227 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../app/theme.dart';
+import '../../../core/database/assessment_repository.dart';
+import '../../../core/l10n/app_localizations.dart';
+import '../../../shared/widgets/research_disclaimer_banner.dart';
+import 'assessment_l10n_helper.dart';
+
+/// Displays descriptive, non-diagnostic performance summary after session completion.
+class AssessmentCompletionScreen extends StatelessWidget {
+  const AssessmentCompletionScreen({super.key, required this.bundle});
+
+  final SessionCompletionBundle bundle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final features = bundle.features;
+    final analysis = bundle.analysis;
+
+    double? partialPct;
+    try {
+      final decoded = jsonDecode(analysis.explanationJson);
+      if (decoded is Map<String, dynamic> &&
+          decoded['meanPartialRecallPct'] is num) {
+        partialPct = (decoded['meanPartialRecallPct'] as num).toDouble();
+      }
+    } catch (_) {}
+
+    final hasTimedRts = features.validTimedResponseCount > 0;
+
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: Text(l10n.completionTitle),
+      ),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Card(
+                    color: YaadashtColors.primaryContainer.withValues(
+                      alpha: 0.45,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        children: [
+                          const Icon(
+                            Icons.task_alt_rounded,
+                            size: 56,
+                            color: YaadashtColors.primary,
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            AssessmentL10n.activityTitle(
+                              l10n,
+                              bundle.session.activityCode,
+                            ),
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.headlineSmall,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            l10n.completionSubtitle,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            AssessmentL10n.summaryBandText(
+                              l10n,
+                              analysis.summaryBand,
+                            ),
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: YaadashtColors.onPrimaryContainer,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        children: [
+                          _MetricRow(
+                            label: l10n.metricAccuracy,
+                            value: '${features.accuracyPct.toStringAsFixed(1)}%',
+                          ),
+                          if (partialPct != null)
+                            _MetricRow(
+                              label: l10n.metricPartialRecall,
+                              value: '${partialPct.toStringAsFixed(1)}%',
+                            ),
+                          _MetricRow(
+                            label: l10n.metricCorrectTrials,
+                            value: '${features.correctCount}',
+                          ),
+                          _MetricRow(
+                            label: l10n.metricIncorrectTrials,
+                            value: '${features.incorrectCount}',
+                          ),
+                          _MetricRow(
+                            label: l10n.metricMissedTrials,
+                            value: '${features.missedCount}',
+                          ),
+                          _MetricRow(
+                            label: l10n.metricValidTimed,
+                            value: '${features.validTimedResponseCount}',
+                          ),
+                          _MetricRow(
+                            label: l10n.metricMeanRt,
+                            value:
+                                hasTimedRts
+                                    ? l10n.millisecondsUnit(
+                                      features.meanRtMs.toStringAsFixed(0),
+                                    )
+                                    : l10n.metricsNotAvailableRt,
+                          ),
+                          _MetricRow(
+                            label: l10n.metricMedianRt,
+                            value:
+                                hasTimedRts
+                                    ? l10n.millisecondsUnit(
+                                      features.medianRtMs.toStringAsFixed(0),
+                                    )
+                                    : l10n.metricsNotAvailableRt,
+                          ),
+                          _MetricRow(
+                            label: l10n.metricRtStd,
+                            value:
+                                features.validTimedResponseCount >= 2
+                                    ? l10n.millisecondsUnit(
+                                      features.rtStdMs.toStringAsFixed(0),
+                                    )
+                                    : '—',
+                          ),
+                          _MetricRow(
+                            label: l10n.metricConsistency,
+                            value:
+                                '${features.responseConsistencyIndex.toStringAsFixed(1)} / 100',
+                          ),
+                          _MetricRow(
+                            label: l10n.metricDuration,
+                            value: l10n.secondsUnit(
+                              (features.completionTimeMs / 1000.0)
+                                  .toStringAsFixed(1),
+                            ),
+                            isLast: true,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const ResearchDisclaimerBanner(),
+                  const SizedBox(height: 20),
+                  FilledButton.icon(
+                    onPressed: () => context.go('/assessments'),
+                    icon: const Icon(Icons.extension_rounded),
+                    label: Text(l10n.backToActivitiesAction),
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: () => context.go('/dashboard'),
+                    icon: const Icon(Icons.home_outlined),
+                    label: Text(l10n.backToDashboardAction),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _MetricRow extends StatelessWidget {
+  const _MetricRow({
+    required this.label,
+    required this.value,
+    this.isLast = false,
+  });
+
+  final String label;
+  final String value;
+  final bool isLast;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Row(
+            children: [
+              Expanded(child: Text(label, style: theme.textTheme.bodyLarge)),
+              const SizedBox(width: 12),
+              Text(
+                value,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: YaadashtColors.primaryDark,
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (!isLast) const Divider(height: 1),
+      ],
+    );
+  }
+}

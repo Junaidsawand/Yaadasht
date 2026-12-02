@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../database/app_database.dart';
+import '../database/assessment_repository.dart';
 import '../database/profile_repository.dart';
 import '../l10n/locale_support.dart';
 
@@ -128,3 +129,21 @@ final sessionCountProvider = FutureProvider<int>((ref) {
   final activeId = ref.watch(activeProfileIdProvider);
   return ref.watch(profileRepositoryProvider).countSessionsForProfile(activeId);
 });
+
+final assessmentRepositoryProvider = Provider<AssessmentRepository>((ref) {
+  return AssessmentRepository(ref.watch(appDatabaseProvider));
+});
+
+/// Overrideable seed generator for deterministic widget testing.
+final trialSeedFactoryProvider = Provider<int Function()>((ref) {
+  return () => DateTime.now().microsecondsSinceEpoch & 0x7fffffff;
+});
+
+final recoverableSessionProvider = FutureProvider<AssessmentSessionRecord?>((
+  ref,
+) {
+  final activeId = ref.watch(activeProfileIdProvider);
+  if (activeId == null) return Future.value(null);
+  return ref.watch(assessmentRepositoryProvider).getRecoverableSession(activeId);
+});
+

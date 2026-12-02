@@ -1,45 +1,61 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/theme.dart';
+import '../../../core/database/app_database.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/providers/app_providers.dart';
 import '../../../shared/widgets/research_disclaimer_banner.dart';
 import '../../../shared/widgets/yaadasht_nav_card.dart';
+import 'assessment_l10n_helper.dart';
+import 'assessment_models.dart';
 
-/// Displays the four planned cognitive screening domains without fake active buttons.
-class AssessmentCategoriesScreen extends StatelessWidget {
+/// Displays active Memory & Attention screening activities, recovery banner, and upcoming M3 domains.
+class AssessmentCategoriesScreen extends ConsumerWidget {
   const AssessmentCategoriesScreen({super.key});
 
+  Future<void> _startActivity(
+    BuildContext context,
+    WidgetRef ref,
+    String activityCode,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final activeProfile = ref.read(activeProfileProvider);
+    if (activeProfile == null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.profileRequiredNotice)));
+      context.push('/profiles');
+      return;
+    }
+
+    final existing = await ref
+        .read(assessmentRepositoryProvider)
+        .getRecoverableSession(activeProfile.id);
+    if (existing != null && context.mounted) {
+      await ref
+          .read(assessmentRepositoryProvider)
+          .abandonSession(
+            sessionId: existing.id,
+            activeElapsedMs: existing.activeElapsedMs,
+          );
+      ref.invalidate(recoverableSessionProvider);
+    }
+
+    if (context.mounted) {
+      context.push('/assessments/run/$activityCode');
+    }
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-
-    final domains = [
-      (
-        icon: Icons.photo_library_outlined,
-        title: l10n.domainMemoryTitle,
-        desc: l10n.domainMemoryDesc,
-        badge: l10n.milestone2Badge,
-      ),
-      (
-        icon: Icons.center_focus_strong_outlined,
-        title: l10n.domainAttentionTitle,
-        desc: l10n.domainAttentionDesc,
-        badge: l10n.milestone2Badge,
-      ),
-      (
-        icon: Icons.account_tree_outlined,
-        title: l10n.domainExecutiveTitle,
-        desc: l10n.domainExecutiveDesc,
-        badge: l10n.milestone3Badge,
-      ),
-      (
-        icon: Icons.grid_view_rounded,
-        title: l10n.domainVisuospatialTitle,
-        desc: l10n.domainVisuospatialDesc,
-        badge: l10n.milestone3Badge,
-      ),
-    ];
+    final activeProfile = ref.watch(activeProfileProvider);
+    final recoverableAsync = ref.watch(recoverableSessionProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.assessmentsTitle)),
@@ -52,93 +68,282 @@ class AssessmentCategoriesScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: YaadashtColors.warningBg,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: YaadashtColors.warningBorder.withValues(
-                          alpha: 0.5,
-                        ),
-                      ),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Icon(
-                          Icons.schedule_rounded,
-                          color: YaadashtColors.warningText,
-                          size: 26,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            l10n.assessmentsNotice,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: YaadashtColors.warningText,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  for (final domain in domains) ...[
+                  if (activeProfile == null) ...[
                     Card(
+                      color: YaadashtColors.warningBg,
                       child: Padding(
-                        padding: const EdgeInsets.all(18),
-                        child: Row(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              width: 52,
-                              height: 52,
-                              decoration: BoxDecoration(
-                                color: YaadashtColors.surfaceMuted,
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Icon(
-                                domain.icon,
-                                size: 28,
-                                color: YaadashtColors.textSecondary,
+                            Text(
+                              l10n.profileRequiredNotice,
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                color: YaadashtColors.warningText,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    domain.title,
-                                    style: theme.textTheme.titleLarge,
-                                  ),
-                                  const SizedBox(height: 6),
-                                  StatusPill(
-                                    label: domain.badge,
-                                    isUpcoming: true,
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    domain.desc,
-                                    style: theme.textTheme.bodyMedium,
-                                  ),
-                                ],
-                              ),
+                            const SizedBox(height: 10),
+                            FilledButton.icon(
+                              onPressed: () => context.push('/profiles'),
+                              icon: const Icon(Icons.people_outline_rounded),
+                              label: Text(l10n.navProfiles),
                             ),
                           ],
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 16),
                   ],
-                  const SizedBox(height: 6),
+                  recoverableAsync.when(
+                    loading: () => const SizedBox.shrink(),
+                    error: (_, __) => const SizedBox.shrink(),
+                    data: (session) {
+                      if (session == null) return const SizedBox.shrink();
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: _RecoverableSessionCard(session: session),
+                      );
+                    },
+                  ),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: YaadashtColors.primaryContainer.withValues(
+                        alpha: 0.45,
+                      ),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Text(
+                      l10n.assessmentsActiveNotice,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: YaadashtColors.onPrimaryContainer,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(l10n.domainMemoryTitle, style: theme.textTheme.titleLarge),
+                  const SizedBox(height: 10),
+                  YaadashtNavCard(
+                    icon: Icons.photo_library_outlined,
+                    title: l10n.activityMemoryRecallTitle,
+                    subtitle: l10n.activityMemoryRecallDesc,
+                    statusLabel: l10n.statusReady,
+                    isUpcoming: false,
+                    onTap:
+                        () => _startActivity(
+                          context,
+                          ref,
+                          ActivityCodes.memoryObjectRecall,
+                        ),
+                  ),
+                  const SizedBox(height: 12),
+                  YaadashtNavCard(
+                    icon: Icons.view_module_outlined,
+                    title: l10n.activityMemoryPairTitle,
+                    subtitle: l10n.activityMemoryPairDesc,
+                    statusLabel: l10n.statusReady,
+                    isUpcoming: false,
+                    onTap:
+                        () => _startActivity(
+                          context,
+                          ref,
+                          ActivityCodes.memoryPairMatch,
+                        ),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    l10n.domainAttentionTitle,
+                    style: theme.textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 10),
+                  YaadashtNavCard(
+                    icon: Icons.center_focus_strong_outlined,
+                    title: l10n.activityAttentionScanTitle,
+                    subtitle: l10n.activityAttentionScanDesc,
+                    statusLabel: l10n.statusReady,
+                    isUpcoming: false,
+                    onTap:
+                        () => _startActivity(
+                          context,
+                          ref,
+                          ActivityCodes.attentionTargetScan,
+                        ),
+                  ),
+                  const SizedBox(height: 12),
+                  YaadashtNavCard(
+                    icon: Icons.rule_rounded,
+                    title: l10n.activityAttentionRuleTitle,
+                    subtitle: l10n.activityAttentionRuleDesc,
+                    statusLabel: l10n.statusReady,
+                    isUpcoming: false,
+                    onTap:
+                        () => _startActivity(
+                          context,
+                          ref,
+                          ActivityCodes.attentionRuleDiscrimination,
+                        ),
+                  ),
+                  const SizedBox(height: 20),
+                  _UpcomingDomainCard(
+                    icon: Icons.account_tree_outlined,
+                    title: l10n.domainExecutiveTitle,
+                    desc: l10n.domainExecutiveDesc,
+                    badge: l10n.milestone3Badge,
+                  ),
+                  const SizedBox(height: 12),
+                  _UpcomingDomainCard(
+                    icon: Icons.grid_view_rounded,
+                    title: l10n.domainVisuospatialTitle,
+                    desc: l10n.domainVisuospatialDesc,
+                    badge: l10n.milestone3Badge,
+                  ),
+                  const SizedBox(height: 16),
                   const ResearchDisclaimerBanner(),
                 ],
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RecoverableSessionCard extends ConsumerWidget {
+  const _RecoverableSessionCard({required this.session});
+
+  final AssessmentSessionRecord session;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    var totalTrials = 0;
+    if (session.sessionPlanJson != null) {
+      try {
+        final decoded = jsonDecode(session.sessionPlanJson!) as Map<String, dynamic>;
+        totalTrials = (decoded['trials'] as List).length;
+      } catch (_) {}
+    }
+
+    return FutureBuilder<List<AssessmentResponseRecord>>(
+      future: ref
+          .read(assessmentRepositoryProvider)
+          .getSessionResponses(session.id),
+      builder: (context, snapshot) {
+        final completed = snapshot.data?.length ?? 0;
+        final activityTitle = AssessmentL10n.activityTitle(
+          l10n,
+          session.activityCode,
+        );
+
+        return Card(
+          color: YaadashtColors.secondaryContainer.withValues(alpha: 0.7),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.resumeSessionBannerTitle,
+                  style: theme.textTheme.titleLarge,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.resumeSessionBannerBody(
+                    activityTitle,
+                    completed,
+                    totalTrials,
+                  ),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: YaadashtColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    FilledButton.icon(
+                      onPressed:
+                          () => context.push('/assessments/resume/${session.id}'),
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(l10n.resumeAction),
+                    ),
+                    OutlinedButton(
+                      onPressed: () async {
+                        await ref
+                            .read(assessmentRepositoryProvider)
+                            .abandonSession(
+                              sessionId: session.id,
+                              activeElapsedMs: session.activeElapsedMs,
+                            );
+                        ref.invalidate(recoverableSessionProvider);
+                      },
+                      child: Text(l10n.discardAction),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _UpcomingDomainCard extends StatelessWidget {
+  const _UpcomingDomainCard({
+    required this.icon,
+    required this.title,
+    required this.desc,
+    required this.badge,
+  });
+
+  final IconData icon;
+  final String title;
+  final String desc;
+  final String badge;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                color: YaadashtColors.surfaceMuted,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(
+                icon,
+                size: 28,
+                color: YaadashtColors.textSecondary,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: theme.textTheme.titleLarge),
+                  const SizedBox(height: 6),
+                  StatusPill(label: badge, isUpcoming: true),
+                  const SizedBox(height: 8),
+                  Text(desc, style: theme.textTheme.bodyMedium),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

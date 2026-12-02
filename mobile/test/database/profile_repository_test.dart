@@ -24,7 +24,11 @@ void main() {
       'executive',
       'visuospatial',
     });
-    expect(types.every((e) => !e.isActive), isTrue);
+    final byCode = {for (final t in types) t.domainCode: t};
+    expect(byCode['memory']!.isActive, isTrue);
+    expect(byCode['attention']!.isActive, isTrue);
+    expect(byCode['executive']!.isActive, isFalse);
+    expect(byCode['visuospatial']!.isActive, isFalse);
   });
 
   test('profile CRUD creates, reads, updates, and deletes profiles', () async {
