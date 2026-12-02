@@ -6,6 +6,9 @@ import '../database/app_database.dart';
 import '../database/assessment_repository.dart';
 import '../database/profile_repository.dart';
 import '../l10n/locale_support.dart';
+import '../../features/analytics/analysis_result_model.dart';
+import '../../features/analytics/analytics_repository.dart';
+import '../../features/analytics/analytics_service.dart';
 
 abstract final class PrefKeys {
   static const String localeCode = 'yaadasht.locale_code';
@@ -145,5 +148,19 @@ final recoverableSessionProvider = FutureProvider<AssessmentSessionRecord?>((
   final activeId = ref.watch(activeProfileIdProvider);
   if (activeId == null) return Future.value(null);
   return ref.watch(assessmentRepositoryProvider).getRecoverableSession(activeId);
+});
+
+final analyticsRepositoryProvider = Provider<AnalyticsRepository>((ref) {
+  return AnalyticsRepository(ref.watch(appDatabaseProvider));
+});
+
+final analyticsServiceProvider = Provider<AnalyticsService>((ref) {
+  return AnalyticsService(ref.watch(analyticsRepositoryProvider));
+});
+
+final profileAnalysisProvider = FutureProvider<ProfileAnalysisBundle?>((ref) {
+  final activeId = ref.watch(activeProfileIdProvider);
+  if (activeId == null) return Future.value(null);
+  return ref.watch(analyticsServiceProvider).analyzeProfile(activeId);
 });
 

@@ -646,7 +646,7 @@ abstract class AppLocalizations {
   /// No description provided for @historyEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Historical performance charts and session logs will become available in Milestone 4 once screening activities are active.'**
+  /// **'Historical performance charts and trend views will arrive in Milestone 5, built on the Milestone 4 offline analytics engine.'**
   String get historyEmptyBody;
 
   /// No description provided for @historySessionCount.
@@ -1446,6 +1446,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Insufficient comparable trials'**
   String get metricNotEnoughComparable;
+
+  /// No description provided for @expSessionCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {attempted} of {scheduled} scheduled steps with valid responses.'**
+  String expSessionCompleted(Object attempted, Object scheduled);
+
+  /// No description provided for @expSessionCompletedWithTimeouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {attempted} of {scheduled} scheduled steps ({missed} timed-out or unrecorded steps).'**
+  String expSessionCompletedWithTimeouts(Object attempted, Object missed, Object scheduled);
+
+  /// No description provided for @expSessionZeroValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Session recorded {scheduled} scheduled steps with zero valid timed responses.'**
+  String expSessionZeroValid(Object scheduled);
+
+  /// No description provided for @expSessionIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Session ({status}) cannot be included as a valid completed record.'**
+  String expSessionIncomplete(Object status);
+
+  /// No description provided for @expAccuracyDescriptive.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact-match scheduled accuracy was {scheduledPct}% ({correct} of {scheduled}); attempted-step accuracy was {attemptedPct}% ({correct} of {attempted}).'**
+  String expAccuracyDescriptive(Object attempted, Object attemptedPct, Object correct, Object scheduled, Object scheduledPct);
+
+  /// No description provided for @expRtSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Median response time across {count} valid timed responses was {medianMs} ms (mean {meanMs} ms).'**
+  String expRtSummary(Object count, Object meanMs, Object medianMs);
+
+  /// No description provided for @expConsistencyAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Descriptive response consistency index was {score} across {count} valid timed responses.'**
+  String expConsistencyAvailable(Object count, Object score);
+
+  /// No description provided for @expMemoryPartialRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean partial item recall across scheduled memory steps was {pct}%.'**
+  String expMemoryPartialRecall(Object pct);
+
+  /// No description provided for @expAttentionScanPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean partial target hit rate across scheduled scan steps was {pct}% ({commissions} distractor taps).'**
+  String expAttentionScanPartial(Object commissions, Object pct);
+
+  /// No description provided for @expExecSwitchCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Exploratory cue-switch time difference was {deltaMs} ms (preliminary research metric).'**
+  String expExecSwitchCost(Object deltaMs);
+
+  /// No description provided for @expExecSeqPositional.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean positional sequence match across scheduled steps was {pct}% (exploratory).'**
+  String expExecSeqPositional(Object pct);
+
+  /// No description provided for @expVisMatrixOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean Jaccard spatial overlap was {jaccardPct}% across scheduled matrix steps (partial hit overlap {partialPct}%).'**
+  String expVisMatrixOverlap(Object jaccardPct, Object partialPct);
+
+  /// No description provided for @expVisRotationErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded {mirrorCount} mirror distractor selections and {structuralCount} structural distractor selections.'**
+  String expVisRotationErrors(Object mirrorCount, Object structuralCount);
+
+  /// No description provided for @expVisRotationDisparity.
+  ///
+  /// In en, this message translates to:
+  /// **'Exploratory 4-block 180° vs 90° time difference was {deltaMs} ms (270° folded into 90° bin; 5-block excluded).'**
+  String expVisRotationDisparity(Object deltaMs);
+
+  /// No description provided for @expDomainPartialCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'{domainName}: {completed} of {total} prototype activities have valid completed sessions (partial coverage; non-diagnostic).'**
+  String expDomainPartialCoverage(Object completed, Object domainName, Object total);
+
+  /// No description provided for @expDomainFullCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'{domainName}: Both prototype activities ({completed} of {total}) have valid completed sessions (descriptive grouping; non-diagnostic).'**
+  String expDomainFullCoverage(Object completed, Object domainName, Object total);
+
+  /// No description provided for @expDomainEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'{domainName}: No valid completed sessions recorded yet.'**
+  String expDomainEmpty(Object domainName);
+
+  /// No description provided for @expDomainMissingActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'{domainName}: No valid completed sessions yet for {activityName}.'**
+  String expDomainMissingActivity(Object activityName, Object domainName);
+
+  /// No description provided for @expLongitudinalDiffPct.
+  ///
+  /// In en, this message translates to:
+  /// **'{metricName} measured {laterVal}% in this session versus {earlierVal}% earlier (change of {deltaPp} pp, {direction}).'**
+  String expLongitudinalDiffPct(Object deltaPp, Object direction, Object earlierVal, Object laterVal, Object metricName);
+
+  /// No description provided for @expLongitudinalDiffRt.
+  ///
+  /// In en, this message translates to:
+  /// **'{metricName} measured {laterMs} ms in this session versus {earlierMs} ms earlier (difference of {deltaMs} ms, {direction}).'**
+  String expLongitudinalDiffRt(Object deltaMs, Object direction, Object earlierMs, Object laterMs, Object metricName);
+
+  /// No description provided for @expLongitudinalNoDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'{metricName} showed no meaningful numerical difference between sessions ({earlierVal} vs {laterVal}).'**
+  String expLongitudinalNoDiff(Object earlierVal, Object laterVal, Object metricName);
+
+  /// No description provided for @expInsufficientDataForMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Observation withheld for {metricName}: recorded {observed} of {required} required valid observations ({reason}).'**
+  String expInsufficientDataForMetric(Object metricName, Object observed, Object reason, Object required);
+
+  /// No description provided for @expSessionsNotComparable.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitudinal comparison unavailable for {metricName} ({reason}).'**
+  String expSessionsNotComparable(Object metricName, Object reason);
+
+  /// No description provided for @expRepeatedExposureCaveat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeated exposure caveat: {priorTrials} earlier session(s) had recorded trials ({priorCompleted} completed). Familiarity, fatigue, or testing conditions may influence scores.'**
+  String expRepeatedExposureCaveat(Object priorCompleted, Object priorTrials);
+
+  /// No description provided for @expRepeatedExposureAssistedCaveat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeated exposure caveat: {priorTrials} earlier session(s) had recorded trials ({priorCompleted} completed; {priorAssisted} caregiver-assisted, which does not represent independent participation). Familiarity, fatigue, or assistance conditions may influence scores.'**
+  String expRepeatedExposureAssistedCaveat(Object priorAssisted, Object priorCompleted, Object priorTrials);
+
+  /// No description provided for @expQualityCaregiverAssisted.
+  ///
+  /// In en, this message translates to:
+  /// **'Context note: Caregiver assistance was recorded for this session.'**
+  String get expQualityCaregiverAssisted;
+
+  /// No description provided for @expQualityInterruptionUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Context note: Prior pause or recovery transitions are not logged on completed records under database schema v3.'**
+  String get expQualityInterruptionUnknown;
+
+  /// No description provided for @expQualityMissingPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality warning: Original session plan unavailable; denominator uses {recorded} recorded rows only.'**
+  String expQualityMissingPlan(Object recorded);
+
+  /// No description provided for @expQualityFastRts.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality note: {count} response(s) occurred faster than 100 ms.'**
+  String expQualityFastRts(Object count);
+
+  /// No description provided for @expQualityDurationMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality warning: Active duration was withheld because persisted duration counters differed.'**
+  String get expQualityDurationMismatch;
+
+  /// No description provided for @dirIncreased.
+  ///
+  /// In en, this message translates to:
+  /// **'increased'**
+  String get dirIncreased;
+
+  /// No description provided for @dirDecreased.
+  ///
+  /// In en, this message translates to:
+  /// **'decreased'**
+  String get dirDecreased;
+
+  /// No description provided for @dirNoMeaningfulDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'no meaningful numerical difference'**
+  String get dirNoMeaningfulDiff;
+
+  /// No description provided for @analyticsSectionDomains.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain Overview'**
+  String get analyticsSectionDomains;
+
+  /// No description provided for @analyticsSectionSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Session History & Metrics'**
+  String get analyticsSectionSessions;
+
+  /// No description provided for @analyticsSessionDetailsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanations & Data Quality'**
+  String get analyticsSessionDetailsLabel;
+
+  /// No description provided for @analyticsMetricWithheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Withheld'**
+  String get analyticsMetricWithheld;
+
+  /// No description provided for @analyticsExploratoryTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Exploratory'**
+  String get analyticsExploratoryTag;
+
+  /// No description provided for @analyticsBlockedSessionTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked / Incomplete'**
+  String get analyticsBlockedSessionTag;
+
+  /// No description provided for @analyticsIncompleteCountNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete or blocked sessions in local records: {count}'**
+  String analyticsIncompleteCountNote(int count);
+
+  /// No description provided for @analyticsStartFirstActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Activities'**
+  String get analyticsStartFirstActivity;
+
+  /// No description provided for @analyticsValidCompletedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{valid} valid completed of {total} recorded session(s)'**
+  String analyticsValidCompletedCount(Object total, Object valid);
+
+  /// No description provided for @analyticsNoComparableBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'No prior comparable baseline yet'**
+  String get analyticsNoComparableBaseline;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -21,8 +21,8 @@ Yaadasht is an offline-first, multilingual preliminary cognitive screening proto
 | FR-05 | Assessment: Attention | Target identification & number/pattern recognition recording hits, false positives, misses, and reaction time. | Must | Planned (M2) |
 | FR-06 | Assessment: Executive | Sequencing & simple planning tasks recording errors, completion time, and step consistency. | Must | Planned (M3) |
 | FR-07 | Assessment: Visuospatial | Visual pattern matching & spatial arrangement recording accuracy and completion status. | Must | Planned (M3) |
-| FR-08 | Analytics | Extract session features and generate explainable on-device statistical & rule-based summaries plus session-over-session deltas. | Must | Planned (M4) |
-| FR-09 | History & Charts | Display historical domain scores and response time trends using `fl_chart`. | Must | Planned (M4) |
+| FR-08 | Analytics | Extract session features and generate explainable on-device descriptive statistical summaries, data-quality checks, plus longitudinal comparisons and explanations (`M4`: Analytics & Explainability Engine). | Must | Active (M4) |
+| FR-09 | History & Charts | Display historical domain views and response time trends using `fl_chart` (`M5`: migrated from M4 per M4.0 `v3.1` scope decision keeping M4 engine-only). | Must | Planned (M5) |
 | FR-10 | PDF Reports | Generate and share/print localized offline PDF summary reports containing non-diagnostic disclaimers. | Must | Planned (M5) |
 | FR-11 | Companion API | Provide optional FastAPI endpoints for anonymized research export ingestion and Python batch analysis. | Should | Scaffolded (M0) |
 

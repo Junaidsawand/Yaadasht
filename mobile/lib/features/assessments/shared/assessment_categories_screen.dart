@@ -333,6 +333,8 @@ class _RecoverableSessionCard extends ConsumerWidget {
                               activeElapsedMs: session.activeElapsedMs,
                             );
                         ref.invalidate(recoverableSessionProvider);
+                        ref.invalidate(sessionCountProvider);
+                        ref.invalidate(profileAnalysisProvider);
                       },
                       child: Text(l10n.discardAction),
                     ),

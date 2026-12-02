@@ -288,7 +288,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get historyEmptyTitle => 'ابھی کوئی مکمل سیشن موجود نہیں';
 
   @override
-  String get historyEmptyBody => 'اسکریننگ سرگرمیاں فعال ہونے کے بعد مرحلہ ۴ میں تاریخی گراف اور سیشن ریکارڈ دستیاب ہوں گے۔';
+  String get historyEmptyBody => 'تاریخی چارٹ اور رجحانات مرحلہ ۵ میں دستیاب ہوں گے، جو مرحلہ ۴ کے آف لائن تجزیاتی نظام پر مبنی ہیں۔';
 
   @override
   String historySessionCount(int count) {
@@ -706,4 +706,191 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get metricNotEnoughComparable => 'ناکافی تقابلی مراحل';
+
+  @override
+  String expSessionCompleted(Object attempted, Object scheduled) {
+    return 'شیڈول کردہ $scheduled میں سے $attempted مراحل درست ریکارڈ ہوئے۔';
+  }
+
+  @override
+  String expSessionCompletedWithTimeouts(Object attempted, Object missed, Object scheduled) {
+    return 'شیڈول کردہ $scheduled میں سے $attempted مراحل مکمل ہوئے ($missed مراحل وقت ختم ہونے یا عدم اندراج کے باعث چھوٹے)۔';
+  }
+
+  @override
+  String expSessionZeroValid(Object scheduled) {
+    return '$scheduled شیڈول مراحل میں کوئی وقت شدہ جواب ریکارڈ نہیں ہوا۔';
+  }
+
+  @override
+  String expSessionIncomplete(Object status) {
+    return 'یہ سیشن ($status) مکمل معتبر ریکارڈ کے طور پر شامل نہیں کیا جا سکتا۔';
+  }
+
+  @override
+  String expAccuracyDescriptive(Object attempted, Object attemptedPct, Object correct, Object scheduled, Object scheduledPct) {
+    return 'شیڈول درستگی $scheduledPct% ($scheduled میں سے $correct) رہی؛ کوشش کردہ مراحل میں درستگی $attemptedPct% ($attempted میں سے $correct) رہی۔';
+  }
+
+  @override
+  String expRtSummary(Object count, Object meanMs, Object medianMs) {
+    return '$count وقت شدہ جوابات کا درمیانی وقت $medianMs ملی سیکنڈ (اوسط $meanMs ملی سیکنڈ) رہا۔';
+  }
+
+  @override
+  String expConsistencyAvailable(Object count, Object score) {
+    return '$count وقت شدہ جوابات پر جوابی تسلسل انڈیکس $score رہا۔';
+  }
+
+  @override
+  String expMemoryPartialRecall(Object pct) {
+    return 'یادداشت کے شیڈول مراحل میں اوسط جزوی یادآوری $pct% رہی۔';
+  }
+
+  @override
+  String expAttentionScanPartial(Object commissions, Object pct) {
+    return 'نشان دہی کے شیڈول مراحل میں اوسط جزوی درستگی $pct% رہی ($commissions غلط نشانات منتخب ہوئے)۔';
+  }
+
+  @override
+  String expExecSwitchCost(Object deltaMs) {
+    return 'ابتدائی اصول تبدیلی کا وقتی فرق $deltaMs ملی سیکنڈ رہا (تجرباتی تحقیقی پیمائش)۔';
+  }
+
+  @override
+  String expExecSeqPositional(Object pct) {
+    return 'ترتیب دہی کے شیڈول مراحل میں اوسط مقامی مطابقت $pct% رہی (تجرباتی)۔';
+  }
+
+  @override
+  String expVisMatrixOverlap(Object jaccardPct, Object partialPct) {
+    return 'گرڈ پیٹرن میں اوسط Jaccard مطابقت $jaccardPct% رہی (جزوی مطابقت $partialPct%)۔';
+  }
+
+  @override
+  String expVisRotationErrors(Object mirrorCount, Object structuralCount) {
+    return '$mirrorCount آئینہ عکس اور $structuralCount ساختی غلط انتخاب ریکارڈ ہوئے۔';
+  }
+
+  @override
+  String expVisRotationDisparity(Object deltaMs) {
+    return '۴-بلاک 180° بمقابلہ 90° کا ابتدائی وقتی فرق $deltaMs ملی سیکنڈ رہا (270° کو 90° گروپ میں شامل کیا گیا؛ ۵-بلاک شامل نہیں)۔';
+  }
+
+  @override
+  String expDomainPartialCoverage(Object completed, Object domainName, Object total) {
+    return '$domainName: $total میں سے $completed سرگرمیوں کے مکمل سیشن موجود ہیں (جزوی احاطہ؛ غیر تشخیصی)۔';
+  }
+
+  @override
+  String expDomainFullCoverage(Object completed, Object domainName, Object total) {
+    return '$domainName: دونوں سرگرمیوں ($completed از $total) کے مکمل سیشن موجود ہیں (غیر تشخیصی گروپ بندی)۔';
+  }
+
+  @override
+  String expDomainEmpty(Object domainName) {
+    return '$domainName: ابھی تک کوئی معتبر مکمل سیشن موجود نہیں ہے۔';
+  }
+
+  @override
+  String expDomainMissingActivity(Object activityName, Object domainName) {
+    return '$domainName: $activityName کا ابھی تک کوئی معتبر مکمل سیشن موجود نہیں۔';
+  }
+
+  @override
+  String expLongitudinalDiffPct(Object deltaPp, Object direction, Object earlierVal, Object laterVal, Object metricName) {
+    return '$metricName اس سیشن میں $laterVal% اور پچھلے سیشن میں $earlierVal% رہا ($deltaPp pp کا فرق، $direction)۔';
+  }
+
+  @override
+  String expLongitudinalDiffRt(Object deltaMs, Object direction, Object earlierMs, Object laterMs, Object metricName) {
+    return '$metricName اس سیشن میں $laterMs ملی سیکنڈ اور پچھلے سیشن میں $earlierMs ملی سیکنڈ رہا ($deltaMs ملی سیکنڈ کا فرق، $direction)۔';
+  }
+
+  @override
+  String expLongitudinalNoDiff(Object earlierVal, Object laterVal, Object metricName) {
+    return '$metricName میں دونوں سیشنز کے درمیان کوئی قابلِ ذکر عددی فرق نہیں دیکھا گیا ($earlierVal بمقابلہ $laterVal)۔';
+  }
+
+  @override
+  String expInsufficientDataForMetric(Object metricName, Object observed, Object reason, Object required) {
+    return '$metricName کا حساب موقوف ہے: درکار $required میں سے $observed معتبر مشاہدات موجود ہیں ($reason)۔';
+  }
+
+  @override
+  String expSessionsNotComparable(Object metricName, Object reason) {
+    return '$metricName کے لیے تقابلی تجزیہ دستیاب نہیں ($reason)۔';
+  }
+
+  @override
+  String expRepeatedExposureCaveat(Object priorCompleted, Object priorTrials) {
+    return 'بار بار مشق کی وضاحت: اس سے پہلے $priorTrials سیشن میں مراحل ریکارڈ ہوئے ($priorCompleted مکمل)۔ واقفیت، تھکن یا ماحول نتائج پر اثرانداز ہو سکتے ہیں۔';
+  }
+
+  @override
+  String expRepeatedExposureAssistedCaveat(Object priorAssisted, Object priorCompleted, Object priorTrials) {
+    return 'بار بار مشق کی وضاحت: اس سے پہلے $priorTrials سیشن میں مراحل ریکارڈ ہوئے ($priorCompleted مکمل؛ $priorAssisted نگہداشت کنندہ کی مدد کے ساتھ، جو آزادانہ شرکت کی عکاسی نہیں کرتے)۔ واقفیت، تھکن یا مدد نتائج پر اثرانداز ہو سکتے ہیں۔';
+  }
+
+  @override
+  String get expQualityCaregiverAssisted => 'وضاحتی نوٹ: اس سیشن میں نگہداشت کنندہ کی مدد ریکارڈ کی گئی۔';
+
+  @override
+  String get expQualityInterruptionUnknown => 'وضاحتی نوٹ: ڈیٹابیس اسکیما v3 میں مکمل سیشنز پر سابقہ توقف یا بحالی کی تفصیل محفوظ نہیں ہوتی۔';
+
+  @override
+  String expQualityMissingPlan(Object recorded) {
+    return 'ڈیٹا معیار کی تنبیہ: اصل سیشن پلان دستیاب نہیں؛ حساب صرف $recorded ریکارڈ شدہ مراحل پر مبنی ہے۔';
+  }
+
+  @override
+  String expQualityFastRts(Object count) {
+    return 'ڈیٹا نوٹ: $count جواب 100 ملی سیکنڈ سے کم وقت میں ریکارڈ ہوئے۔';
+  }
+
+  @override
+  String get expQualityDurationMismatch => 'ڈیٹا معیار کی تنبیہ: دورانیے کی دو قدریں مختلف ہونے کی وجہ سے فعال دورانیہ موقوف رکھا گیا۔';
+
+  @override
+  String get dirIncreased => 'اضافہ';
+
+  @override
+  String get dirDecreased => 'کمی';
+
+  @override
+  String get dirNoMeaningfulDiff => 'کوئی قابلِ ذکر عددی فرق نہیں';
+
+  @override
+  String get analyticsSectionDomains => 'ڈومین خلاصہ';
+
+  @override
+  String get analyticsSectionSessions => 'سیشن ریکارڈ اور پیمائشیں';
+
+  @override
+  String get analyticsSessionDetailsLabel => 'وضاحت اور ڈیٹا معیار';
+
+  @override
+  String get analyticsMetricWithheld => 'موقوف';
+
+  @override
+  String get analyticsExploratoryTag => 'تجرباتی';
+
+  @override
+  String get analyticsBlockedSessionTag => 'مسدود / نامکمل';
+
+  @override
+  String analyticsIncompleteCountNote(int count) {
+    return 'مقامی ریکارڈ میں نامکمل یا مسدود سیشنز: $count';
+  }
+
+  @override
+  String get analyticsStartFirstActivity => 'سرگرمیوں پر جائیں';
+
+  @override
+  String analyticsValidCompletedCount(Object total, Object valid) {
+    return '$total ریکارڈ شدہ سیشنز میں سے $valid معتبر مکمل';
+  }
+
+  @override
+  String get analyticsNoComparableBaseline => 'ابھی تک کوئی سابقہ تقابلی بنیادی سیشن موجود نہیں';
 }

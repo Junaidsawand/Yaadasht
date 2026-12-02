@@ -288,7 +288,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyEmptyTitle => 'No Completed Sessions Yet';
 
   @override
-  String get historyEmptyBody => 'Historical performance charts and session logs will become available in Milestone 4 once screening activities are active.';
+  String get historyEmptyBody => 'Historical performance charts and trend views will arrive in Milestone 5, built on the Milestone 4 offline analytics engine.';
 
   @override
   String historySessionCount(int count) {
@@ -706,4 +706,191 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get metricNotEnoughComparable => 'Insufficient comparable trials';
+
+  @override
+  String expSessionCompleted(Object attempted, Object scheduled) {
+    return 'Completed $attempted of $scheduled scheduled steps with valid responses.';
+  }
+
+  @override
+  String expSessionCompletedWithTimeouts(Object attempted, Object missed, Object scheduled) {
+    return 'Completed $attempted of $scheduled scheduled steps ($missed timed-out or unrecorded steps).';
+  }
+
+  @override
+  String expSessionZeroValid(Object scheduled) {
+    return 'Session recorded $scheduled scheduled steps with zero valid timed responses.';
+  }
+
+  @override
+  String expSessionIncomplete(Object status) {
+    return 'Session ($status) cannot be included as a valid completed record.';
+  }
+
+  @override
+  String expAccuracyDescriptive(Object attempted, Object attemptedPct, Object correct, Object scheduled, Object scheduledPct) {
+    return 'Exact-match scheduled accuracy was $scheduledPct% ($correct of $scheduled); attempted-step accuracy was $attemptedPct% ($correct of $attempted).';
+  }
+
+  @override
+  String expRtSummary(Object count, Object meanMs, Object medianMs) {
+    return 'Median response time across $count valid timed responses was $medianMs ms (mean $meanMs ms).';
+  }
+
+  @override
+  String expConsistencyAvailable(Object count, Object score) {
+    return 'Descriptive response consistency index was $score across $count valid timed responses.';
+  }
+
+  @override
+  String expMemoryPartialRecall(Object pct) {
+    return 'Mean partial item recall across scheduled memory steps was $pct%.';
+  }
+
+  @override
+  String expAttentionScanPartial(Object commissions, Object pct) {
+    return 'Mean partial target hit rate across scheduled scan steps was $pct% ($commissions distractor taps).';
+  }
+
+  @override
+  String expExecSwitchCost(Object deltaMs) {
+    return 'Exploratory cue-switch time difference was $deltaMs ms (preliminary research metric).';
+  }
+
+  @override
+  String expExecSeqPositional(Object pct) {
+    return 'Mean positional sequence match across scheduled steps was $pct% (exploratory).';
+  }
+
+  @override
+  String expVisMatrixOverlap(Object jaccardPct, Object partialPct) {
+    return 'Mean Jaccard spatial overlap was $jaccardPct% across scheduled matrix steps (partial hit overlap $partialPct%).';
+  }
+
+  @override
+  String expVisRotationErrors(Object mirrorCount, Object structuralCount) {
+    return 'Recorded $mirrorCount mirror distractor selections and $structuralCount structural distractor selections.';
+  }
+
+  @override
+  String expVisRotationDisparity(Object deltaMs) {
+    return 'Exploratory 4-block 180° vs 90° time difference was $deltaMs ms (270° folded into 90° bin; 5-block excluded).';
+  }
+
+  @override
+  String expDomainPartialCoverage(Object completed, Object domainName, Object total) {
+    return '$domainName: $completed of $total prototype activities have valid completed sessions (partial coverage; non-diagnostic).';
+  }
+
+  @override
+  String expDomainFullCoverage(Object completed, Object domainName, Object total) {
+    return '$domainName: Both prototype activities ($completed of $total) have valid completed sessions (descriptive grouping; non-diagnostic).';
+  }
+
+  @override
+  String expDomainEmpty(Object domainName) {
+    return '$domainName: No valid completed sessions recorded yet.';
+  }
+
+  @override
+  String expDomainMissingActivity(Object activityName, Object domainName) {
+    return '$domainName: No valid completed sessions yet for $activityName.';
+  }
+
+  @override
+  String expLongitudinalDiffPct(Object deltaPp, Object direction, Object earlierVal, Object laterVal, Object metricName) {
+    return '$metricName measured $laterVal% in this session versus $earlierVal% earlier (change of $deltaPp pp, $direction).';
+  }
+
+  @override
+  String expLongitudinalDiffRt(Object deltaMs, Object direction, Object earlierMs, Object laterMs, Object metricName) {
+    return '$metricName measured $laterMs ms in this session versus $earlierMs ms earlier (difference of $deltaMs ms, $direction).';
+  }
+
+  @override
+  String expLongitudinalNoDiff(Object earlierVal, Object laterVal, Object metricName) {
+    return '$metricName showed no meaningful numerical difference between sessions ($earlierVal vs $laterVal).';
+  }
+
+  @override
+  String expInsufficientDataForMetric(Object metricName, Object observed, Object reason, Object required) {
+    return 'Observation withheld for $metricName: recorded $observed of $required required valid observations ($reason).';
+  }
+
+  @override
+  String expSessionsNotComparable(Object metricName, Object reason) {
+    return 'Longitudinal comparison unavailable for $metricName ($reason).';
+  }
+
+  @override
+  String expRepeatedExposureCaveat(Object priorCompleted, Object priorTrials) {
+    return 'Repeated exposure caveat: $priorTrials earlier session(s) had recorded trials ($priorCompleted completed). Familiarity, fatigue, or testing conditions may influence scores.';
+  }
+
+  @override
+  String expRepeatedExposureAssistedCaveat(Object priorAssisted, Object priorCompleted, Object priorTrials) {
+    return 'Repeated exposure caveat: $priorTrials earlier session(s) had recorded trials ($priorCompleted completed; $priorAssisted caregiver-assisted, which does not represent independent participation). Familiarity, fatigue, or assistance conditions may influence scores.';
+  }
+
+  @override
+  String get expQualityCaregiverAssisted => 'Context note: Caregiver assistance was recorded for this session.';
+
+  @override
+  String get expQualityInterruptionUnknown => 'Context note: Prior pause or recovery transitions are not logged on completed records under database schema v3.';
+
+  @override
+  String expQualityMissingPlan(Object recorded) {
+    return 'Quality warning: Original session plan unavailable; denominator uses $recorded recorded rows only.';
+  }
+
+  @override
+  String expQualityFastRts(Object count) {
+    return 'Quality note: $count response(s) occurred faster than 100 ms.';
+  }
+
+  @override
+  String get expQualityDurationMismatch => 'Quality warning: Active duration was withheld because persisted duration counters differed.';
+
+  @override
+  String get dirIncreased => 'increased';
+
+  @override
+  String get dirDecreased => 'decreased';
+
+  @override
+  String get dirNoMeaningfulDiff => 'no meaningful numerical difference';
+
+  @override
+  String get analyticsSectionDomains => 'Domain Overview';
+
+  @override
+  String get analyticsSectionSessions => 'Session History & Metrics';
+
+  @override
+  String get analyticsSessionDetailsLabel => 'Explanations & Data Quality';
+
+  @override
+  String get analyticsMetricWithheld => 'Withheld';
+
+  @override
+  String get analyticsExploratoryTag => 'Exploratory';
+
+  @override
+  String get analyticsBlockedSessionTag => 'Blocked / Incomplete';
+
+  @override
+  String analyticsIncompleteCountNote(int count) {
+    return 'Incomplete or blocked sessions in local records: $count';
+  }
+
+  @override
+  String get analyticsStartFirstActivity => 'Go to Activities';
+
+  @override
+  String analyticsValidCompletedCount(Object total, Object valid) {
+    return '$valid valid completed of $total recorded session(s)';
+  }
+
+  @override
+  String get analyticsNoComparableBaseline => 'No prior comparable baseline yet';
 }

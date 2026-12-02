@@ -39,8 +39,10 @@ user_profiles (1) ────────< (N) assessment_sessions (N) >──�
 - `id` (TEXT PK), `session_id` (UNIQUE FK -> `assessment_sessions.id` CASCADE), `correct_count`, `incorrect_count`, `missed_count`, `valid_timed_response_count`, `accuracy_pct`, `mean_rt_ms`, `median_rt_ms`, `rt_std_ms` (population SD), `completion_time_ms`, `response_consistency_index`, `computed_at`.
 
 ### 3.6 `analysis_results` (`AnalysisResults` / `AnalysisResultRecord`)
-- `id` (TEXT PK), `session_id` (UNIQUE FK -> `assessment_sessions.id` CASCADE), `feature_id` (FK -> `performance_features.id` CASCADE), `summary_band`, `baseline_delta_accuracy` (nullable, M4), `baseline_delta_rt_ms` (nullable, M4), `explanation_json`, `engine_version`, `created_at`.
+- `id` (TEXT PK), `session_id` (UNIQUE FK -> `assessment_sessions.id` CASCADE), `feature_id` (FK -> `performance_features.id` CASCADE), `summary_band`, `baseline_delta_accuracy` (nullable, reserved), `baseline_delta_rt_ms` (nullable, reserved), `explanation_json`, `engine_version` (`'descriptive_m2_v1'`), `created_at`.
+- **Milestone 4 Read-Only Reuse:** M4 retains `schemaVersion = 3` untouched without database migration or mutating M1–M3 `performance_features` / `analysis_results` rows; `AnalyticsRepository` reads `assessment_sessions`, `assessment_responses`, `performance_features`, and `analysis_results` strictly scoped by `profile_id` and computes longitudinal deltas, domain summaries, and structured explanations in memory via `analytics_m4_v1`.
 
 ## 4. Implemented Repositories
 - `ProfileRepository` (`profile_repository.dart`): Profile CRUD & session counting.
 - `AssessmentRepository` (`assessment_repository.dart`): Session creation, key-based recovery (`getRecoverableSession`), transactional `recordTrialResponse`, pause/abandon transitions, and idempotent `completeSession`.
+- `AnalyticsRepository` (`mobile/lib/features/analytics/analytics_repository.dart`): Read-only profile-isolated telemetry loader (`loadProfileTelemetry`) ordered chronologically (`started_at`, `id`) with deterministic response sorting (`sequence_order`, `responded_at`, `id`).

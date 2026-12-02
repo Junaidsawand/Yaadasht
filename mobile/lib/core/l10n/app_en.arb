@@ -112,7 +112,7 @@
   "milestone3Badge": "Planned: Milestone 3",
   "historyTitle": "Assessment History",
   "historyEmptyTitle": "No Completed Sessions Yet",
-  "historyEmptyBody": "Historical performance charts and session logs will become available in Milestone 4 once screening activities are active.",
+  "historyEmptyBody": "Historical performance charts and trend views will arrive in Milestone 5, built on the Milestone 4 offline analytics engine.",
   "historySessionCount": "Recorded sessions in local database: {count}",
   "@historySessionCount": {
     "placeholders": {
@@ -317,5 +317,65 @@
   "metricPatternOverlap": "Mean Pattern Overlap (Jaccard)",
   "metricMirrorErrors": "Mirror Distractor Errors",
   "metricAngleDisparityDelta": "90° vs 180° RT Difference",
-  "metricNotEnoughComparable": "Insufficient comparable trials"
+  "metricNotEnoughComparable": "Insufficient comparable trials",
+  "expSessionCompleted": "Completed {attempted} of {scheduled} scheduled steps with valid responses.",
+  "expSessionCompletedWithTimeouts": "Completed {attempted} of {scheduled} scheduled steps ({missed} timed-out or unrecorded steps).",
+  "expSessionZeroValid": "Session recorded {scheduled} scheduled steps with zero valid timed responses.",
+  "expSessionIncomplete": "Session ({status}) cannot be included as a valid completed record.",
+  "expAccuracyDescriptive": "Exact-match scheduled accuracy was {scheduledPct}% ({correct} of {scheduled}); attempted-step accuracy was {attemptedPct}% ({correct} of {attempted}).",
+  "expRtSummary": "Median response time across {count} valid timed responses was {medianMs} ms (mean {meanMs} ms).",
+  "expConsistencyAvailable": "Descriptive response consistency index was {score} across {count} valid timed responses.",
+  "expMemoryPartialRecall": "Mean partial item recall across scheduled memory steps was {pct}%.",
+  "expAttentionScanPartial": "Mean partial target hit rate across scheduled scan steps was {pct}% ({commissions} distractor taps).",
+  "expExecSwitchCost": "Exploratory cue-switch time difference was {deltaMs} ms (preliminary research metric).",
+  "expExecSeqPositional": "Mean positional sequence match across scheduled steps was {pct}% (exploratory).",
+  "expVisMatrixOverlap": "Mean Jaccard spatial overlap was {jaccardPct}% across scheduled matrix steps (partial hit overlap {partialPct}%).",
+  "expVisRotationErrors": "Recorded {mirrorCount} mirror distractor selections and {structuralCount} structural distractor selections.",
+  "expVisRotationDisparity": "Exploratory 4-block 180° vs 90° time difference was {deltaMs} ms (270° folded into 90° bin; 5-block excluded).",
+  "expDomainPartialCoverage": "{domainName}: {completed} of {total} prototype activities have valid completed sessions (partial coverage; non-diagnostic).",
+  "expDomainFullCoverage": "{domainName}: Both prototype activities ({completed} of {total}) have valid completed sessions (descriptive grouping; non-diagnostic).",
+  "expDomainEmpty": "{domainName}: No valid completed sessions recorded yet.",
+  "expDomainMissingActivity": "{domainName}: No valid completed sessions yet for {activityName}.",
+  "expLongitudinalDiffPct": "{metricName} measured {laterVal}% in this session versus {earlierVal}% earlier (change of {deltaPp} pp, {direction}).",
+  "expLongitudinalDiffRt": "{metricName} measured {laterMs} ms in this session versus {earlierMs} ms earlier (difference of {deltaMs} ms, {direction}).",
+  "expLongitudinalNoDiff": "{metricName} showed no meaningful numerical difference between sessions ({earlierVal} vs {laterVal}).",
+  "expInsufficientDataForMetric": "Observation withheld for {metricName}: recorded {observed} of {required} required valid observations ({reason}).",
+  "expSessionsNotComparable": "Longitudinal comparison unavailable for {metricName} ({reason}).",
+  "expRepeatedExposureCaveat": "Repeated exposure caveat: {priorTrials} earlier session(s) had recorded trials ({priorCompleted} completed). Familiarity, fatigue, or testing conditions may influence scores.",
+  "expRepeatedExposureAssistedCaveat": "Repeated exposure caveat: {priorTrials} earlier session(s) had recorded trials ({priorCompleted} completed; {priorAssisted} caregiver-assisted, which does not represent independent participation). Familiarity, fatigue, or assistance conditions may influence scores.",
+  "expQualityCaregiverAssisted": "Context note: Caregiver assistance was recorded for this session.",
+  "expQualityInterruptionUnknown": "Context note: Prior pause or recovery transitions are not logged on completed records under database schema v3.",
+  "expQualityMissingPlan": "Quality warning: Original session plan unavailable; denominator uses {recorded} recorded rows only.",
+  "expQualityFastRts": "Quality note: {count} response(s) occurred faster than 100 ms.",
+  "expQualityDurationMismatch": "Quality warning: Active duration was withheld because persisted duration counters differed.",
+  "dirIncreased": "increased",
+  "dirDecreased": "decreased",
+  "dirNoMeaningfulDiff": "no meaningful numerical difference",
+  "analyticsSectionDomains": "Domain Overview",
+  "analyticsSectionSessions": "Session History & Metrics",
+  "analyticsSessionDetailsLabel": "Explanations & Data Quality",
+  "analyticsMetricWithheld": "Withheld",
+  "analyticsExploratoryTag": "Exploratory",
+  "analyticsBlockedSessionTag": "Blocked / Incomplete",
+  "analyticsIncompleteCountNote": "Incomplete or blocked sessions in local records: {count}",
+  "@analyticsIncompleteCountNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "analyticsStartFirstActivity": "Go to Activities",
+  "analyticsValidCompletedCount": "{valid} valid completed of {total} recorded session(s)",
+  "@analyticsValidCompletedCount": {
+    "placeholders": {
+      "total": {
+        "type": "Object"
+      },
+      "valid": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyticsNoComparableBaseline": "No prior comparable baseline yet"
 }

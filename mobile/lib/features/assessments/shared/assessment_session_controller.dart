@@ -358,6 +358,7 @@ class AssessmentSessionController extends StateNotifier<AssessmentSessionState> 
       );
       _ref.invalidate(recoverableSessionProvider);
       _ref.invalidate(sessionCountProvider);
+      _ref.invalidate(profileAnalysisProvider);
       state = state.copyWith(
         phase: SessionPhase.completed,
         completionBundle: bundle,
@@ -385,6 +386,7 @@ class AssessmentSessionController extends StateNotifier<AssessmentSessionState> 
       );
       _ref.invalidate(recoverableSessionProvider);
       _ref.invalidate(sessionCountProvider);
+      _ref.invalidate(profileAnalysisProvider);
     }
     state = state.copyWith(phase: SessionPhase.abandoned);
   }
