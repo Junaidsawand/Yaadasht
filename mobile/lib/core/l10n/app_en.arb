@@ -513,5 +513,37 @@
         "type": "String"
       }
     }
-  }
+  },
+  "reportGenerateAction": "Generate Research PDF",
+  "reportScreenSubtitle": "Create an offline, non-diagnostic research summary from local M4 analytics.",
+  "reportConfirmProfileHeading": "Confirm Participant Profile",
+  "reportSelectLanguageHeading": "Report Document Language",
+  "reportLangSupportedTag": "Supported for PDF",
+  "reportLangUnsupportedTag": "UI only (PDF in English)",
+  "reportLanguageSupportNotice": "Offline PDF generation currently produces verified English documents so all tables, numbers, and symbols render accurately without broken Arabic/Nastaliq or Sindhi ligatures. The application interface remains localized in Urdu and Sindhi.",
+  "reportPrivacyNoticeTitle": "Offline Privacy & Export Notice",
+  "reportPrivacyNoticeBody": "The generated PDF may include participant alias, session timestamps, and activity metrics. Everything stays offline on this device and is only saved or shared when you explicitly tap Save/Print or Share.",
+  "reportNoDataNotice": "No recorded sessions found for this profile yet. Complete at least one screening activity before generating a research report.",
+  "reportGeneratingLabel": "Generating offline PDF research summary...",
+  "reportGeneratedReadyTitle": "Research PDF Ready",
+  "reportFileInfoLine": "Safe filename: {filename} ({kb} KB)",
+  "@reportFileInfoLine": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      },
+      "kb": {
+        "type": "Object"
+      }
+    }
+  },
+  "reportSavePrintAction": "Save / Print PDF",
+  "reportShareAction": "Share PDF",
+  "reportPreviewAction": "Preview PDF",
+  "reportExportConfirmed": "Platform confirmed PDF save or share action.",
+  "reportExportCanceled": "Save or share action was canceled or not confirmed.",
+  "reportGenerationError": "Could not generate the offline PDF report. Please try again.",
+  "reportExportError": "Could not open the platform save or share dialog.",
+  "reportIncludedSectionsSummary": "Includes: Cover, Research Disclaimer, Assessment Overview, 4 Domain Summaries, Comparable Historical Tables, Data Quality & Methodology Versions.",
+  "reportDisclaimerPreviewLabel": "Research disclaimer included in PDF"
 }

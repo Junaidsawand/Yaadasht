@@ -1076,4 +1076,72 @@ class AppLocalizationsUr extends AppLocalizations {
   String progressChartSemanticsSummary(String activity, String metric, Object count, String latest) {
     return '$activity کی $metric کا $count تقابلی سیشنز پر رجحان، حالیہ قدر $latest۔';
   }
+
+  @override
+  String get reportGenerateAction => 'تحقیقی پی ڈی ایف بنائیں';
+
+  @override
+  String get reportScreenSubtitle => 'مقامی ایم4 تجزیات سے غیر تشخیصی آف لائن تحقیقی خلاصہ تیار کریں۔';
+
+  @override
+  String get reportConfirmProfileHeading => 'شریکِ تحقیق پروفائل کی تصدیق';
+
+  @override
+  String get reportSelectLanguageHeading => 'رپورٹ دستاویز کی زبان';
+
+  @override
+  String get reportLangSupportedTag => 'پی ڈی ایف کے لیے دستیاب';
+
+  @override
+  String get reportLangUnsupportedTag => 'صرف ایپ زبان (رپورٹ انگریزی میں)';
+
+  @override
+  String get reportLanguageSupportNotice => 'آف لائن پی ڈی ایف فی الحال صرف معتبر انگریزی زبان میں تیار ہوتی ہے تاکہ تمام جدول، اعداد اور علامات اردو نستعلیق یا سندھی حروف کی ٹوٹ پھوٹ کے بغیر درست نظر آئیں۔ ایپ کا انٹرفیس اردو اور سندھی میں بدستور دستیاب ہے۔';
+
+  @override
+  String get reportPrivacyNoticeTitle => 'آف لائن رازداری اور ایکسپورٹ اطلاع';
+
+  @override
+  String get reportPrivacyNoticeBody => 'تیار کردہ پی ڈی ایف میں شریکِ تحقیق کا نام، سیشن کی تاریخیں اور سرگرمیوں کے اعدادوشمار شامل ہو سکتے ہیں۔ یہ فائل مکمل طور پر اس آلے پر آف لائن رہتی ہے اور صرف آپ کے Save/Print یا Share دبانے پر ہی محفوظ یا شیئر ہوگی۔';
+
+  @override
+  String get reportNoDataNotice => 'اس پروفائل کے لیے ابھی کوئی سیشن ریکارڈ نہیں ہوا۔ تحقیقی رپورٹ بنانے سے پہلے کم از کم ایک سرگرمی مکمل کریں۔';
+
+  @override
+  String get reportGeneratingLabel => 'آف لائن تحقیقی پی ڈی ایف تیار ہو رہی ہے...';
+
+  @override
+  String get reportGeneratedReadyTitle => 'تحقیقی پی ڈی ایف تیار ہے';
+
+  @override
+  String reportFileInfoLine(String filename, Object kb) {
+    return 'محفوظ فائل نام: $filename ($kb KB)';
+  }
+
+  @override
+  String get reportSavePrintAction => 'محفوظ / پرنٹ کریں (PDF)';
+
+  @override
+  String get reportShareAction => 'پی ڈی ایف شیئر کریں';
+
+  @override
+  String get reportPreviewAction => 'پی ڈی ایف دیکھیں';
+
+  @override
+  String get reportExportConfirmed => 'آلے نے پی ڈی ایف محفوظ یا شیئر کرنے کی تصدیق کر دی۔';
+
+  @override
+  String get reportExportCanceled => 'محفوظ یا شیئر کرنے کا عمل منسوخ کر دیا گیا یا اس کی تصدیق نہیں ہوئی۔';
+
+  @override
+  String get reportGenerationError => 'آف لائن پی ڈی ایف رپورٹ تیار نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get reportExportError => 'آلے کا محفوظ یا شیئر مینو کھولا نہیں جا سکا۔';
+
+  @override
+  String get reportIncludedSectionsSummary => 'شامل حصے: سرِورق، تحقیقی انتباہ، مجموعی جائزہ، 4 شعبوں کا خلاصہ، تقابلی تاریخی جدول، ڈیٹا معیار اور طریقہ کار ورژن۔';
+
+  @override
+  String get reportDisclaimerPreviewLabel => 'پی ڈی ایف میں شامل تحقیقی انتباہ';
 }

@@ -1076,4 +1076,72 @@ class AppLocalizationsSd extends AppLocalizations {
   String progressChartSemanticsSummary(String activity, String metric, Object count, String latest) {
     return '$activity جي $metric جو $count تقابلي سيشنن تي لاڙو، تازو انگ $latest.';
   }
+
+  @override
+  String get reportGenerateAction => 'تحقيقي پي ڊي ايف ٺاهيو';
+
+  @override
+  String get reportScreenSubtitle => 'مقامي ايم4 تجزين مان غير تشخيصي آف لائن تحقيقي خلاصو تيار ڪريو.';
+
+  @override
+  String get reportConfirmProfileHeading => 'شرڪت ڪندڙ پروفائيل جي تصديق';
+
+  @override
+  String get reportSelectLanguageHeading => 'رپورٽ دستاويز جي ٻولي';
+
+  @override
+  String get reportLangSupportedTag => 'پي ڊي ايف لاءِ دستياب';
+
+  @override
+  String get reportLangUnsupportedTag => 'رڳو ايپ ٻولي (رپورٽ انگريزي ۾)';
+
+  @override
+  String get reportLanguageSupportNotice => 'آف لائن پي ڊي ايف هن وقت رڳو معتبر انگريزي ٻولي ۾ تيار ٿئي ٿي ته جيئن سڀ جدول، انگ ۽ نشان سنڌي يا اردو اکرن جي ٽٽڻ کانسواءِ صحيح نظر اچن. ايپ جو انٽرفيس سنڌي ۽ اردو ۾ پوري طرح دستياب آهي.';
+
+  @override
+  String get reportPrivacyNoticeTitle => 'آف لائن رازداري ۽ ايڪسپورٽ اطلاع';
+
+  @override
+  String get reportPrivacyNoticeBody => 'تيار ڪيل پي ڊي ايف ۾ شرڪت ڪندڙ جو نالو، سيشن جون تاريخون ۽ سرگرمين جا انگ اکر شامل ٿي سگهن ٿا. هي فائل مڪمل طور هن ڊوائيس تي آف لائن رهي ٿي ۽ رڳو توهان جي Save/Print يا Share دٻائڻ تي ئي محفوظ يا شيئر ٿيندي.';
+
+  @override
+  String get reportNoDataNotice => 'هن پروفائيل لاءِ اڃا ڪو به سيشن رڪارڊ ناهي ٿيو. تحقيقي رپورٽ ٺاهڻ کان اڳ گهٽ ۾ گهٽ هڪ سرگرمي مڪمل ڪريو.';
+
+  @override
+  String get reportGeneratingLabel => 'آف لائن تحقيقي پي ڊي ايف تيار ٿي رهي آهي...';
+
+  @override
+  String get reportGeneratedReadyTitle => 'تحقيقي پي ڊي ايف تيار آهي';
+
+  @override
+  String reportFileInfoLine(String filename, Object kb) {
+    return 'محفوظ فائل نالو: $filename ($kb KB)';
+  }
+
+  @override
+  String get reportSavePrintAction => 'محفوظ / پرنٽ ڪريو (PDF)';
+
+  @override
+  String get reportShareAction => 'پي ڊي ايف شيئر ڪريو';
+
+  @override
+  String get reportPreviewAction => 'پي ڊي ايف ڏسو';
+
+  @override
+  String get reportExportConfirmed => 'ڊوائيس پي ڊي ايف محفوظ يا شيئر ڪرڻ جي تصديق ڪري ڇڏي.';
+
+  @override
+  String get reportExportCanceled => 'محفوظ يا شيئر ڪرڻ جو عمل رد ڪيو ويو يا ان جي تصديق نه ٿي.';
+
+  @override
+  String get reportGenerationError => 'آف لائن پي ڊي ايف رپورٽ تيار نه ٿي سگهي. مهرباني ڪري ٻيهر ڪوشش ڪريو.';
+
+  @override
+  String get reportExportError => 'ڊوائيس جو محفوظ يا شيئر مينيو کولي نه سگهيو.';
+
+  @override
+  String get reportIncludedSectionsSummary => 'شامل حصا: سرورق، تحقيقي اطلاع، مجموعي جائزو، 4 شعبن جو خلاصو، تقابلي تاريخي جدولون، ڊيٽا معيار ۽ طريقيڪار ورجن.';
+
+  @override
+  String get reportDisclaimerPreviewLabel => 'پي ڊي ايف ۾ شامل تحقيقي اطلاع';
 }

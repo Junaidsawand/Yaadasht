@@ -105,7 +105,8 @@ void main() {
     await tester.pumpAndSettle();
 
     await scrollAndTap(tester, find.text('PDF Reports'));
-    expect(find.text('PDF Reporting Coming in Milestone 5'), findsOneWidget);
+    expect(find.text('Offline Reports'), findsOneWidget);
+    expect(find.text('No profile selected'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
 

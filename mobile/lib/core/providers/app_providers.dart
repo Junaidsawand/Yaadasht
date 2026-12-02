@@ -9,6 +9,7 @@ import '../l10n/locale_support.dart';
 import '../../features/analytics/analysis_result_model.dart';
 import '../../features/analytics/analytics_repository.dart';
 import '../../features/analytics/analytics_service.dart';
+import '../../features/reports/pdf_export_service.dart';
 
 abstract final class PrefKeys {
   static const String localeCode = 'yaadasht.locale_code';
@@ -162,5 +163,9 @@ final profileAnalysisProvider = FutureProvider<ProfileAnalysisBundle?>((ref) {
   final activeId = ref.watch(activeProfileIdProvider);
   if (activeId == null) return Future.value(null);
   return ref.watch(analyticsServiceProvider).analyzeProfile(activeId);
+});
+
+final pdfExportServiceProvider = Provider<PdfExportService>((ref) {
+  return const PrintingPdfExportService();
 });
 

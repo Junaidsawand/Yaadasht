@@ -2034,6 +2034,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{activity} trend for {metric} across {count} comparable sessions, latest {latest}.'**
   String progressChartSemanticsSummary(String activity, String metric, Object count, String latest);
+
+  /// No description provided for @reportGenerateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Research PDF'**
+  String get reportGenerateAction;
+
+  /// No description provided for @reportScreenSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an offline, non-diagnostic research summary from local M4 analytics.'**
+  String get reportScreenSubtitle;
+
+  /// No description provided for @reportConfirmProfileHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Participant Profile'**
+  String get reportConfirmProfileHeading;
+
+  /// No description provided for @reportSelectLanguageHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Document Language'**
+  String get reportSelectLanguageHeading;
+
+  /// No description provided for @reportLangSupportedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported for PDF'**
+  String get reportLangSupportedTag;
+
+  /// No description provided for @reportLangUnsupportedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'UI only (PDF in English)'**
+  String get reportLangUnsupportedTag;
+
+  /// No description provided for @reportLanguageSupportNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline PDF generation currently produces verified English documents so all tables, numbers, and symbols render accurately without broken Arabic/Nastaliq or Sindhi ligatures. The application interface remains localized in Urdu and Sindhi.'**
+  String get reportLanguageSupportNotice;
+
+  /// No description provided for @reportPrivacyNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Privacy & Export Notice'**
+  String get reportPrivacyNoticeTitle;
+
+  /// No description provided for @reportPrivacyNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The generated PDF may include participant alias, session timestamps, and activity metrics. Everything stays offline on this device and is only saved or shared when you explicitly tap Save/Print or Share.'**
+  String get reportPrivacyNoticeBody;
+
+  /// No description provided for @reportNoDataNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'No recorded sessions found for this profile yet. Complete at least one screening activity before generating a research report.'**
+  String get reportNoDataNotice;
+
+  /// No description provided for @reportGeneratingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating offline PDF research summary...'**
+  String get reportGeneratingLabel;
+
+  /// No description provided for @reportGeneratedReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Research PDF Ready'**
+  String get reportGeneratedReadyTitle;
+
+  /// No description provided for @reportFileInfoLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe filename: {filename} ({kb} KB)'**
+  String reportFileInfoLine(String filename, Object kb);
+
+  /// No description provided for @reportSavePrintAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save / Print PDF'**
+  String get reportSavePrintAction;
+
+  /// No description provided for @reportShareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get reportShareAction;
+
+  /// No description provided for @reportPreviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview PDF'**
+  String get reportPreviewAction;
+
+  /// No description provided for @reportExportConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform confirmed PDF save or share action.'**
+  String get reportExportConfirmed;
+
+  /// No description provided for @reportExportCanceled.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or share action was canceled or not confirmed.'**
+  String get reportExportCanceled;
+
+  /// No description provided for @reportGenerationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not generate the offline PDF report. Please try again.'**
+  String get reportGenerationError;
+
+  /// No description provided for @reportExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the platform save or share dialog.'**
+  String get reportExportError;
+
+  /// No description provided for @reportIncludedSectionsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes: Cover, Research Disclaimer, Assessment Overview, 4 Domain Summaries, Comparable Historical Tables, Data Quality & Methodology Versions.'**
+  String get reportIncludedSectionsSummary;
+
+  /// No description provided for @reportDisclaimerPreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Research disclaimer included in PDF'**
+  String get reportDisclaimerPreviewLabel;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

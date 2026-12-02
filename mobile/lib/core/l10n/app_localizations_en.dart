@@ -1076,4 +1076,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String progressChartSemanticsSummary(String activity, String metric, Object count, String latest) {
     return '$activity trend for $metric across $count comparable sessions, latest $latest.';
   }
+
+  @override
+  String get reportGenerateAction => 'Generate Research PDF';
+
+  @override
+  String get reportScreenSubtitle => 'Create an offline, non-diagnostic research summary from local M4 analytics.';
+
+  @override
+  String get reportConfirmProfileHeading => 'Confirm Participant Profile';
+
+  @override
+  String get reportSelectLanguageHeading => 'Report Document Language';
+
+  @override
+  String get reportLangSupportedTag => 'Supported for PDF';
+
+  @override
+  String get reportLangUnsupportedTag => 'UI only (PDF in English)';
+
+  @override
+  String get reportLanguageSupportNotice => 'Offline PDF generation currently produces verified English documents so all tables, numbers, and symbols render accurately without broken Arabic/Nastaliq or Sindhi ligatures. The application interface remains localized in Urdu and Sindhi.';
+
+  @override
+  String get reportPrivacyNoticeTitle => 'Offline Privacy & Export Notice';
+
+  @override
+  String get reportPrivacyNoticeBody => 'The generated PDF may include participant alias, session timestamps, and activity metrics. Everything stays offline on this device and is only saved or shared when you explicitly tap Save/Print or Share.';
+
+  @override
+  String get reportNoDataNotice => 'No recorded sessions found for this profile yet. Complete at least one screening activity before generating a research report.';
+
+  @override
+  String get reportGeneratingLabel => 'Generating offline PDF research summary...';
+
+  @override
+  String get reportGeneratedReadyTitle => 'Research PDF Ready';
+
+  @override
+  String reportFileInfoLine(String filename, Object kb) {
+    return 'Safe filename: $filename ($kb KB)';
+  }
+
+  @override
+  String get reportSavePrintAction => 'Save / Print PDF';
+
+  @override
+  String get reportShareAction => 'Share PDF';
+
+  @override
+  String get reportPreviewAction => 'Preview PDF';
+
+  @override
+  String get reportExportConfirmed => 'Platform confirmed PDF save or share action.';
+
+  @override
+  String get reportExportCanceled => 'Save or share action was canceled or not confirmed.';
+
+  @override
+  String get reportGenerationError => 'Could not generate the offline PDF report. Please try again.';
+
+  @override
+  String get reportExportError => 'Could not open the platform save or share dialog.';
+
+  @override
+  String get reportIncludedSectionsSummary => 'Includes: Cover, Research Disclaimer, Assessment Overview, 4 Domain Summaries, Comparable Historical Tables, Data Quality & Methodology Versions.';
+
+  @override
+  String get reportDisclaimerPreviewLabel => 'Research disclaimer included in PDF';
 }

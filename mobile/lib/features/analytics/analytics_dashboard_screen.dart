@@ -350,7 +350,7 @@ class _PopulatedDashboardBody extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            // F. Progress Overview & Chart Entry Point (M5.2)
+            // F. Progress Overview, Charts (M5.2) & Research PDF Export (M5.3)
             _SectionTitle(l10n.analyticsSectionProgress),
             const SizedBox(height: 8),
             _ProgressOverviewCard(payload: payload),
@@ -359,6 +359,13 @@ class _PopulatedDashboardBody extends StatelessWidget {
               onPressed: () => context.push('/analytics/progress'),
               icon: const Icon(Icons.show_chart_rounded),
               label: Text(l10n.progressOpenChartsAction),
+            ),
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              key: const ValueKey('dashboard_generate_pdf_btn'),
+              onPressed: () => context.push('/reports'),
+              icon: const Icon(Icons.picture_as_pdf_outlined),
+              label: Text(l10n.reportGenerateAction),
             ),
           ],
 
