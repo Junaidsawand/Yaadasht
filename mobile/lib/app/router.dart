@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/providers/app_providers.dart';
 import '../features/analytics/analytics_dashboard_screen.dart';
+import '../features/analytics/progress_visualization_screen.dart';
 import '../features/assessments/shared/assessment_categories_screen.dart';
 import '../features/assessments/shared/assessment_runner_screen.dart';
 import '../features/dashboard/home_dashboard_screen.dart';
@@ -62,6 +63,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/analytics',
         builder: (context, state) => const ProfileAnalyticsDashboardScreen(),
+      ),
+      GoRoute(
+        path: '/analytics/progress',
+        builder:
+            (context, state) => ProgressVisualizationScreen(
+              initialActivityCode: state.uri.queryParameters['activity'],
+            ),
       ),
       GoRoute(
         path: '/history',

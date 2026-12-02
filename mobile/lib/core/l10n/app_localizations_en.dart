@@ -966,4 +966,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get practiceInstructionsHeading => 'How to do this activity';
+
+  @override
+  String get progressVizTitle => 'Activity Progress Trends';
+
+  @override
+  String get progressVizSubtitle => 'Comparable session history by activity (non-diagnostic)';
+
+  @override
+  String get progressOpenChartsAction => 'View Progress Charts';
+
+  @override
+  String get progressSelectActivityLabel => 'Select Activity';
+
+  @override
+  String get progressSelectMetricLabel => 'Select Metric';
+
+  @override
+  String progressEligibleCount(Object count) {
+    return 'Eligible comparable observations: $count';
+  }
+
+  @override
+  String get progressEmptyNoSessions => 'Complete an activity to begin building your history.';
+
+  @override
+  String get progressEmptySingleSession => 'One eligible session is available. More comparable sessions are needed to show a historical trend.';
+
+  @override
+  String get progressEmptyNoComparable => 'Historical comparison is unavailable because the recorded sessions use different or incompatible configurations.';
+
+  @override
+  String get progressAllExcludedBody => 'Some sessions are excluded because they do not contain sufficient valid data.';
+
+  @override
+  String get progressMissingMetricBody => 'This metric is not available for the selected activity.';
+
+  @override
+  String progressExcludedDetailLine(Object incomplete, Object mismatch, Object withheld) {
+    return 'Excluded from trend: $incomplete incomplete/blocked, $mismatch different configuration, $withheld withheld metric.';
+  }
+
+  @override
+  String get progressMetricScopeNote => 'Descriptive historical record only — does not evaluate clinical improvement or cognitive decline.';
+
+  @override
+  String get progressLegendIndependent => 'Valid comparable session';
+
+  @override
+  String get progressLegendCaveat => 'Caregiver-assisted or context-noted';
+
+  @override
+  String progressSelectedPointTitle(String label) {
+    return 'Session $label';
+  }
+
+  @override
+  String get progressObservationsListTitle => 'Comparable Session Points';
+
+  @override
+  String get progressLatestSnapshotLabel => 'Recorded observation';
+
+  @override
+  String get progressUnitPercent => 'Unit: % (0–100)';
+
+  @override
+  String get progressUnitMs => 'Unit: milliseconds (ms)';
+
+  @override
+  String get progressUnitScore => 'Unit: Index (0–100)';
+
+  @override
+  String get progressUnitTrials => 'Unit: count (trials)';
+
+  @override
+  String get progressDescAccuracy => 'Share of scheduled trials answered with exact match.';
+
+  @override
+  String get progressDescMedianRt => 'Median time across valid timed trial responses.';
+
+  @override
+  String get progressDescConsistency => 'Descriptive intra-session response timing regularity index.';
+
+  @override
+  String get progressDescPartialRecall => 'Average partial item overlap across scheduled trials.';
+
+  @override
+  String get progressDescPartialScan => 'Average fraction of matching target symbols found per trial.';
+
+  @override
+  String get progressDescSwitchCost => 'Exploratory median reaction-time difference between rule-switch and repeat trials.';
+
+  @override
+  String get progressDescPositional => 'Exploratory share of tapped tiles matching exact sequence order.';
+
+  @override
+  String get progressDescFirstTap => 'Exploratory average delay before tapping the first tile.';
+
+  @override
+  String get progressDescJaccard => 'Average spatial pattern intersection-over-union (Jaccard) across trials.';
+
+  @override
+  String get progressDescMirrorErrors => 'Count of mirrored-orientation distractor selections recorded.';
+
+  @override
+  String get progressDescDisparityDelta => 'Exploratory 4-block 180° versus 90° median response-time difference.';
+
+  @override
+  String progressChartSemanticsSummary(String activity, String metric, Object count, String latest) {
+    return '$activity trend for $metric across $count comparable sessions, latest $latest.';
+  }
 }

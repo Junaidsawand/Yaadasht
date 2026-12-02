@@ -300,4 +300,32 @@ abstract final class AnalyticsL10n {
     }
     return out;
   }
+
+  /// Localized descriptive explanation for supported M4 progress chart metrics.
+  static String metricDescription(AppLocalizations l10n, String metricId) {
+    return switch (metricId) {
+      'session.scheduled_accuracy_pct' => l10n.progressDescAccuracy,
+      'session.median_rt_ms' => l10n.progressDescMedianRt,
+      'session.response_consistency_index' => l10n.progressDescConsistency,
+      'mem_recall.mean_partial_recall_pct' => l10n.progressDescPartialRecall,
+      'att_scan.mean_partial_hit_pct' => l10n.progressDescPartialScan,
+      'exec_switch.switch_cost_rt_ms' => l10n.progressDescSwitchCost,
+      'exec_seq.positional_match_pct' => l10n.progressDescPositional,
+      'exec_seq.first_response_latency_ms' => l10n.progressDescFirstTap,
+      'vis_matrix.jaccard_overlap_pct' => l10n.progressDescJaccard,
+      'vis_rot.mirror_error_count' => l10n.progressDescMirrorErrors,
+      'vis_rot.disparity_delta_ms' => l10n.progressDescDisparityDelta,
+      _ => metricLabel(l10n, metricId),
+    };
+  }
+
+  /// Localized unit label ensuring single-unit axis clarity.
+  static String metricUnitLabel(AppLocalizations l10n, String unit) {
+    return switch (unit) {
+      '%' => l10n.progressUnitPercent,
+      'ms' => l10n.progressUnitMs,
+      'trials' => l10n.progressUnitTrials,
+      _ => l10n.progressUnitScore,
+    };
+  }
 }

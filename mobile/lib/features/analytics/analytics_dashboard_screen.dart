@@ -273,6 +273,14 @@ class _PopulatedDashboardBody extends StatelessWidget {
                       icon: const Icon(Icons.extension_rounded),
                       label: Text(l10n.analyticsStartFirstActivity),
                     ),
+                    if (sessions.isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      OutlinedButton.icon(
+                        onPressed: () => context.push('/analytics/progress'),
+                        icon: const Icon(Icons.show_chart_rounded),
+                        label: Text(l10n.progressOpenChartsAction),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -342,10 +350,16 @@ class _PopulatedDashboardBody extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            // F. Progress Overview (Comparability & descriptive change, zero charts)
+            // F. Progress Overview & Chart Entry Point (M5.2)
             _SectionTitle(l10n.analyticsSectionProgress),
             const SizedBox(height: 8),
             _ProgressOverviewCard(payload: payload),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: () => context.push('/analytics/progress'),
+              icon: const Icon(Icons.show_chart_rounded),
+              label: Text(l10n.progressOpenChartsAction),
+            ),
           ],
 
           const SizedBox(height: 18),

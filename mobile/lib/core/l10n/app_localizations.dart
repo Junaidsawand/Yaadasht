@@ -1830,6 +1830,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How to do this activity'**
   String get practiceInstructionsHeading;
+
+  /// No description provided for @progressVizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Progress Trends'**
+  String get progressVizTitle;
+
+  /// No description provided for @progressVizSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparable session history by activity (non-diagnostic)'**
+  String get progressVizSubtitle;
+
+  /// No description provided for @progressOpenChartsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'View Progress Charts'**
+  String get progressOpenChartsAction;
+
+  /// No description provided for @progressSelectActivityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Activity'**
+  String get progressSelectActivityLabel;
+
+  /// No description provided for @progressSelectMetricLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Metric'**
+  String get progressSelectMetricLabel;
+
+  /// No description provided for @progressEligibleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Eligible comparable observations: {count}'**
+  String progressEligibleCount(Object count);
+
+  /// No description provided for @progressEmptyNoSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete an activity to begin building your history.'**
+  String get progressEmptyNoSessions;
+
+  /// No description provided for @progressEmptySingleSession.
+  ///
+  /// In en, this message translates to:
+  /// **'One eligible session is available. More comparable sessions are needed to show a historical trend.'**
+  String get progressEmptySingleSession;
+
+  /// No description provided for @progressEmptyNoComparable.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical comparison is unavailable because the recorded sessions use different or incompatible configurations.'**
+  String get progressEmptyNoComparable;
+
+  /// No description provided for @progressAllExcludedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Some sessions are excluded because they do not contain sufficient valid data.'**
+  String get progressAllExcludedBody;
+
+  /// No description provided for @progressMissingMetricBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This metric is not available for the selected activity.'**
+  String get progressMissingMetricBody;
+
+  /// No description provided for @progressExcludedDetailLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Excluded from trend: {incomplete} incomplete/blocked, {mismatch} different configuration, {withheld} withheld metric.'**
+  String progressExcludedDetailLine(Object incomplete, Object mismatch, Object withheld);
+
+  /// No description provided for @progressMetricScopeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Descriptive historical record only — does not evaluate clinical improvement or cognitive decline.'**
+  String get progressMetricScopeNote;
+
+  /// No description provided for @progressLegendIndependent.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid comparable session'**
+  String get progressLegendIndependent;
+
+  /// No description provided for @progressLegendCaveat.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver-assisted or context-noted'**
+  String get progressLegendCaveat;
+
+  /// No description provided for @progressSelectedPointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session {label}'**
+  String progressSelectedPointTitle(String label);
+
+  /// No description provided for @progressObservationsListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparable Session Points'**
+  String get progressObservationsListTitle;
+
+  /// No description provided for @progressLatestSnapshotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded observation'**
+  String get progressLatestSnapshotLabel;
+
+  /// No description provided for @progressUnitPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit: % (0–100)'**
+  String get progressUnitPercent;
+
+  /// No description provided for @progressUnitMs.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit: milliseconds (ms)'**
+  String get progressUnitMs;
+
+  /// No description provided for @progressUnitScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit: Index (0–100)'**
+  String get progressUnitScore;
+
+  /// No description provided for @progressUnitTrials.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit: count (trials)'**
+  String get progressUnitTrials;
+
+  /// No description provided for @progressDescAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of scheduled trials answered with exact match.'**
+  String get progressDescAccuracy;
+
+  /// No description provided for @progressDescMedianRt.
+  ///
+  /// In en, this message translates to:
+  /// **'Median time across valid timed trial responses.'**
+  String get progressDescMedianRt;
+
+  /// No description provided for @progressDescConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Descriptive intra-session response timing regularity index.'**
+  String get progressDescConsistency;
+
+  /// No description provided for @progressDescPartialRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Average partial item overlap across scheduled trials.'**
+  String get progressDescPartialRecall;
+
+  /// No description provided for @progressDescPartialScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Average fraction of matching target symbols found per trial.'**
+  String get progressDescPartialScan;
+
+  /// No description provided for @progressDescSwitchCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Exploratory median reaction-time difference between rule-switch and repeat trials.'**
+  String get progressDescSwitchCost;
+
+  /// No description provided for @progressDescPositional.
+  ///
+  /// In en, this message translates to:
+  /// **'Exploratory share of tapped tiles matching exact sequence order.'**
+  String get progressDescPositional;
+
+  /// No description provided for @progressDescFirstTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Exploratory average delay before tapping the first tile.'**
+  String get progressDescFirstTap;
+
+  /// No description provided for @progressDescJaccard.
+  ///
+  /// In en, this message translates to:
+  /// **'Average spatial pattern intersection-over-union (Jaccard) across trials.'**
+  String get progressDescJaccard;
+
+  /// No description provided for @progressDescMirrorErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Count of mirrored-orientation distractor selections recorded.'**
+  String get progressDescMirrorErrors;
+
+  /// No description provided for @progressDescDisparityDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'Exploratory 4-block 180° versus 90° median response-time difference.'**
+  String get progressDescDisparityDelta;
+
+  /// No description provided for @progressChartSemanticsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{activity} trend for {metric} across {count} comparable sessions, latest {latest}.'**
+  String progressChartSemanticsSummary(String activity, String metric, Object count, String latest);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

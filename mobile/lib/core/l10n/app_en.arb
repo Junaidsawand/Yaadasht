@@ -436,5 +436,82 @@
       }
     }
   },
-  "practiceInstructionsHeading": "How to do this activity"
+  "practiceInstructionsHeading": "How to do this activity",
+  "progressVizTitle": "Activity Progress Trends",
+  "progressVizSubtitle": "Comparable session history by activity (non-diagnostic)",
+  "progressOpenChartsAction": "View Progress Charts",
+  "progressSelectActivityLabel": "Select Activity",
+  "progressSelectMetricLabel": "Select Metric",
+  "progressEligibleCount": "Eligible comparable observations: {count}",
+  "@progressEligibleCount": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "progressEmptyNoSessions": "Complete an activity to begin building your history.",
+  "progressEmptySingleSession": "One eligible session is available. More comparable sessions are needed to show a historical trend.",
+  "progressEmptyNoComparable": "Historical comparison is unavailable because the recorded sessions use different or incompatible configurations.",
+  "progressAllExcludedBody": "Some sessions are excluded because they do not contain sufficient valid data.",
+  "progressMissingMetricBody": "This metric is not available for the selected activity.",
+  "progressExcludedDetailLine": "Excluded from trend: {incomplete} incomplete/blocked, {mismatch} different configuration, {withheld} withheld metric.",
+  "@progressExcludedDetailLine": {
+    "placeholders": {
+      "incomplete": {
+        "type": "Object"
+      },
+      "mismatch": {
+        "type": "Object"
+      },
+      "withheld": {
+        "type": "Object"
+      }
+    }
+  },
+  "progressMetricScopeNote": "Descriptive historical record only — does not evaluate clinical improvement or cognitive decline.",
+  "progressLegendIndependent": "Valid comparable session",
+  "progressLegendCaveat": "Caregiver-assisted or context-noted",
+  "progressSelectedPointTitle": "Session {label}",
+  "@progressSelectedPointTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "progressObservationsListTitle": "Comparable Session Points",
+  "progressLatestSnapshotLabel": "Recorded observation",
+  "progressUnitPercent": "Unit: % (0–100)",
+  "progressUnitMs": "Unit: milliseconds (ms)",
+  "progressUnitScore": "Unit: Index (0–100)",
+  "progressUnitTrials": "Unit: count (trials)",
+  "progressDescAccuracy": "Share of scheduled trials answered with exact match.",
+  "progressDescMedianRt": "Median time across valid timed trial responses.",
+  "progressDescConsistency": "Descriptive intra-session response timing regularity index.",
+  "progressDescPartialRecall": "Average partial item overlap across scheduled trials.",
+  "progressDescPartialScan": "Average fraction of matching target symbols found per trial.",
+  "progressDescSwitchCost": "Exploratory median reaction-time difference between rule-switch and repeat trials.",
+  "progressDescPositional": "Exploratory share of tapped tiles matching exact sequence order.",
+  "progressDescFirstTap": "Exploratory average delay before tapping the first tile.",
+  "progressDescJaccard": "Average spatial pattern intersection-over-union (Jaccard) across trials.",
+  "progressDescMirrorErrors": "Count of mirrored-orientation distractor selections recorded.",
+  "progressDescDisparityDelta": "Exploratory 4-block 180° versus 90° median response-time difference.",
+  "progressChartSemanticsSummary": "{activity} trend for {metric} across {count} comparable sessions, latest {latest}.",
+  "@progressChartSemanticsSummary": {
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      },
+      "metric": {
+        "type": "String"
+      },
+      "count": {
+        "type": "Object"
+      },
+      "latest": {
+        "type": "String"
+      }
+    }
+  }
 }

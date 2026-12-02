@@ -966,4 +966,114 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get practiceInstructionsHeading => 'اس سرگرمی کا طریقہ';
+
+  @override
+  String get progressVizTitle => 'سرگرمیوں کی پیش رفت کے رجحانات';
+
+  @override
+  String get progressVizSubtitle => 'ہر سرگرمی کا تقابلی سیشن ریکارڈ (غیر تشخیصی)';
+
+  @override
+  String get progressOpenChartsAction => 'پیش رفت کے چارٹ دیکھیں';
+
+  @override
+  String get progressSelectActivityLabel => 'سرگرمی منتخب کریں';
+
+  @override
+  String get progressSelectMetricLabel => 'پیمائش منتخب کریں';
+
+  @override
+  String progressEligibleCount(Object count) {
+    return 'معتبر تقابلی مشاہدات: $count';
+  }
+
+  @override
+  String get progressEmptyNoSessions => 'اپنا ریکارڈ شروع کرنے کے لیے کوئی سرگرمی مکمل کریں۔';
+
+  @override
+  String get progressEmptySingleSession => 'ایک معتبر سیشن موجود ہے۔ تاریخی رجحان دکھانے کے لیے مزید تقابلی سیشن درکار ہیں۔';
+
+  @override
+  String get progressEmptyNoComparable => 'تاریخی موازنہ دستیاب نہیں کیونکہ محفوظ شدہ سیشنز کی ترتیبات مختلف یا غیر مطابق ہیں۔';
+
+  @override
+  String get progressAllExcludedBody => 'کچھ سیشن اس لیے شامل نہیں کیے گئے کیونکہ ان میں کافی معتبر ڈیٹا موجود نہیں ہے۔';
+
+  @override
+  String get progressMissingMetricBody => 'یہ پیمائش منتخب سرگرمی کے لیے دستیاب نہیں ہے۔';
+
+  @override
+  String progressExcludedDetailLine(Object incomplete, Object mismatch, Object withheld) {
+    return 'اس رجحان سے خارج: $incomplete نامکمل/مسدود، $mismatch مختلف ترتیب، $withheld موقوف پیمائش۔';
+  }
+
+  @override
+  String get progressMetricScopeNote => 'صرف وضاحتی تاریخی ریکارڈ — یہ طبی بہتری یا ذہنی تنزلی کی پیمائش نہیں کرتا۔';
+
+  @override
+  String get progressLegendIndependent => 'معتبر تقابلی سیشن';
+
+  @override
+  String get progressLegendCaveat => 'نگہداشت کنندہ کی مدد یا وضاحتی نوٹ';
+
+  @override
+  String progressSelectedPointTitle(String label) {
+    return 'سیشن $label';
+  }
+
+  @override
+  String get progressObservationsListTitle => 'تقابلی سیشن نکات';
+
+  @override
+  String get progressLatestSnapshotLabel => 'محفوظ شدہ مشاہدہ';
+
+  @override
+  String get progressUnitPercent => 'اکائی: فیصد (0–100)';
+
+  @override
+  String get progressUnitMs => 'اکائی: ملی سیکنڈ (ms)';
+
+  @override
+  String get progressUnitScore => 'اکائی: انڈیکس (0–100)';
+
+  @override
+  String get progressUnitTrials => 'اکائی: تعداد (مراحل)';
+
+  @override
+  String get progressDescAccuracy => 'شیڈول کردہ مراحل میں مکمل درست جوابات کا تناسب۔';
+
+  @override
+  String get progressDescMedianRt => 'وقت شدہ درست مراحل کے جوابی وقت کا درمیانی وقفہ۔';
+
+  @override
+  String get progressDescConsistency => 'ایک سیشن کے اندر جوابی وقت کی یکسانیت کا وضاحتی اشاریہ۔';
+
+  @override
+  String get progressDescPartialRecall => 'شیڈول مراحل میں اشیاء کی اوسط جزوی یادآوری۔';
+
+  @override
+  String get progressDescPartialScan => 'ہر مرحلے میں درست نشانات تلاش کرنے کی اوسط شرح۔';
+
+  @override
+  String get progressDescSwitchCost => 'اصول بدلنے اور دہرائے جانے والے مراحل کے درمیان تجرباتی وقتی فرق۔';
+
+  @override
+  String get progressDescPositional => 'ترتیب دہی میں درست مقام پر ٹیپ کیے گئے خانوں کا تجرباتی تناسب۔';
+
+  @override
+  String get progressDescFirstTap => 'پہلے خانے پر ٹیپ کرنے سے پہلے اوسط تجرباتی وقفہ۔';
+
+  @override
+  String get progressDescJaccard => 'گرڈ پیٹرن میں اوسط Jaccard مکانی مطابقت۔';
+
+  @override
+  String get progressDescMirrorErrors => 'ریکارڈ ہونے والی آئینہ عکس غلطیوں کی تعداد۔';
+
+  @override
+  String get progressDescDisparityDelta => '4-بلاک 180° بمقابلہ 90° موڑ کے جوابی وقت کا تجرباتی فرق۔';
+
+  @override
+  String progressChartSemanticsSummary(String activity, String metric, Object count, String latest) {
+    return '$activity کی $metric کا $count تقابلی سیشنز پر رجحان، حالیہ قدر $latest۔';
+  }
 }
