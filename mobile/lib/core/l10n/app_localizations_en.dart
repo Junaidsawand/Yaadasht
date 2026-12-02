@@ -587,5 +587,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backToDashboardAction => 'Back to Home';
 
   @override
-  String get cardAssessmentsActiveSubtitle => 'Memory & Attention active • Executive & Visuospatial upcoming';
+  String get cardAssessmentsActiveSubtitle => 'All 4 cognitive screening domains active offline';
+
+  @override
+  String get assessmentsAllActiveNotice => 'All four research-prototype domains (Memory, Attention, Executive Function, Visuospatial Ability) are active offline.';
+
+  @override
+  String get activityExecSwitchTitle => 'Alternating Cue-Rule Check';
+
+  @override
+  String get activityExecSwitchDesc => 'Classify shapes by the active Shape or Size rule as the cue alternates.';
+
+  @override
+  String get activityExecSwitchInst => 'Look at the rule badge at the top: Shape (Circle or Square) or Size (Large or Small). Tap the matching choice below. The rule may change between steps.';
+
+  @override
+  String get activityExecSeqTitle => 'Rule-Ordered Tile Sequencing';
+
+  @override
+  String get activityExecSeqDesc => 'Tap numbered dot tiles in ascending, descending, or filtered order.';
+
+  @override
+  String get activityExecSeqInst => 'Tap the tiles in the exact order asked at the top. Each tile shows both dots and a number. Think through your order before tapping.';
+
+  @override
+  String get activityVisMatrixTitle => 'Grid Pattern Matrix Recall';
+
+  @override
+  String get activityVisMatrixDesc => 'Remember which squares light up in the grid and tap the same pattern.';
+
+  @override
+  String get activityVisMatrixInst => 'Watch which squares light up in the grid. After they disappear, tap the exact same squares and press Confirm.';
+
+  @override
+  String get activityVisRotateTitle => '2D Shape Turn & Match';
+
+  @override
+  String get activityVisRotateDesc => 'Find the turned shape that matches the reference without mirror flips.';
+
+  @override
+  String get activityVisRotateInst => 'Look at the reference shape at the top. Tap the one shape below that matches it after turning—do not pick flipped mirror shapes.';
+
+  @override
+  String cueRuleLabel(String rule) {
+    return 'Active Rule: $rule';
+  }
+
+  @override
+  String get cueShapeName => 'Shape';
+
+  @override
+  String get cueSizeName => 'Size';
+
+  @override
+  String get choiceCircle => 'Circle';
+
+  @override
+  String get choiceSquare => 'Square';
+
+  @override
+  String get choiceLarge => 'Large';
+
+  @override
+  String get choiceSmall => 'Small';
+
+  @override
+  String get seqRuleAscending => 'Tap from Smallest to Largest';
+
+  @override
+  String get seqRuleDescending => 'Tap from Largest to Smallest';
+
+  @override
+  String get seqRuleFilteredAscending => 'Tap ONLY solid tiles from Smallest to Largest';
+
+  @override
+  String matrixSelectPrompt(int count) {
+    return 'Tap the $count squares you saw';
+  }
+
+  @override
+  String get rotationQuestionPrompt => 'Which turned shape matches the top figure?';
+
+  @override
+  String get practiceExecSwitchPrompt1 => 'Check 1 of 2 — Rule: Shape. Tap Circle.';
+
+  @override
+  String get practiceExecSwitchPrompt2 => 'Check 2 of 2 — Rule: Size. Tap Small.';
+
+  @override
+  String get practiceExecSwitchHint => 'Hint: Look at the highlighted choice matching the active rule above.';
+
+  @override
+  String get practiceExecSeqPrompt => 'Practice: Tap 1, then 2, then 3 in ascending order.';
+
+  @override
+  String get practiceVisMatrixPrompt => 'Practice: Remember the 2 lit squares, then tap them and press Confirm.';
+
+  @override
+  String get practiceVisRotatePrompt => 'Practice: Tap the turned shape below that matches the top L-shape (not the flipped mirror).';
+
+  @override
+  String get metricSwitchCost => 'Exploratory Switch Cost (RT)';
+
+  @override
+  String get metricPositionalMatch => 'Positional Match';
+
+  @override
+  String get metricFirstResponseLatency => 'Mean First-Tap Latency';
+
+  @override
+  String get metricPatternOverlap => 'Mean Pattern Overlap (Jaccard)';
+
+  @override
+  String get metricMirrorErrors => 'Mirror Distractor Errors';
+
+  @override
+  String get metricAngleDisparityDelta => '90° vs 180° RT Difference';
+
+  @override
+  String get metricNotEnoughComparable => 'Insufficient comparable trials';
 }

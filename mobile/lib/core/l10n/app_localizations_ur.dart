@@ -587,5 +587,123 @@ class AppLocalizationsUr extends AppLocalizations {
   String get backToDashboardAction => 'ہوم پر واپس جائیں';
 
   @override
-  String get cardAssessmentsActiveSubtitle => 'یادداشت اور توجہ فعال • بقیہ ۲ شعبے جلد آ رہے ہیں';
+  String get cardAssessmentsActiveSubtitle => 'تمام ۴ ذہنی اسکریننگ شعبے آف لائن فعال ہیں';
+
+  @override
+  String get assessmentsAllActiveNotice => 'چاروں تحقیقی پروٹوٹائپ شعبے (یادداشت، توجہ، انتظامی صلاحیت، بصری-مکانی ادراک) اب آف لائن فعال ہیں۔';
+
+  @override
+  String get activityExecSwitchTitle => 'بدلتی ہوئی علامتی اصول جانچ';
+
+  @override
+  String get activityExecSwitchDesc => 'اوپر دیے گئے شکل یا سائز کے بدلتے ہوئے اصول کے مطابق درجہ بندی کریں۔';
+
+  @override
+  String get activityExecSwitchInst => 'اوپر دکھایا گیا اصول دیکھیں: شکل (گول یا چوکور) یا سائز (بڑا یا چھوٹا)۔ نیچے درست انتخاب پر ٹیپ کریں۔ مراحل کے درمیان اصول بدل سکتا ہے۔';
+
+  @override
+  String get activityExecSeqTitle => 'اصول کے مطابق ترتیب دہی';
+
+  @override
+  String get activityExecSeqDesc => 'نقاط اور اعداد والے خانوں کو بڑھتی، گھٹتی یا منتخب ترتیب میں ٹیپ کریں۔';
+
+  @override
+  String get activityExecSeqInst => 'اوپر دیے گئے اصول کے مطابق خانوں کو صحیح ترتیب میں ٹیپ کریں۔ ہر خانے پر نقاط اور عدد دونوں موجود ہیں۔ ٹیپ کرنے سے پہلے ترتیب سوچ لیں۔';
+
+  @override
+  String get activityVisMatrixTitle => 'گرڈ پیٹرن یادداشت';
+
+  @override
+  String get activityVisMatrixDesc => 'گرڈ میں روشن ہونے والے خانے یاد رکھیں اور وہی پیٹرن منتخب کریں۔';
+
+  @override
+  String get activityVisMatrixInst => 'گرڈ میں روشن ہونے والے خانوں کو غور سے دیکھیں۔ غائب ہونے کے بعد وہی خانے منتخب کریں اور تصدیق دبائیں۔';
+
+  @override
+  String get activityVisRotateTitle => '۲ڈی شکل موڑ اور شناخت';
+
+  @override
+  String get activityVisRotateDesc => 'الٹی آئینہ تصویر کے بغیر اوپر والی شکل کی گھمائی ہوئی مماثل شکل چنیں۔';
+
+  @override
+  String get activityVisRotateInst => 'اوپر دی گئی شکل دیکھیں۔ نیچے دی گئی شکلوں میں سے وہ شکل منتخب کریں جو گھمانے سے اس سے ملتی ہو—الٹی آئینہ شکل منتخب نہ کریں۔';
+
+  @override
+  String cueRuleLabel(String rule) {
+    return 'فعال اصول: $rule';
+  }
+
+  @override
+  String get cueShapeName => 'شکل';
+
+  @override
+  String get cueSizeName => 'سائز';
+
+  @override
+  String get choiceCircle => 'گول';
+
+  @override
+  String get choiceSquare => 'چوکور';
+
+  @override
+  String get choiceLarge => 'بڑا';
+
+  @override
+  String get choiceSmall => 'چھوٹا';
+
+  @override
+  String get seqRuleAscending => 'چھوٹے سے بڑے کی طرف ٹیپ کریں';
+
+  @override
+  String get seqRuleDescending => 'بڑے سے چھوٹے کی طرف ٹیپ کریں';
+
+  @override
+  String get seqRuleFilteredAscending => 'صرف ٹھوس بارڈر والے خانے چھوٹے سے بڑے کی طرف ٹیپ کریں';
+
+  @override
+  String matrixSelectPrompt(int count) {
+    return 'دیکھے گئے $count خانے منتخب کریں';
+  }
+
+  @override
+  String get rotationQuestionPrompt => 'کون سی گھمائی ہوئی شکل اوپر والی شکل سے ملتی ہے؟';
+
+  @override
+  String get practiceExecSwitchPrompt1 => 'جانچ ۱ از ۲ — اصول: شکل۔ \'گول\' پر ٹیپ کریں۔';
+
+  @override
+  String get practiceExecSwitchPrompt2 => 'جانچ ۲ از ۲ — اصول: سائز۔ \'چھوٹا\' پر ٹیپ کریں۔';
+
+  @override
+  String get practiceExecSwitchHint => 'مدد: اوپر دیے گئے فعال اصول کے مطابق نمایاں کردہ بٹن دیکھیں۔';
+
+  @override
+  String get practiceExecSeqPrompt => 'مشق: پہلے 1، پھر 2، پھر 3 بڑھتی ترتیب میں ٹیپ کریں۔';
+
+  @override
+  String get practiceVisMatrixPrompt => 'مشق: روشن ۲ خانے یاد رکھیں، پھر انہیں منتخب کر کے تصدیق دبائیں۔';
+
+  @override
+  String get practiceVisRotatePrompt => 'مشق: نیچے اوپر والی L-شکل کی گھمائی ہوئی مماثل شکل چنیں (آئینہ شکل نہیں)۔';
+
+  @override
+  String get metricSwitchCost => 'ابتدائی تبدیلی لاگت (وقت)';
+
+  @override
+  String get metricPositionalMatch => 'مقامی ترتیب مطابقت';
+
+  @override
+  String get metricFirstResponseLatency => 'اوسط پہلا ٹیپ وقفہ';
+
+  @override
+  String get metricPatternOverlap => 'اوسط پیٹرن مطابقت (Jaccard)';
+
+  @override
+  String get metricMirrorErrors => 'آئینہ عکس غلطیاں';
+
+  @override
+  String get metricAngleDisparityDelta => '90° بمقابلہ 180° وقت فرق';
+
+  @override
+  String get metricNotEnoughComparable => 'ناکافی تقابلی مراحل';
 }

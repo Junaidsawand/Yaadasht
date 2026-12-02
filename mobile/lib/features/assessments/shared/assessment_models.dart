@@ -2,18 +2,24 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
-/// Canonical Milestone 2 activity identifiers and metadata.
+/// Canonical activity identifiers and metadata across M2 & M3 domains.
 abstract final class ActivityCodes {
   static const String memoryObjectRecall = 'memory_object_recall';
   static const String memoryPairMatch = 'memory_pair_match';
   static const String attentionTargetScan = 'attention_target_scan';
   static const String attentionRuleDiscrimination =
       'attention_rule_discrimination';
+  static const String executiveCueSwitch = 'executive_cue_switch';
+  static const String executiveStepSequencing = 'executive_step_sequencing';
+  static const String visuospatialPatternMatrix = 'visuospatial_pattern_matrix';
+  static const String visuospatialMentalRotation = 'visuospatial_mental_rotation';
 
   static String domainFor(String activityCode) {
     return switch (activityCode) {
       memoryObjectRecall || memoryPairMatch => 'memory',
       attentionTargetScan || attentionRuleDiscrimination => 'attention',
+      executiveCueSwitch || executiveStepSequencing => 'executive',
+      visuospatialPatternMatrix || visuospatialMentalRotation => 'visuospatial',
       _ => throw ArgumentError('Unsupported activityCode: $activityCode'),
     };
   }

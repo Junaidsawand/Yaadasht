@@ -265,5 +265,57 @@
   "summaryBandZeroTimed": "Completed with zero timed responses.",
   "backToActivitiesAction": "Back to Activities",
   "backToDashboardAction": "Back to Home",
-  "cardAssessmentsActiveSubtitle": "Memory & Attention active • Executive & Visuospatial upcoming"
+  "cardAssessmentsActiveSubtitle": "All 4 cognitive screening domains active offline",
+  "assessmentsAllActiveNotice": "All four research-prototype domains (Memory, Attention, Executive Function, Visuospatial Ability) are active offline.",
+  "activityExecSwitchTitle": "Alternating Cue-Rule Check",
+  "activityExecSwitchDesc": "Classify shapes by the active Shape or Size rule as the cue alternates.",
+  "activityExecSwitchInst": "Look at the rule badge at the top: Shape (Circle or Square) or Size (Large or Small). Tap the matching choice below. The rule may change between steps.",
+  "activityExecSeqTitle": "Rule-Ordered Tile Sequencing",
+  "activityExecSeqDesc": "Tap numbered dot tiles in ascending, descending, or filtered order.",
+  "activityExecSeqInst": "Tap the tiles in the exact order asked at the top. Each tile shows both dots and a number. Think through your order before tapping.",
+  "activityVisMatrixTitle": "Grid Pattern Matrix Recall",
+  "activityVisMatrixDesc": "Remember which squares light up in the grid and tap the same pattern.",
+  "activityVisMatrixInst": "Watch which squares light up in the grid. After they disappear, tap the exact same squares and press Confirm.",
+  "activityVisRotateTitle": "2D Shape Turn & Match",
+  "activityVisRotateDesc": "Find the turned shape that matches the reference without mirror flips.",
+  "activityVisRotateInst": "Look at the reference shape at the top. Tap the one shape below that matches it after turning—do not pick flipped mirror shapes.",
+  "cueRuleLabel": "Active Rule: {rule}",
+  "@cueRuleLabel": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "cueShapeName": "Shape",
+  "cueSizeName": "Size",
+  "choiceCircle": "Circle",
+  "choiceSquare": "Square",
+  "choiceLarge": "Large",
+  "choiceSmall": "Small",
+  "seqRuleAscending": "Tap from Smallest to Largest",
+  "seqRuleDescending": "Tap from Largest to Smallest",
+  "seqRuleFilteredAscending": "Tap ONLY solid tiles from Smallest to Largest",
+  "matrixSelectPrompt": "Tap the {count} squares you saw",
+  "@matrixSelectPrompt": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rotationQuestionPrompt": "Which turned shape matches the top figure?",
+  "practiceExecSwitchPrompt1": "Check 1 of 2 — Rule: Shape. Tap Circle.",
+  "practiceExecSwitchPrompt2": "Check 2 of 2 — Rule: Size. Tap Small.",
+  "practiceExecSwitchHint": "Hint: Look at the highlighted choice matching the active rule above.",
+  "practiceExecSeqPrompt": "Practice: Tap 1, then 2, then 3 in ascending order.",
+  "practiceVisMatrixPrompt": "Practice: Remember the 2 lit squares, then tap them and press Confirm.",
+  "practiceVisRotatePrompt": "Practice: Tap the turned shape below that matches the top L-shape (not the flipped mirror).",
+  "metricSwitchCost": "Exploratory Switch Cost (RT)",
+  "metricPositionalMatch": "Positional Match",
+  "metricFirstResponseLatency": "Mean First-Tap Latency",
+  "metricPatternOverlap": "Mean Pattern Overlap (Jaccard)",
+  "metricMirrorErrors": "Mirror Distractor Errors",
+  "metricAngleDisparityDelta": "90° vs 180° RT Difference",
+  "metricNotEnoughComparable": "Insufficient comparable trials"
 }

@@ -10,6 +10,10 @@ abstract final class AssessmentL10n {
       ActivityCodes.attentionTargetScan => l10n.activityAttentionScanTitle,
       ActivityCodes.attentionRuleDiscrimination =>
         l10n.activityAttentionRuleTitle,
+      ActivityCodes.executiveCueSwitch => l10n.activityExecSwitchTitle,
+      ActivityCodes.executiveStepSequencing => l10n.activityExecSeqTitle,
+      ActivityCodes.visuospatialPatternMatrix => l10n.activityVisMatrixTitle,
+      ActivityCodes.visuospatialMentalRotation => l10n.activityVisRotateTitle,
       _ => activityCode,
     };
   }
@@ -24,6 +28,10 @@ abstract final class AssessmentL10n {
       ActivityCodes.attentionTargetScan => l10n.activityAttentionScanDesc,
       ActivityCodes.attentionRuleDiscrimination =>
         l10n.activityAttentionRuleDesc,
+      ActivityCodes.executiveCueSwitch => l10n.activityExecSwitchDesc,
+      ActivityCodes.executiveStepSequencing => l10n.activityExecSeqDesc,
+      ActivityCodes.visuospatialPatternMatrix => l10n.activityVisMatrixDesc,
+      ActivityCodes.visuospatialMentalRotation => l10n.activityVisRotateDesc,
       _ => activityCode,
     };
   }
@@ -38,6 +46,10 @@ abstract final class AssessmentL10n {
       ActivityCodes.attentionTargetScan => l10n.activityAttentionScanInst,
       ActivityCodes.attentionRuleDiscrimination =>
         l10n.activityAttentionRuleInst,
+      ActivityCodes.executiveCueSwitch => l10n.activityExecSwitchInst,
+      ActivityCodes.executiveStepSequencing => l10n.activityExecSeqInst,
+      ActivityCodes.visuospatialPatternMatrix => l10n.activityVisMatrixInst,
+      ActivityCodes.visuospatialMentalRotation => l10n.activityVisRotateInst,
       _ => activityCode,
     };
   }
@@ -70,6 +82,15 @@ abstract final class AssessmentL10n {
       'equals_five' => l10n.ruleEqualsFive,
       'identical_pair' => l10n.ruleIdenticalPair,
       'ascending_plus_one' => l10n.ruleAscendingPlusOne,
+      _ => ruleType,
+    };
+  }
+
+  static String seqRuleText(AppLocalizations l10n, String ruleType) {
+    return switch (ruleType) {
+      'ascending' => l10n.seqRuleAscending,
+      'descending' => l10n.seqRuleDescending,
+      'filtered_ascending' => l10n.seqRuleFilteredAscending,
       _ => ruleType,
     };
   }

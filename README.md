@@ -11,13 +11,14 @@
 Yaadasht is designed primarily for older adults in Pakistan, supporting caregivers and researchers with accessible, offline-first cognitive screening activities across four domains:
 1. **Memory** (*Active — Milestone 2*): Everyday Object Recall (`memory_object_recall`) & Visual Pair Association (`memory_pair_match`)
 2. **Attention** (*Active — Milestone 2*): Selective Target Identification (`attention_target_scan`) & Rule-Based Symbol-Digit Check (`attention_rule_discrimination`)
-3. **Executive Function** (*Planned — Milestone 3*)
-4. **Visuospatial Function** (*Planned — Milestone 3*)
+3. **Executive Function** (*Active — Milestone 3*): Alternating Cue-Rule Check (`executive_cue_switch`) & Rule-Ordered Tile Sequencing (`executive_step_sequencing`)
+4. **Visuospatial Function** (*Active — Milestone 3*): Grid Pattern Matrix Recall (`visuospatial_pattern_matrix`) & 2D Shape Turn & Match (`visuospatial_mental_rotation`)
 
 ### Current Milestone Status
 - **Milestone 0 (Complete):** Repository structure, environment discovery, architecture & database planning, FastAPI health scaffold.
 - **Milestone 1 (Complete):** Offline Flutter foundation (Riverpod, GoRouter, Material 3 healthcare theme), English/Urdu/Sindhi localization with RTL layout & bundled fonts, Drift SQLite profile CRUD & persistence.
-- **Milestone 2 (Implemented & Tested):** Shared offline assessment session engine (lifecycle state machine, monotonic `Stopwatch` timing, key-based crash recovery, idempotent completion), Schema v2 migration, Memory & Attention activities (with ungraded practice/comprehension checks), pure-Dart descriptive `FeatureExtractor`, and localized `en`/`ur`/`sd` completion summaries.
+- **Milestone 2 (Complete):** Shared offline assessment session engine (lifecycle state machine, monotonic `Stopwatch` timing, key-based crash recovery, idempotent completion), Schema v2 migration, Memory & Attention activities (with ungraded practice/comprehension checks), pure-Dart descriptive `FeatureExtractor`, and localized `en`/`ur`/`sd` completion summaries.
+- **Milestone 3 (Implemented & Tested):** Drift Schema v3 activation of `executive` and `visuospatial` domains, deterministic `ExecutiveTrialGenerator` & `VisuospatialTrialGenerator`, four new offline screening activities (`executive_cue_switch`, `executive_step_sequencing`, `visuospatial_pattern_matrix`, `visuospatial_mental_rotation`) integrated into `AssessmentSessionController`, exploratory domain metric extraction (`ActivityMetricExtractor` + `FeatureExtractor.recomputeFromStored`), compact `360×640` + `largeText` RTL/LTR accessibility verification, and Android debug APK build verification.
 
 ### Supported Languages
 - **English** (`en`, LTR)

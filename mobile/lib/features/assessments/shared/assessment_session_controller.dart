@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/assessment_repository.dart';
 import '../../../core/providers/app_providers.dart';
 import '../attention/attention_trial_generator.dart';
+import '../executive/executive_trial_generator.dart';
 import '../memory/memory_trial_generator.dart';
+import '../visuospatial/visuospatial_trial_generator.dart';
 import 'assessment_models.dart';
 
 /// Immutable UI snapshot for an active or recovering assessment session.
@@ -91,6 +93,14 @@ class AssessmentSessionController extends StateNotifier<AssessmentSessionState> 
         AttentionTrialGenerator.generateTargetScanPlan(seed),
       ActivityCodes.attentionRuleDiscrimination =>
         AttentionTrialGenerator.generateRuleDiscriminationPlan(seed),
+      ActivityCodes.executiveCueSwitch =>
+        ExecutiveTrialGenerator.generateCueSwitchPlan(seed),
+      ActivityCodes.executiveStepSequencing =>
+        ExecutiveTrialGenerator.generateStepSequencingPlan(seed),
+      ActivityCodes.visuospatialPatternMatrix =>
+        VisuospatialTrialGenerator.generatePatternMatrixPlan(seed),
+      ActivityCodes.visuospatialMentalRotation =>
+        VisuospatialTrialGenerator.generateMentalRotationPlan(seed),
       _ => throw ArgumentError('Unsupported activityCode: $activityCode'),
     };
   }

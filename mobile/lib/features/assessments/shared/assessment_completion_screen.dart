@@ -22,14 +22,36 @@ class AssessmentCompletionScreen extends StatelessWidget {
     final features = bundle.features;
     final analysis = bundle.analysis;
 
-    double? partialPct;
+    Map<String, dynamic>? decoded;
     try {
-      final decoded = jsonDecode(analysis.explanationJson);
-      if (decoded is Map<String, dynamic> &&
-          decoded['meanPartialRecallPct'] is num) {
-        partialPct = (decoded['meanPartialRecallPct'] as num).toDouble();
+      final raw = jsonDecode(analysis.explanationJson);
+      if (raw is Map<String, dynamic>) {
+        decoded = raw;
       }
     } catch (_) {}
+
+    double? numField(String key) {
+      final v = decoded?[key];
+      return v is num ? v.toDouble() : null;
+    }
+
+    int? intField(String key) {
+      final v = decoded?[key];
+      return v is num ? v.toInt() : null;
+    }
+
+    final partialPct = numField('meanPartialRecallPct');
+    final hasSwitchCost = decoded?.containsKey('exploratorySwitchCostRtMs') ?? false;
+    final switchCostMs = numField('exploratorySwitchCostRtMs');
+    final hasPositionalMatch = decoded?.containsKey('meanPositionalMatchPct') ?? false;
+    final positionalMatchPct = numField('meanPositionalMatchPct');
+    final firstLatencyMs = numField('meanFirstResponseLatencyMs');
+    final hasPatternOverlap = decoded?.containsKey('meanPartialPatternPct') ?? false;
+    final patternOverlapPct = numField('meanPartialPatternPct');
+    final hasMirrorErrors = decoded?.containsKey('mirrorErrorCount') ?? false;
+    final mirrorErrorCount = intField('mirrorErrorCount');
+    final disparityAvailable = decoded?['angleDisparityMetricsAvailable'] == true;
+    final disparityDeltaMs = numField('exploratoryDisparityDeltaMs');
 
     final hasTimedRts = features.validTimedResponseCount > 0;
 
@@ -105,6 +127,54 @@ class AssessmentCompletionScreen extends StatelessWidget {
                               label: l10n.metricPartialRecall,
                               value: '${partialPct.toStringAsFixed(1)}%',
                             ),
+                          if (hasSwitchCost)
+                            _MetricRow(
+                              label: l10n.metricSwitchCost,
+                              value:
+                                  switchCostMs != null
+                                      ? l10n.millisecondsUnit(
+                                        switchCostMs.toStringAsFixed(0),
+                                      )
+                                      : l10n.metricNotEnoughComparable,
+                            ),
+                          if (hasPositionalMatch && positionalMatchPct != null)
+                            _MetricRow(
+                              label: l10n.metricPositionalMatch,
+                              value:
+                                  '${positionalMatchPct.toStringAsFixed(1)}%',
+                            ),
+                          if (hasPositionalMatch)
+                            _MetricRow(
+                              label: l10n.metricFirstResponseLatency,
+                              value:
+                                  firstLatencyMs != null
+                                      ? l10n.millisecondsUnit(
+                                        firstLatencyMs.toStringAsFixed(0),
+                                      )
+                                      : l10n.metricsNotAvailableRt,
+                            ),
+                          if (hasPatternOverlap && patternOverlapPct != null)
+                            _MetricRow(
+                              label: l10n.metricPatternOverlap,
+                              value:
+                                  '${patternOverlapPct.toStringAsFixed(1)}%',
+                            ),
+                          if (hasMirrorErrors && mirrorErrorCount != null) ...[
+                            _MetricRow(
+                              label: l10n.metricMirrorErrors,
+                              value: '$mirrorErrorCount',
+                            ),
+                            _MetricRow(
+                              label: l10n.metricAngleDisparityDelta,
+                              value:
+                                  (disparityAvailable &&
+                                          disparityDeltaMs != null)
+                                      ? l10n.millisecondsUnit(
+                                        disparityDeltaMs.toStringAsFixed(0),
+                                      )
+                                      : l10n.metricNotEnoughComparable,
+                            ),
+                          ],
                           _MetricRow(
                             label: l10n.metricCorrectTrials,
                             value: '${features.correctCount}',
@@ -211,10 +281,13 @@ class _MetricRow extends StatelessWidget {
             children: [
               Expanded(child: Text(label, style: theme.textTheme.bodyLarge)),
               const SizedBox(width: 12),
-              Text(
-                value,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: YaadashtColors.primaryDark,
+              Flexible(
+                child: Text(
+                  value,
+                  textAlign: TextAlign.end,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: YaadashtColors.primaryDark,
+                  ),
                 ),
               ),
             ],

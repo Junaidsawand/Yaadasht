@@ -587,5 +587,123 @@ class AppLocalizationsSd extends AppLocalizations {
   String get backToDashboardAction => 'گھر ڏانهن واپس';
 
   @override
-  String get cardAssessmentsActiveSubtitle => 'يادگيري ۽ ڌيان فعال • باقي ۲ شعبا جلد ايندا';
+  String get cardAssessmentsActiveSubtitle => 'سڀئي ۴ ذهني اسڪريننگ شعبا آف لائن فعال آهن';
+
+  @override
+  String get assessmentsAllActiveNotice => 'چارئي تحقيقي پروٽوٽائپ شعبا (يادگيري، ڌيان، انتظامي صلاحيت، بصري-مکاني سڃاڻپ) هاڻي آف لائن فعال آهن.';
+
+  @override
+  String get activityExecSwitchTitle => 'بدلجندڙ اصول واري سڃاڻپ';
+
+  @override
+  String get activityExecSwitchDesc => 'مٿان ڏنل شڪل يا ماپ جي بدلجندڙ اصول مطابق چونڊ ڪريو.';
+
+  @override
+  String get activityExecSwitchInst => 'مٿان ڏنل اصول ڏسو: شڪل (گول يا چورس) يا ماپ (وڏو يا ننڍو). هيٺان صحيح بٽڻ تي ٽيپ ڪريو. مرحلن جي وچ ۾ اصول بدلجي سگهي ٿو.';
+
+  @override
+  String get activityExecSeqTitle => 'اصول مطابق ترتيب ڏيڻ';
+
+  @override
+  String get activityExecSeqDesc => 'نقطن ۽ انگن وارن خانن کي وڌندڙ، گھٽجندڙ يا چونڊيل ترتيب ۾ ٽيپ ڪريو.';
+
+  @override
+  String get activityExecSeqInst => 'مٿان ڏنل اصول مطابق خانن کي صحيح ترتيب ۾ ٽيپ ڪريو. هر خاني تي نقطا ۽ انگ ٻئي موجود آهن. ٽيپ ڪرڻ کان اڳ ترتيب سوچي وٺو.';
+
+  @override
+  String get activityVisMatrixTitle => 'گرڊ پيٽرن يادگيري';
+
+  @override
+  String get activityVisMatrixDesc => 'گرڊ ۾ روشن ٿيندڙ خانا ياد رکو ۽ ساڳيو پيٽرن چونڊيو.';
+
+  @override
+  String get activityVisMatrixInst => 'گرڊ ۾ روشن ٿيندڙ خانن کي غور سان ڏسو. غائب ٿيڻ کان پوءِ ساڳيا خانا چونڊي تصديق دٻايو.';
+
+  @override
+  String get activityVisRotateTitle => '۲ڊي شڪل موڙ ۽ سڃاڻپ';
+
+  @override
+  String get activityVisRotateDesc => 'آئيني واري ابتي شڪل کان سواءِ مٿين شڪل جي گھمايل هڪجهڙي شڪل چونڊيو.';
+
+  @override
+  String get activityVisRotateInst => 'مٿان ڏنل شڪل ڏسو. هيٺين شڪلن مان اها شڪل چونڊيو جيڪا گھمائڻ سان ان جهڙي هجي—ابتي آئيني شڪل نه چونڊيو.';
+
+  @override
+  String cueRuleLabel(String rule) {
+    return 'فعال اصول: $rule';
+  }
+
+  @override
+  String get cueShapeName => 'شڪل';
+
+  @override
+  String get cueSizeName => 'ماپ';
+
+  @override
+  String get choiceCircle => 'گول';
+
+  @override
+  String get choiceSquare => 'چورس';
+
+  @override
+  String get choiceLarge => 'وڏو';
+
+  @override
+  String get choiceSmall => 'ننڍو';
+
+  @override
+  String get seqRuleAscending => 'ننڍي کان وڏي طرف ٽيپ ڪريو';
+
+  @override
+  String get seqRuleDescending => 'وڏي کان ننڍي طرف ٽيپ ڪريو';
+
+  @override
+  String get seqRuleFilteredAscending => 'رڳو مڪمل بارڊر وارا خانا ننڍي کان وڏي طرف ٽيپ ڪريو';
+
+  @override
+  String matrixSelectPrompt(int count) {
+    return 'ڏٺل $count خانا چونڊيو';
+  }
+
+  @override
+  String get rotationQuestionPrompt => 'ڪهڙي گھمايل شڪل مٿين شڪل جهڙي آهي؟';
+
+  @override
+  String get practiceExecSwitchPrompt1 => 'جاچ ۱ از ۲ — اصول: شڪل. \'گول\' تي ٽيپ ڪريو.';
+
+  @override
+  String get practiceExecSwitchPrompt2 => 'جاچ ۲ از ۲ — اصول: ماپ. \'ننڍو\' تي ٽيپ ڪريو.';
+
+  @override
+  String get practiceExecSwitchHint => 'مدد: مٿي ڏنل فعال اصول مطابق نمايان ڪيل بٽڻ ڏسو.';
+
+  @override
+  String get practiceExecSeqPrompt => 'مشق: پهرين 1، پوءِ 2، پوءِ 3 وڌندڙ ترتيب ۾ ٽيپ ڪريو.';
+
+  @override
+  String get practiceVisMatrixPrompt => 'مشق: روشن ۲ خانا ياد رکو، پوءِ انهن کي چونڊي تصديق دٻايو.';
+
+  @override
+  String get practiceVisRotatePrompt => 'مشق: هيٺ مٿين L-شڪل جي گھمايل هڪجهڙي شڪل چونڊيو (آئيني شڪل نه).';
+
+  @override
+  String get metricSwitchCost => 'ابتدائي تبديلي لاڳت (وقت)';
+
+  @override
+  String get metricPositionalMatch => 'مکاني ترتيب مطابقت';
+
+  @override
+  String get metricFirstResponseLatency => 'سراسري پهريون ٽيپ وقفو';
+
+  @override
+  String get metricPatternOverlap => 'سراسري پيٽرن مطابقت (Jaccard)';
+
+  @override
+  String get metricMirrorErrors => 'آئيني عڪس غلطيون';
+
+  @override
+  String get metricAngleDisparityDelta => '90° بمقابله 180° وقت فرق';
+
+  @override
+  String get metricNotEnoughComparable => 'ناکافي تقابلي مرحلا';
 }

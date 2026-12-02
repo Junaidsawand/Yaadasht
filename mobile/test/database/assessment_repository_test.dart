@@ -307,7 +307,7 @@ void main() {
     final execType = types.firstWhere((e) => e.id == 'executive');
     expect(memoryType.isActive, isTrue);
     expect(attentionType.isActive, isTrue);
-    expect(execType.isActive, isFalse);
+    expect(execType.isActive, isTrue);
 
     // Confirm new v2 columns and unique constraint work on migrated DB.
     final migratedAssessmentRepo = AssessmentRepository(upgradedDb);

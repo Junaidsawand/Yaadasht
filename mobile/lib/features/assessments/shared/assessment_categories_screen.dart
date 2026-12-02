@@ -13,7 +13,7 @@ import '../../../shared/widgets/yaadasht_nav_card.dart';
 import 'assessment_l10n_helper.dart';
 import 'assessment_models.dart';
 
-/// Displays active Memory & Attention screening activities, recovery banner, and upcoming M3 domains.
+/// Displays all four cognitive screening domains (Memory, Attention, Executive, Visuospatial) and recovery banner.
 class AssessmentCategoriesScreen extends ConsumerWidget {
   const AssessmentCategoriesScreen({super.key});
 
@@ -115,7 +115,7 @@ class AssessmentCategoriesScreen extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Text(
-                      l10n.assessmentsActiveNotice,
+                      l10n.assessmentsAllActiveNotice,
                       style: theme.textTheme.bodyLarge?.copyWith(
                         color: YaadashtColors.onPrimaryContainer,
                       ),
@@ -185,18 +185,70 @@ class AssessmentCategoriesScreen extends ConsumerWidget {
                         ),
                   ),
                   const SizedBox(height: 20),
-                  _UpcomingDomainCard(
-                    icon: Icons.account_tree_outlined,
-                    title: l10n.domainExecutiveTitle,
-                    desc: l10n.domainExecutiveDesc,
-                    badge: l10n.milestone3Badge,
+                  Text(
+                    l10n.domainExecutiveTitle,
+                    style: theme.textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 10),
+                  YaadashtNavCard(
+                    icon: Icons.swap_horiz_rounded,
+                    title: l10n.activityExecSwitchTitle,
+                    subtitle: l10n.activityExecSwitchDesc,
+                    statusLabel: l10n.statusReady,
+                    isUpcoming: false,
+                    onTap:
+                        () => _startActivity(
+                          context,
+                          ref,
+                          ActivityCodes.executiveCueSwitch,
+                        ),
                   ),
                   const SizedBox(height: 12),
-                  _UpcomingDomainCard(
-                    icon: Icons.grid_view_rounded,
-                    title: l10n.domainVisuospatialTitle,
-                    desc: l10n.domainVisuospatialDesc,
-                    badge: l10n.milestone3Badge,
+                  YaadashtNavCard(
+                    icon: Icons.format_list_numbered_rounded,
+                    title: l10n.activityExecSeqTitle,
+                    subtitle: l10n.activityExecSeqDesc,
+                    statusLabel: l10n.statusReady,
+                    isUpcoming: false,
+                    onTap:
+                        () => _startActivity(
+                          context,
+                          ref,
+                          ActivityCodes.executiveStepSequencing,
+                        ),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    l10n.domainVisuospatialTitle,
+                    style: theme.textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 10),
+                  YaadashtNavCard(
+                    icon: Icons.grid_on_rounded,
+                    title: l10n.activityVisMatrixTitle,
+                    subtitle: l10n.activityVisMatrixDesc,
+                    statusLabel: l10n.statusReady,
+                    isUpcoming: false,
+                    onTap:
+                        () => _startActivity(
+                          context,
+                          ref,
+                          ActivityCodes.visuospatialPatternMatrix,
+                        ),
+                  ),
+                  const SizedBox(height: 12),
+                  YaadashtNavCard(
+                    icon: Icons.rotate_right_rounded,
+                    title: l10n.activityVisRotateTitle,
+                    subtitle: l10n.activityVisRotateDesc,
+                    statusLabel: l10n.statusReady,
+                    isUpcoming: false,
+                    onTap:
+                        () => _startActivity(
+                          context,
+                          ref,
+                          ActivityCodes.visuospatialMentalRotation,
+                        ),
                   ),
                   const SizedBox(height: 16),
                   const ResearchDisclaimerBanner(),
@@ -291,61 +343,6 @@ class _RecoverableSessionCard extends ConsumerWidget {
           ),
         );
       },
-    );
-  }
-}
-
-class _UpcomingDomainCard extends StatelessWidget {
-  const _UpcomingDomainCard({
-    required this.icon,
-    required this.title,
-    required this.desc,
-    required this.badge,
-  });
-
-  final IconData icon;
-  final String title;
-  final String desc;
-  final String badge;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                color: YaadashtColors.surfaceMuted,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(
-                icon,
-                size: 28,
-                color: YaadashtColors.textSecondary,
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: theme.textTheme.titleLarge),
-                  const SizedBox(height: 6),
-                  StatusPill(label: badge, isUpcoming: true),
-                  const SizedBox(height: 8),
-                  Text(desc, style: theme.textTheme.bodyMedium),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

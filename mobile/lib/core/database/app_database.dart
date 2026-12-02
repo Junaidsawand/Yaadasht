@@ -25,7 +25,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -66,6 +66,12 @@ class AppDatabase extends _$AppDatabase {
           "WHERE id IN ('memory', 'attention')",
         );
       }
+      if (from < 3) {
+        await customStatement(
+          "UPDATE assessment_types SET is_active = 1 "
+          "WHERE id IN ('executive', 'visuospatial')",
+        );
+      }
     },
     beforeOpen: (OpeningDetails details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -93,14 +99,14 @@ class AppDatabase extends _$AppDatabase {
         id: 'executive',
         domainCode: 'executive',
         defaultTrialCount: 6,
-        isActive: const Value(false),
+        isActive: const Value(true),
         createdAt: now,
       ),
       AssessmentTypesCompanion.insert(
         id: 'visuospatial',
         domainCode: 'visuospatial',
         defaultTrialCount: 8,
-        isActive: const Value(false),
+        isActive: const Value(true),
         createdAt: now,
       ),
     ];

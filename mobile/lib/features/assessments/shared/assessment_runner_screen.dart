@@ -6,8 +6,12 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/app_providers.dart';
 import '../attention/attention_rule_discrimination_view.dart';
 import '../attention/attention_target_scan_view.dart';
+import '../executive/executive_cue_switch_view.dart';
+import '../executive/executive_step_sequencing_view.dart';
 import '../memory/memory_object_recall_view.dart';
 import '../memory/memory_pair_match_view.dart';
+import '../visuospatial/visuospatial_mental_rotation_view.dart';
+import '../visuospatial/visuospatial_pattern_matrix_view.dart';
 import 'assessment_completion_screen.dart';
 import 'assessment_instructions_screen.dart';
 import 'assessment_l10n_helper.dart';
@@ -106,6 +110,39 @@ class _AssessmentRunnerScreenState
       ),
       ActivityCodes.attentionRuleDiscrimination =>
         AttentionRuleDiscriminationView(
+          trial: trial,
+          resetToken: state.trialResetCounter,
+          locked: state.trialSubmittedLocked,
+          onResponseReady: controller.startTrialResponseTimer,
+          onSubmit: handleSubmit,
+          onTimeout: handleTimeout,
+        ),
+      ActivityCodes.executiveCueSwitch => ExecutiveCueSwitchView(
+        trial: trial,
+        resetToken: state.trialResetCounter,
+        locked: state.trialSubmittedLocked,
+        onResponseReady: controller.startTrialResponseTimer,
+        onSubmit: handleSubmit,
+        onTimeout: handleTimeout,
+      ),
+      ActivityCodes.executiveStepSequencing => ExecutiveStepSequencingView(
+        trial: trial,
+        resetToken: state.trialResetCounter,
+        locked: state.trialSubmittedLocked,
+        onResponseReady: controller.startTrialResponseTimer,
+        onSubmit: handleSubmit,
+        onTimeout: handleTimeout,
+      ),
+      ActivityCodes.visuospatialPatternMatrix => VisuospatialPatternMatrixView(
+        trial: trial,
+        resetToken: state.trialResetCounter,
+        locked: state.trialSubmittedLocked,
+        onResponseReady: controller.startTrialResponseTimer,
+        onSubmit: handleSubmit,
+        onTimeout: handleTimeout,
+      ),
+      ActivityCodes.visuospatialMentalRotation =>
+        VisuospatialMentalRotationView(
           trial: trial,
           resetToken: state.trialResetCounter,
           locked: state.trialSubmittedLocked,

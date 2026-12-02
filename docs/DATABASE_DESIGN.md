@@ -1,11 +1,13 @@
 # Database Design — Yaadasht
 
-**Status:** Milestone 2 Implemented in Drift ORM (`schemaVersion = 2`, `mobile/lib/core/database/`)
+**Status:** Milestone 3 Implemented in Drift ORM (`schemaVersion = 3`, `mobile/lib/core/database/`)
 
 ## 1. Design Principles
 - **Offline-first SQLite** managed via **Drift (`^2.26.0`)** in `mobile/lib/core/database/app_database.dart` (`yaadasht.sqlite`).
 - **Referential Integrity:** `PRAGMA foreign_keys = ON` enforced in `MigrationStrategy.beforeOpen`.
-- **Migrations (`v1 -> v2`):** Preserves all existing `user_profiles`, adds M2 session recovery columns (`activity_code`, `activity_version`, `trial_seed`, `session_plan_json`, `active_elapsed_ms`), adds `uq_responses_session_trial`, adds `valid_timed_response_count`, renames `consistency_score` to `response_consistency_index`, and activates `memory` and `attention` in `assessment_types`.
+- **Migrations (`v1 -> v2 -> v3`):**
+  - `v1 -> v2`: Preserves all existing `user_profiles`, adds M2 session recovery columns (`activity_code`, `activity_version`, `trial_seed`, `session_plan_json`, `active_elapsed_ms`), adds `uq_responses_session_trial`, adds `valid_timed_response_count`, renames `consistency_score` to `response_consistency_index`, and activates `memory` and `attention` in `assessment_types`.
+  - `v2 -> v3`: Activates `executive` and `visuospatial` in `assessment_types` (`UPDATE assessment_types SET is_active = 1 WHERE id IN ('executive', 'visuospatial')`) while preserving all existing profiles, M2 sessions, responses, features, and analysis results. Fresh `onCreate` at v3 seeds all four domains active (`isActive: true`).
 
 ## 2. Implemented Entity-Relationship Overview
 
@@ -23,7 +25,7 @@ user_profiles (1) ────────< (N) assessment_sessions (N) >──�
 - `id` (TEXT PK), `display_name` (TEXT 2..40), `role`, `age_bracket` (nullable), `preferred_locale`, `large_text_enabled`, `created_at`, `updated_at`.
 
 ### 3.2 `assessment_types` (`AssessmentTypes` / `AssessmentTypeRecord`)
-- `id` (TEXT PK: `'memory'`, `'attention'`, `'executive'`, `'visuospatial'`), `domain_code` (UNIQUE), `version`, `default_trial_count`, `is_active` (`true` for `memory` & `attention`; `false` for `executive` & `visuospatial`), `created_at`.
+- `id` (TEXT PK: `'memory'`, `'attention'`, `'executive'`, `'visuospatial'`), `domain_code` (UNIQUE), `version`, `default_trial_count`, `is_active` (`true` for all four domains in v3: `memory`, `attention`, `executive`, `visuospatial`), `created_at`.
 
 ### 3.3 `assessment_sessions` (`AssessmentSessions` / `AssessmentSessionRecord`)
 - `id` (TEXT PK), `profile_id` (FK -> `user_profiles.id` CASCADE), `assessment_type_id` (FK -> `assessment_types.id` RESTRICT), `activity_code` (TEXT DEFAULT `'default'`), `activity_version` (INT DEFAULT `1`), `trial_seed` (INT DEFAULT `0`), `session_plan_json` (TEXT NULL), `active_elapsed_ms` (INT DEFAULT `0`), `locale_used`, `assisted_by_caregiver`, `status` (`'in_progress'`, `'paused'`, `'completed'`, `'abandoned'`), `started_at`, `completed_at` (NULL), `total_duration_ms` (NULL).

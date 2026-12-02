@@ -1216,8 +1216,236 @@ abstract class AppLocalizations {
   /// No description provided for @cardAssessmentsActiveSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Memory & Attention active • Executive & Visuospatial upcoming'**
+  /// **'All 4 cognitive screening domains active offline'**
   String get cardAssessmentsActiveSubtitle;
+
+  /// No description provided for @assessmentsAllActiveNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'All four research-prototype domains (Memory, Attention, Executive Function, Visuospatial Ability) are active offline.'**
+  String get assessmentsAllActiveNotice;
+
+  /// No description provided for @activityExecSwitchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternating Cue-Rule Check'**
+  String get activityExecSwitchTitle;
+
+  /// No description provided for @activityExecSwitchDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Classify shapes by the active Shape or Size rule as the cue alternates.'**
+  String get activityExecSwitchDesc;
+
+  /// No description provided for @activityExecSwitchInst.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the rule badge at the top: Shape (Circle or Square) or Size (Large or Small). Tap the matching choice below. The rule may change between steps.'**
+  String get activityExecSwitchInst;
+
+  /// No description provided for @activityExecSeqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule-Ordered Tile Sequencing'**
+  String get activityExecSeqTitle;
+
+  /// No description provided for @activityExecSeqDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap numbered dot tiles in ascending, descending, or filtered order.'**
+  String get activityExecSeqDesc;
+
+  /// No description provided for @activityExecSeqInst.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the tiles in the exact order asked at the top. Each tile shows both dots and a number. Think through your order before tapping.'**
+  String get activityExecSeqInst;
+
+  /// No description provided for @activityVisMatrixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid Pattern Matrix Recall'**
+  String get activityVisMatrixTitle;
+
+  /// No description provided for @activityVisMatrixDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember which squares light up in the grid and tap the same pattern.'**
+  String get activityVisMatrixDesc;
+
+  /// No description provided for @activityVisMatrixInst.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch which squares light up in the grid. After they disappear, tap the exact same squares and press Confirm.'**
+  String get activityVisMatrixInst;
+
+  /// No description provided for @activityVisRotateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'2D Shape Turn & Match'**
+  String get activityVisRotateTitle;
+
+  /// No description provided for @activityVisRotateDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the turned shape that matches the reference without mirror flips.'**
+  String get activityVisRotateDesc;
+
+  /// No description provided for @activityVisRotateInst.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the reference shape at the top. Tap the one shape below that matches it after turning—do not pick flipped mirror shapes.'**
+  String get activityVisRotateInst;
+
+  /// No description provided for @cueRuleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Rule: {rule}'**
+  String cueRuleLabel(String rule);
+
+  /// No description provided for @cueShapeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get cueShapeName;
+
+  /// No description provided for @cueSizeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get cueSizeName;
+
+  /// No description provided for @choiceCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle'**
+  String get choiceCircle;
+
+  /// No description provided for @choiceSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get choiceSquare;
+
+  /// No description provided for @choiceLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get choiceLarge;
+
+  /// No description provided for @choiceSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get choiceSmall;
+
+  /// No description provided for @seqRuleAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap from Smallest to Largest'**
+  String get seqRuleAscending;
+
+  /// No description provided for @seqRuleDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap from Largest to Smallest'**
+  String get seqRuleDescending;
+
+  /// No description provided for @seqRuleFilteredAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap ONLY solid tiles from Smallest to Largest'**
+  String get seqRuleFilteredAscending;
+
+  /// No description provided for @matrixSelectPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the {count} squares you saw'**
+  String matrixSelectPrompt(int count);
+
+  /// No description provided for @rotationQuestionPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Which turned shape matches the top figure?'**
+  String get rotationQuestionPrompt;
+
+  /// No description provided for @practiceExecSwitchPrompt1.
+  ///
+  /// In en, this message translates to:
+  /// **'Check 1 of 2 — Rule: Shape. Tap Circle.'**
+  String get practiceExecSwitchPrompt1;
+
+  /// No description provided for @practiceExecSwitchPrompt2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check 2 of 2 — Rule: Size. Tap Small.'**
+  String get practiceExecSwitchPrompt2;
+
+  /// No description provided for @practiceExecSwitchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint: Look at the highlighted choice matching the active rule above.'**
+  String get practiceExecSwitchHint;
+
+  /// No description provided for @practiceExecSeqPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice: Tap 1, then 2, then 3 in ascending order.'**
+  String get practiceExecSeqPrompt;
+
+  /// No description provided for @practiceVisMatrixPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice: Remember the 2 lit squares, then tap them and press Confirm.'**
+  String get practiceVisMatrixPrompt;
+
+  /// No description provided for @practiceVisRotatePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice: Tap the turned shape below that matches the top L-shape (not the flipped mirror).'**
+  String get practiceVisRotatePrompt;
+
+  /// No description provided for @metricSwitchCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Exploratory Switch Cost (RT)'**
+  String get metricSwitchCost;
+
+  /// No description provided for @metricPositionalMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Positional Match'**
+  String get metricPositionalMatch;
+
+  /// No description provided for @metricFirstResponseLatency.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean First-Tap Latency'**
+  String get metricFirstResponseLatency;
+
+  /// No description provided for @metricPatternOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'Mean Pattern Overlap (Jaccard)'**
+  String get metricPatternOverlap;
+
+  /// No description provided for @metricMirrorErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror Distractor Errors'**
+  String get metricMirrorErrors;
+
+  /// No description provided for @metricAngleDisparityDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'90° vs 180° RT Difference'**
+  String get metricAngleDisparityDelta;
+
+  /// No description provided for @metricNotEnoughComparable.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient comparable trials'**
+  String get metricNotEnoughComparable;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
