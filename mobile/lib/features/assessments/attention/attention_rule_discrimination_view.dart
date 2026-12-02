@@ -170,6 +170,13 @@ class _AttentionRuleDiscriminationViewState
               Expanded(
                 child: OutlinedButton.icon(
                   key: const ValueKey('rule_different_btn'),
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(
+                      color: YaadashtColors.primaryDark,
+                      width: 1.8,
+                    ),
+                    minimumSize: const Size(0, 56),
+                  ),
                   onPressed: widget.locked ? null : () => _choose(false),
                   icon: const Icon(Icons.highlight_off_rounded),
                   label: Text(l10n.differentAction),

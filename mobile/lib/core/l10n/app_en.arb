@@ -160,13 +160,13 @@
   "activityMemoryRecallInst": "Look carefully at the objects shown on the screen. After a short pause, tap every object you saw and press Confirm.",
   "activityMemoryPairTitle": "Visual Pair Association",
   "activityMemoryPairDesc": "Remember which position held each object before the cards flip.",
-  "activityMemoryPairInst": "Remember where each object is placed on the board. When the cards turn over, tap the spot matching the asked object.",
+  "activityMemoryPairInst": "Remember where each item sits on the board. After the cards turn over, tap the spot that held the asked item.",
   "activityAttentionScanTitle": "Selective Target Identification",
   "activityAttentionScanDesc": "Find and tap all matching target symbols in the grid.",
   "activityAttentionScanInst": "Look at the target symbol shown at the top. Find and tap every matching symbol in the grid, then press Confirm.",
   "activityAttentionRuleTitle": "Rule-Based Symbol-Digit Check",
   "activityAttentionRuleDesc": "Decide whether each displayed number or pair matches the shown rule.",
-  "activityAttentionRuleInst": "Read the rule at the top of each step. Tap Match if the numbers follow the rule, or Different if they do not.",
+  "activityAttentionRuleInst": "Read the rule shown above each step. Tap 'Match' if the display follows the rule, or 'Different' if it does not.",
   "objectCup": "Cup",
   "objectKey": "Key",
   "objectBook": "Book",
@@ -295,7 +295,7 @@
   "choiceSmall": "Small",
   "seqRuleAscending": "Tap from Smallest to Largest",
   "seqRuleDescending": "Tap from Largest to Smallest",
-  "seqRuleFilteredAscending": "Tap ONLY solid tiles from Smallest to Largest",
+  "seqRuleFilteredAscending": "Tap ONLY solid-border tiles from Smallest to Largest (skip dashed tiles)",
   "matrixSelectPrompt": "Tap the {count} squares you saw",
   "@matrixSelectPrompt": {
     "placeholders": {
@@ -408,5 +408,33 @@
     }
   },
   "analyticsWarningsPresent": "Quality / context notes present",
-  "cardProgressActiveSubtitle": "Profile summary, domain coverage, and comparability overview"
+  "cardProgressActiveSubtitle": "Profile summary, domain coverage, and comparability overview",
+  "selectedCountOnly": "Selected: {count}",
+  "@selectedCountOnly": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectedCountProgress": "Selected: {selected} of {total}",
+  "@selectedCountProgress": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pairCardBackSemantics": "Card {slot}",
+  "@pairCardBackSemantics": {
+    "placeholders": {
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceInstructionsHeading": "How to do this activity"
 }

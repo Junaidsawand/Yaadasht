@@ -186,40 +186,79 @@ class _VisuospatialMentalRotationViewState
                 const SizedBox(height: 22),
                 Wrap(
                   alignment: WrapAlignment.center,
-                  spacing: 12,
-                  runSpacing: 12,
+                  spacing: 16,
+                  runSpacing: 16,
                   children: [
                     for (var idx = 0; idx < _options.length; idx++)
-                      Material(
-                        color: YaadashtColors.surface,
-                        borderRadius: BorderRadius.circular(16),
-                        child: InkWell(
-                          key: ValueKey('vis_rot_option_$idx'),
+                      Semantics(
+                        button: !widget.locked,
+                        label: '${idx + 1}',
+                        child: Material(
+                          color: YaadashtColors.surface,
                           borderRadius: BorderRadius.circular(16),
-                          onTap:
-                              widget.locked ? null : () => _selectOption(idx),
-                          child: Container(
-                            width: 112,
-                            height: 112,
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: YaadashtColors.border,
-                                width: 1.5,
-                              ),
-                            ),
-                            child: CustomPaint(
-                              painter: PolyominoPainter(
-                                coords: _decodeCoords(
-                                  _options[idx]['coords'] as List,
-                                ),
-                                anchor: _decodePoint(
-                                  Map<String, dynamic>.from(
-                                    _options[idx]['anchor'] as Map,
+                          child: InkWell(
+                            key: ValueKey('vis_rot_option_$idx'),
+                            borderRadius: BorderRadius.circular(16),
+                            onTap:
+                                widget.locked ? null : () => _selectOption(idx),
+                            child: Container(
+                              width: 116,
+                              height: 116,
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: YaadashtColors.primaryDark.withValues(
+                                    alpha: 0.45,
                                   ),
+                                  width: 1.6,
                                 ),
-                                fillColor: YaadashtColors.secondary,
+                              ),
+                              child: Stack(
+                                children: [
+                                  Positioned.fill(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(6),
+                                      child: CustomPaint(
+                                        painter: PolyominoPainter(
+                                          coords: _decodeCoords(
+                                            _options[idx]['coords'] as List,
+                                          ),
+                                          anchor: _decodePoint(
+                                            Map<String, dynamic>.from(
+                                              _options[idx]['anchor'] as Map,
+                                            ),
+                                          ),
+                                          fillColor: YaadashtColors.secondary,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Positioned(
+                                    top: 0,
+                                    left: 0,
+                                    child: Container(
+                                      width: 22,
+                                      height: 22,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        color: YaadashtColors.surfaceMuted,
+                                        borderRadius: BorderRadius.circular(6),
+                                        border: Border.all(
+                                          color: YaadashtColors.border,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        '${idx + 1}',
+                                        style: theme.textTheme.labelMedium
+                                            ?.copyWith(
+                                              color: YaadashtColors.textPrimary,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),

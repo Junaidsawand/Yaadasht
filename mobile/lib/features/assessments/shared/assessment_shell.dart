@@ -134,13 +134,16 @@ class _AssessmentShellState extends State<AssessmentShell>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
-                          l10n.trialProgressLabel(
-                            widget.currentStep,
-                            widget.totalSteps,
-                          ),
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            color: YaadashtColors.primary,
+                        Semantics(
+                          liveRegion: true,
+                          child: Text(
+                            l10n.trialProgressLabel(
+                              widget.currentStep,
+                              widget.totalSteps,
+                            ),
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: YaadashtColors.primary,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -148,7 +151,7 @@ class _AssessmentShellState extends State<AssessmentShell>
                           borderRadius: BorderRadius.circular(8),
                           child: LinearProgressIndicator(
                             value: progress,
-                            minHeight: 8,
+                            minHeight: 10,
                             backgroundColor: YaadashtColors.surfaceMuted,
                           ),
                         ),

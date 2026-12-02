@@ -205,9 +205,9 @@ class _ExecutiveStepSequencingViewState
               crossAxisCount: _cols,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 1.15,
+              mainAxisSpacing: 14,
+              crossAxisSpacing: 14,
+              childAspectRatio: 1.05,
               children: [
                 for (var slot = 0; slot < _tilePositions.length; slot++)
                   _SeqTileCard(
@@ -247,43 +247,47 @@ class _SeqTileCard extends StatelessWidget {
     final isSelected = orderNumber > 0;
     final theme = Theme.of(context);
 
-    return Material(
-      color:
-          isSelected
-              ? YaadashtColors.primaryContainer
-              : (isDistractor
-                  ? YaadashtColors.surfaceMuted
-                  : YaadashtColors.surface),
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        key: ValueKey('seq_tile_$tileId'),
+    return Semantics(
+      button: onTap != null,
+      selected: isSelected,
+      label: '$tileId',
+      child: Material(
+        color:
+            isSelected
+                ? YaadashtColors.primaryContainer
+                : (isDistractor
+                    ? YaadashtColors.surfaceMuted
+                    : YaadashtColors.surface),
         borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: CustomPaint(
-          painter:
-              isDistractor
-                  ? _DashedBorderPainter(
-                    color:
-                        isSelected
-                            ? YaadashtColors.primary
-                            : YaadashtColors.textSecondary,
-                  )
-                  : null,
-          child: Container(
-            constraints: const BoxConstraints(minWidth: 64, minHeight: 64),
-            decoration:
+        child: InkWell(
+          key: ValueKey('seq_tile_$tileId'),
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: CustomPaint(
+            painter:
                 isDistractor
-                    ? null
-                    : BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color:
-                            isSelected
-                                ? YaadashtColors.primary
-                                : YaadashtColors.border,
-                        width: isSelected ? 2.4 : 1.5,
+                    ? _DashedBorderPainter(
+                      color:
+                          isSelected
+                              ? YaadashtColors.primaryDark
+                              : YaadashtColors.textSecondary,
+                    )
+                    : null,
+            child: Container(
+              constraints: const BoxConstraints(minWidth: 64, minHeight: 64),
+              decoration:
+                  isDistractor
+                      ? null
+                      : BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color:
+                              isSelected
+                                  ? YaadashtColors.primary
+                                  : YaadashtColors.primaryDark,
+                          width: isSelected ? 2.6 : 2.0,
+                        ),
                       ),
-                    ),
             padding: const EdgeInsets.all(10),
             child: Stack(
               children: [
@@ -342,6 +346,7 @@ class _SeqTileCard extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }
@@ -356,7 +361,7 @@ class _DashedBorderPainter extends CustomPainter {
     final paint =
         Paint()
           ..color = color
-          ..strokeWidth = 2.0
+          ..strokeWidth = 2.5
           ..style = PaintingStyle.stroke;
 
     final rrect = RRect.fromRectAndRadius(
@@ -366,7 +371,7 @@ class _DashedBorderPainter extends CustomPainter {
     final path = Path()..addRRect(rrect);
     for (final metric in path.computeMetrics()) {
       var dist = 0.0;
-      const dash = 8.0;
+      const dash = 9.0;
       const gap = 6.0;
       while (dist < metric.length) {
         final next = math.min(dist + dash, metric.length);

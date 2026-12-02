@@ -376,16 +376,16 @@ class AppLocalizationsSd extends AppLocalizations {
   String get activityMemoryPairDesc => 'ڪارڊ الٽڻ کان اڳ هر شيءِ جي جڳهه ياد رکو.';
 
   @override
-  String get activityMemoryPairInst => 'بورڊ تي هر شيءِ جي جڳهه ياد رکو. ڪارڊ الٽڻ کان پوءِ پڇيل شيءِ جي جڳهه تي ٽيپ ڪريو.';
+  String get activityMemoryPairInst => 'بورڊ تي هر شيءِ جي جڳهه ذهن ۾ رکو. ڪارڊ لڪڻ کان پوءِ پڇيل شيءِ واري خاني تي ٽيپ ڪريو.';
 
   @override
   String get activityAttentionScanTitle => 'گھربل نشان جي سڃاڻپ';
 
   @override
-  String get activityAttentionScanDesc => 'گرڊ ۾ مٿي ڏيکاريل سڀ هڪجهڙا نشان ڳولهيو.';
+  String get activityAttentionScanDesc => 'خانن ۾ مٿي ڏيکاريل سڀ هڪجهڙا نشان ڳولهيو.';
 
   @override
-  String get activityAttentionScanInst => 'مٿي ڏيکاريل نشان ڏسو. گرڊ ۾ هر هڪجهڙي نشان تي ٽيپ ڪريو ۽ تصديق دٻايو.';
+  String get activityAttentionScanInst => 'مٿي ڏيکاريل نشان ڏسو. هيٺين خانن مان هر ملندڙ نشان چونڊيو ۽ \'تصديق ڪريو\' دٻايو.';
 
   @override
   String get activityAttentionRuleTitle => 'اصول تي ٻڌل انگ ۽ علامت جاچ';
@@ -394,7 +394,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get activityAttentionRuleDesc => 'فيصلو ڪريو ته ڏيکاريل انگ يا جوڙو اصول مطابق آهي يا نه.';
 
   @override
-  String get activityAttentionRuleInst => 'هر مرحلي جي مٿان ڏنل اصول پڙهو. جيڪڏهن اصول پورو ٿئي ته \'صحيح\' نه ته \'مختلف\' دٻايو.';
+  String get activityAttentionRuleInst => 'هر مرحلي جي مٿان لکيل اصول پڙهو. جيڪڏهن اصول پورو ٿئي ته \'صحيح\' نه ته \'مختلف\' دٻايو.';
 
   @override
   String get objectCup => 'پيالو';
@@ -430,16 +430,16 @@ class AppLocalizationsSd extends AppLocalizations {
   String get practiceMemoryPairPrompt => 'مشق: ياد رکو ته پيالو ڪهڙي ڪارڊ ۾ آهي، پوءِ ان جي جڳهه تي ٽيپ ڪريو.';
 
   @override
-  String get practiceAttentionScanPrompt => 'مشق: هيٺ تاري جي نشان تي ٽيپ ڪريو، پوءِ تصديق دٻايو.';
+  String get practiceAttentionScanPrompt => 'مشق: هيٺ تاري جي نشان تي ٽيپ ڪريو، پوءِ \'تصديق ڪريو\' دٻايو.';
 
   @override
   String get practiceAttentionRuleTitle => 'اصول سمجهڻ جي جاچ';
 
   @override
-  String get practiceAttentionRulePrompt1 => 'جاچ ۱ از ۲ — اصول: جيڪڏهن انگ 5 هجي ته \'صحيح\' دٻايو.';
+  String get practiceAttentionRulePrompt1 => 'جاچ 1 از 2 — اصول: جيڪڏهن انگ 5 هجي ته \'صحيح\' دٻايو.';
 
   @override
-  String get practiceAttentionRulePrompt2 => 'جاچ ۲ از ۲ — اصول: جيڪڏهن ٻئي انگ ساڳيا هجن ته \'صحيح\' دٻايو.';
+  String get practiceAttentionRulePrompt2 => 'جاچ 2 از 2 — اصول: جيڪڏهن ٻئي انگ ساڳيا هجن ته \'صحيح\' دٻايو.';
 
   @override
   String get practiceCorrectFeedback => 'شاباس! هاڻي توهان سرگرمي شروع ڪري سگهو ٿا.';
@@ -505,7 +505,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get ruleIdenticalPair => 'اصول: جيڪڏهن ٻئي انگ هڪجهڙا هجن ته \'صحيح\' دٻايو';
 
   @override
-  String get ruleAscendingPlusOne => 'اصول: جيڪڏهن ٻيو انگ پهرين کان ۱ وڌيڪ هجي (مثال 3 → 4) ته \'صحيح\' دٻايو';
+  String get ruleAscendingPlusOne => 'اصول: جيڪڏهن ٻيو انگ پهرين کان 1 وڌيڪ هجي (مثال 3 → 4) ته \'صحيح\' دٻايو';
 
   @override
   String get confirmAction => 'تصديق ڪريو';
@@ -617,7 +617,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get activityVisMatrixDesc => 'گرڊ ۾ روشن ٿيندڙ خانا ياد رکو ۽ ساڳيو پيٽرن چونڊيو.';
 
   @override
-  String get activityVisMatrixInst => 'گرڊ ۾ روشن ٿيندڙ خانن کي غور سان ڏسو. غائب ٿيڻ کان پوءِ ساڳيا خانا چونڊي تصديق دٻايو.';
+  String get activityVisMatrixInst => 'خانن جي نقش کي غور سان ڏسو. لڪڻ کان پوءِ ساڳيا خانا چونڊي \'تصديق ڪريو\' دٻايو.';
 
   @override
   String get activityVisRotateTitle => '۲ڊي شڪل موڙ ۽ سڃاڻپ';
@@ -626,7 +626,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get activityVisRotateDesc => 'آئيني واري ابتي شڪل کان سواءِ مٿين شڪل جي گھمايل هڪجهڙي شڪل چونڊيو.';
 
   @override
-  String get activityVisRotateInst => 'مٿان ڏنل شڪل ڏسو. هيٺين شڪلن مان اها شڪل چونڊيو جيڪا گھمائڻ سان ان جهڙي هجي—ابتي آئيني شڪل نه چونڊيو.';
+  String get activityVisRotateInst => 'مٿان ڏنل شڪل ڏسو. هيٺين شڪلن مان اها شڪل چونڊيو جيڪا گھمائڻ سان ان جهڙي هجي—آئيني واري ابتي شڪل هرگز نه چونڊيو.';
 
   @override
   String cueRuleLabel(String rule) {
@@ -658,7 +658,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get seqRuleDescending => 'وڏي کان ننڍي طرف ٽيپ ڪريو';
 
   @override
-  String get seqRuleFilteredAscending => 'رڳو مڪمل بارڊر وارا خانا ننڍي کان وڏي طرف ٽيپ ڪريو';
+  String get seqRuleFilteredAscending => 'رڳو مڪمل سڌي ليڪ وارا خانا ننڍي کان وڏي طرف ٽيپ ڪريو';
 
   @override
   String matrixSelectPrompt(int count) {
@@ -669,10 +669,10 @@ class AppLocalizationsSd extends AppLocalizations {
   String get rotationQuestionPrompt => 'ڪهڙي گھمايل شڪل مٿين شڪل جهڙي آهي؟';
 
   @override
-  String get practiceExecSwitchPrompt1 => 'جاچ ۱ از ۲ — اصول: شڪل. \'گول\' تي ٽيپ ڪريو.';
+  String get practiceExecSwitchPrompt1 => 'جاچ 1 از 2 — اصول: شڪل. \'گول\' تي ٽيپ ڪريو.';
 
   @override
-  String get practiceExecSwitchPrompt2 => 'جاچ ۲ از ۲ — اصول: ماپ. \'ننڍو\' تي ٽيپ ڪريو.';
+  String get practiceExecSwitchPrompt2 => 'جاچ 2 از 2 — اصول: ماپ. \'ننڍو\' تي ٽيپ ڪريو.';
 
   @override
   String get practiceExecSwitchHint => 'مدد: مٿي ڏنل فعال اصول مطابق نمايان ڪيل بٽڻ ڏسو.';
@@ -681,7 +681,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get practiceExecSeqPrompt => 'مشق: پهرين 1، پوءِ 2، پوءِ 3 وڌندڙ ترتيب ۾ ٽيپ ڪريو.';
 
   @override
-  String get practiceVisMatrixPrompt => 'مشق: روشن ۲ خانا ياد رکو، پوءِ انهن کي چونڊي تصديق دٻايو.';
+  String get practiceVisMatrixPrompt => 'مشق: روشن 2 خانا ياد رکو، پوءِ انهن کي چونڊي \'تصديق ڪريو\' دٻايو.';
 
   @override
   String get practiceVisRotatePrompt => 'مشق: هيٺ مٿين L-شڪل جي گھمايل هڪجهڙي شڪل چونڊيو (آئيني شڪل نه).';
@@ -898,7 +898,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get analyticsDashboardTitle => 'پروفائيل تجزيا';
 
   @override
-  String get analyticsDashboardSubtitle => 'آف لائين اسڪريننگ سيشنن جو وضاحتي خلاصو';
+  String get analyticsDashboardSubtitle => 'آف لائن اسڪريننگ سيشنن جو وضاحتي خلاصو';
 
   @override
   String get analyticsSectionOverview => 'اسڪريننگ جو مجموعي جائزو';
@@ -948,4 +948,22 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get cardProgressActiveSubtitle => 'پروفائيل خلاصو، ڊومين احاطو ۽ تقابلي جائزو';
+
+  @override
+  String selectedCountOnly(int count) {
+    return 'چونڊيل: $count';
+  }
+
+  @override
+  String selectedCountProgress(int selected, int total) {
+    return 'چونڊيل: $selected مان $total';
+  }
+
+  @override
+  String pairCardBackSemantics(int slot) {
+    return 'ڪارڊ $slot';
+  }
+
+  @override
+  String get practiceInstructionsHeading => 'هن سرگرمي جو طريقو';
 }

@@ -6,6 +6,7 @@ import '../../../app/theme.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../shared/assessment_l10n_helper.dart';
 import '../shared/assessment_models.dart';
+import '../shared/everyday_object_graphic.dart';
 
 /// Memory Activity M2: Visual Pair Association (Study board -> Flip -> Tap matching slot).
 class MemoryPairMatchView extends StatefulWidget {
@@ -171,7 +172,7 @@ class _MemoryPairMatchViewState extends State<MemoryPairMatchView> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(targetObj.icon, size: 32, color: YaadashtColors.primary),
+                    EverydayObjectGraphic(object: targetObj, size: 38),
                     const SizedBox(width: 12),
                     Flexible(
                       child: Text(
@@ -190,16 +191,19 @@ class _MemoryPairMatchViewState extends State<MemoryPairMatchView> {
               crossAxisCount: _cols,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 1.25,
+              mainAxisSpacing: 14,
+              crossAxisSpacing: 14,
+              childAspectRatio: 1.12,
               children: [
                 for (var slot = 0; slot < _totalSlots; slot++)
                   _PairSlotCard(
                     slotIndex: slot,
                     faceUp: _cardsFaceUp,
                     assignedObjectId: _slotAssignments[slot],
-                    onTap: _cardsFaceUp ? null : () => _tapSlot(slot),
+                    onTap:
+                        (_cardsFaceUp || widget.locked)
+                            ? null
+                            : () => _tapSlot(slot),
                   ),
               ],
             ),
@@ -230,50 +234,76 @@ class _PairSlotCard extends StatelessWidget {
         assignedObjectId != null
             ? EverydayObject.fromId(assignedObjectId!)
             : null;
+    final objectName =
+        obj != null ? AssessmentL10n.objectLabel(l10n, obj.id) : null;
+    final semanticLabel =
+        faceUp && objectName != null
+            ? '${l10n.pairCardBackSemantics(slotIndex + 1)}: $objectName'
+            : l10n.pairCardBackSemantics(slotIndex + 1);
 
-    return Material(
-      color:
-          faceUp
-              ? YaadashtColors.surface
-              : YaadashtColors.primaryContainer.withValues(alpha: 0.45),
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        key: ValueKey('pair_slot_$slotIndex'),
+    return Semantics(
+      button: onTap != null,
+      label: semanticLabel,
+      child: Material(
+        color:
+            faceUp
+                ? YaadashtColors.surface
+                : YaadashtColors.primaryContainer.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: faceUp ? YaadashtColors.border : YaadashtColors.primary,
-              width: 1.5,
+        child: InkWell(
+          key: ValueKey('pair_slot_$slotIndex'),
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 72, minHeight: 84),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color:
+                    faceUp ? YaadashtColors.border : YaadashtColors.primaryDark,
+                width: faceUp ? 1.5 : 1.8,
+              ),
             ),
-          ),
-          child: Center(
-            child:
-                faceUp
-                    ? (obj != null
-                        ? Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              obj.icon,
-                              size: 36,
-                              color: YaadashtColors.primary,
+            child: Center(
+              child:
+                  faceUp
+                      ? (obj != null
+                          ? Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              EverydayObjectGraphic(object: obj, size: 42),
+                              const SizedBox(height: 6),
+                              Text(
+                                objectName!,
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                            ],
+                          )
+                          : const SizedBox.shrink())
+                      : Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(
+                            Icons.help_outline_rounded,
+                            size: 30,
+                            color: YaadashtColors.primaryDark,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${slotIndex + 1}',
+                            style: Theme.of(
+                              context,
+                            ).textTheme.titleMedium?.copyWith(
+                              color: YaadashtColors.primaryDark,
+                              fontWeight: FontWeight.w700,
                             ),
-                            const SizedBox(height: 6),
-                            Text(
-                              AssessmentL10n.objectLabel(l10n, obj.id),
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                          ],
-                        )
-                        : const SizedBox.shrink())
-                    : const Icon(
-                      Icons.help_outline_rounded,
-                      size: 36,
-                      color: YaadashtColors.primary,
-                    ),
+                          ),
+                        ],
+                      ),
+            ),
           ),
         ),
       ),

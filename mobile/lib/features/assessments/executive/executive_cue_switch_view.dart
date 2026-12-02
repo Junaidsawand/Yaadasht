@@ -205,6 +205,7 @@ class _ExecutiveCueSwitchViewState extends State<ExecutiveCueSwitchView> {
               Expanded(
                 child: FilledButton(
                   key: ValueKey('cue_choice_$leftChoice'),
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 58)),
                   onPressed: widget.locked ? null : () => _choose(leftChoice),
                   child: Text(leftLabel),
                 ),
@@ -213,6 +214,13 @@ class _ExecutiveCueSwitchViewState extends State<ExecutiveCueSwitchView> {
               Expanded(
                 child: OutlinedButton(
                   key: ValueKey('cue_choice_$rightChoice'),
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(
+                      color: YaadashtColors.primaryDark,
+                      width: 1.8,
+                    ),
+                    minimumSize: const Size(0, 58),
+                  ),
                   onPressed: widget.locked ? null : () => _choose(rightChoice),
                   child: Text(rightLabel),
                 ),

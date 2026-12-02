@@ -6,6 +6,7 @@ import '../../../app/theme.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../shared/assessment_l10n_helper.dart';
 import '../shared/assessment_models.dart';
+import '../shared/everyday_object_graphic.dart';
 
 enum _RecallStage { study, retention, recall }
 
@@ -238,9 +239,9 @@ class _MemoryObjectRecallViewState extends State<MemoryObjectRecallView> {
               crossAxisCount: _gridCols > 2 ? 2 : _gridCols,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 1.35,
+              mainAxisSpacing: 14,
+              crossAxisSpacing: 14,
+              childAspectRatio: 1.15,
               children: [
                 for (final id in _optionIds)
                   _ObjectTile(
@@ -263,7 +264,16 @@ class _MemoryObjectRecallViewState extends State<MemoryObjectRecallView> {
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+          Text(
+            l10n.selectedCountProgress(_selectedIds.length, _targetIds.length),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: YaadashtColors.primaryDark,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 10),
           FilledButton.icon(
             onPressed:
                 (_selectedIds.isEmpty || widget.locked)
@@ -293,34 +303,57 @@ class _ObjectTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color:
-          selected ? YaadashtColors.primaryContainer : YaadashtColors.surface,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
+    return Semantics(
+      button: onTap != null,
+      selected: selected,
+      label: label,
+      child: Material(
+        color:
+            selected ? YaadashtColors.primaryContainer : YaadashtColors.surface,
         borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minWidth: 120, minHeight: 96),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: selected ? YaadashtColors.primary : YaadashtColors.border,
-              width: selected ? 2.4 : 1.2,
-            ),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(object.icon, size: 36, color: YaadashtColors.primary),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 120, minHeight: 100),
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: selected ? YaadashtColors.primary : YaadashtColors.border,
+                width: selected ? 2.6 : 1.4,
               ),
-            ],
+            ),
+            child: Stack(
+              children: [
+                Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      EverydayObjectGraphic(object: object, size: 44),
+                      const SizedBox(height: 6),
+                      Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
+                ),
+                if (selected)
+                  const Positioned(
+                    top: 0,
+                    right: 0,
+                    child: Icon(
+                      Icons.check_circle_rounded,
+                      size: 22,
+                      color: YaadashtColors.primaryDark,
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

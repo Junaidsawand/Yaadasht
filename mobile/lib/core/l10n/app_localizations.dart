@@ -814,7 +814,7 @@ abstract class AppLocalizations {
   /// No description provided for @activityMemoryPairInst.
   ///
   /// In en, this message translates to:
-  /// **'Remember where each object is placed on the board. When the cards turn over, tap the spot matching the asked object.'**
+  /// **'Remember where each item sits on the board. After the cards turn over, tap the spot that held the asked item.'**
   String get activityMemoryPairInst;
 
   /// No description provided for @activityAttentionScanTitle.
@@ -850,7 +850,7 @@ abstract class AppLocalizations {
   /// No description provided for @activityAttentionRuleInst.
   ///
   /// In en, this message translates to:
-  /// **'Read the rule at the top of each step. Tap Match if the numbers follow the rule, or Different if they do not.'**
+  /// **'Read the rule shown above each step. Tap \'Match\' if the display follows the rule, or \'Different\' if it does not.'**
   String get activityAttentionRuleInst;
 
   /// No description provided for @objectCup.
@@ -1354,7 +1354,7 @@ abstract class AppLocalizations {
   /// No description provided for @seqRuleFilteredAscending.
   ///
   /// In en, this message translates to:
-  /// **'Tap ONLY solid tiles from Smallest to Largest'**
+  /// **'Tap ONLY solid-border tiles from Smallest to Largest (skip dashed tiles)'**
   String get seqRuleFilteredAscending;
 
   /// No description provided for @matrixSelectPrompt.
@@ -1806,6 +1806,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile summary, domain coverage, and comparability overview'**
   String get cardProgressActiveSubtitle;
+
+  /// No description provided for @selectedCountOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {count}'**
+  String selectedCountOnly(int count);
+
+  /// No description provided for @selectedCountProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {selected} of {total}'**
+  String selectedCountProgress(int selected, int total);
+
+  /// No description provided for @pairCardBackSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Card {slot}'**
+  String pairCardBackSemantics(int slot);
+
+  /// No description provided for @practiceInstructionsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'How to do this activity'**
+  String get practiceInstructionsHeading;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

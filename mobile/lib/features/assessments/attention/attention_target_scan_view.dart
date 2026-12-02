@@ -150,7 +150,12 @@ class _AttentionTargetScanViewState extends State<AttentionTargetScanView> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(l10n.attentionTargetLabel, style: theme.textTheme.titleLarge),
+                  Flexible(
+                    child: Text(
+                      l10n.attentionTargetLabel,
+                      style: theme.textTheme.titleLarge,
+                    ),
+                  ),
                   const SizedBox(width: 14),
                   Container(
                     padding: const EdgeInsets.all(10),
@@ -201,7 +206,16 @@ class _AttentionTargetScanViewState extends State<AttentionTargetScanView> {
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+          Text(
+            l10n.selectedCountOnly(_selectedIndices.length),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: YaadashtColors.primaryDark,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 10),
           FilledButton.icon(
             onPressed:
                 (_selectedIndices.isEmpty || widget.locked) ? null : _confirm,
@@ -229,31 +243,51 @@ class _ScanCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color:
-          selected ? YaadashtColors.primaryContainer : YaadashtColors.surface,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        key: ValueKey('scan_cell_$index'),
+    return Semantics(
+      button: onTap != null,
+      selected: selected,
+      label: '${symbol.id} ${index + 1}',
+      child: Material(
+        color:
+            selected ? YaadashtColors.primaryContainer : YaadashtColors.surface,
         borderRadius: BorderRadius.circular(14),
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: selected ? YaadashtColors.primary : YaadashtColors.border,
-              width: selected ? 2.4 : 1.2,
+        child: InkWell(
+          key: ValueKey('scan_cell_$index'),
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: selected ? YaadashtColors.primaryDark : YaadashtColors.border,
+                width: selected ? 2.6 : 1.4,
+              ),
             ),
-          ),
-          child: Center(
-            child: Icon(
-              symbol.icon,
-              size: 34,
-              color:
-                  selected
-                      ? YaadashtColors.primaryDark
-                      : YaadashtColors.textPrimary,
+            child: Stack(
+              children: [
+                Center(
+                  child: Icon(
+                    symbol.icon,
+                    size: 34,
+                    color:
+                        selected
+                            ? YaadashtColors.primaryDark
+                            : YaadashtColors.textPrimary,
+                  ),
+                ),
+                if (selected)
+                  const Positioned(
+                    top: 0,
+                    right: 0,
+                    child: Icon(
+                      Icons.check_circle_rounded,
+                      size: 18,
+                      color: YaadashtColors.primaryDark,
+                    ),
+                  ),
+              ],
             ),
           ),
         ),

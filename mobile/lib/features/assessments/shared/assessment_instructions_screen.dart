@@ -9,6 +9,7 @@ import '../visuospatial/visuospatial_mental_rotation_view.dart';
 import '../visuospatial/visuospatial_trial_generator.dart';
 import 'assessment_l10n_helper.dart';
 import 'assessment_models.dart';
+import 'everyday_object_graphic.dart';
 
 /// Displays localized instructions and an ungraded practice / comprehension check.
 class AssessmentInstructionsScreen extends StatefulWidget {
@@ -114,6 +115,7 @@ class _AssessmentInstructionsScreenState
                   Expanded(
                     child: _PracticeTile(
                       icon: EverydayObject.cup.icon,
+                      object: EverydayObject.cup,
                       label: l10n.objectCup,
                       selected: _selectedId == 'cup',
                       onTap: () => setState(() => _selectedId = 'cup'),
@@ -123,6 +125,7 @@ class _AssessmentInstructionsScreenState
                   Expanded(
                     child: _PracticeTile(
                       icon: EverydayObject.key.icon,
+                      object: EverydayObject.key,
                       label: l10n.objectKey,
                       selected: _selectedId == 'key',
                       onTap: () => setState(() => _selectedId = 'key'),
@@ -157,6 +160,7 @@ class _AssessmentInstructionsScreenState
                   Expanded(
                     child: _PracticeTile(
                       icon: EverydayObject.cup.icon,
+                      object: EverydayObject.cup,
                       label: l10n.objectCup,
                       selected: false,
                       onTap: () => _submitPractice(true),
@@ -166,6 +170,7 @@ class _AssessmentInstructionsScreenState
                   Expanded(
                     child: _PracticeTile(
                       icon: EverydayObject.book.icon,
+                      object: EverydayObject.book,
                       label: l10n.objectBook,
                       selected: false,
                       onTap: () => _submitPractice(false),
@@ -676,39 +681,45 @@ class _AssessmentInstructionsScreenState
             ),
             const SizedBox(height: 12),
             if (_practicePassed)
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: YaadashtColors.primaryContainer,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.check_circle_rounded,
-                      color: YaadashtColors.primary,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        l10n.practiceCorrectFeedback,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: YaadashtColors.onPrimaryContainer,
+              Semantics(
+                liveRegion: true,
+                child: Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: YaadashtColors.primaryContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.check_circle_rounded,
+                        color: YaadashtColors.primary,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          l10n.practiceCorrectFeedback,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: YaadashtColors.onPrimaryContainer,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               )
             else ...[
               practiceBody,
               if (_showTryAgain) ...[
                 const SizedBox(height: 10),
-                Text(
-                  l10n.practiceTryAgainFeedback,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: YaadashtColors.warningText,
-                    fontWeight: FontWeight.w600,
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    l10n.practiceTryAgainFeedback,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: YaadashtColors.warningText,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -743,12 +754,25 @@ class _AssessmentInstructionsScreenState
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(18),
-                      child: Text(
-                        AssessmentL10n.activityInstructions(
-                          l10n,
-                          widget.activityCode,
-                        ),
-                        style: theme.textTheme.bodyLarge,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.practiceInstructionsHeading,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: YaadashtColors.primaryDark,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            AssessmentL10n.activityInstructions(
+                              l10n,
+                              widget.activityCode,
+                            ),
+                            style: theme.textTheme.bodyLarge,
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -793,42 +817,72 @@ class _AssessmentInstructionsScreenState
 class _PracticeTile extends StatelessWidget {
   const _PracticeTile({
     required this.icon,
+    this.object,
     required this.label,
     required this.selected,
     required this.onTap,
   });
 
   final IconData icon;
+  final EverydayObject? object;
   final String label;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color:
-          selected ? YaadashtColors.primaryContainer : YaadashtColors.surface,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: Material(
+        color:
+            selected ? YaadashtColors.primaryContainer : YaadashtColors.surface,
         borderRadius: BorderRadius.circular(14),
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 88),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: selected ? YaadashtColors.primary : YaadashtColors.border,
-              width: selected ? 2.2 : 1.2,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 92),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: selected ? YaadashtColors.primary : YaadashtColors.border,
+                width: selected ? 2.4 : 1.4,
+              ),
             ),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 34, color: YaadashtColors.primary),
-              const SizedBox(height: 6),
-              Text(label, style: Theme.of(context).textTheme.titleMedium),
-            ],
+            child: Stack(
+              children: [
+                Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (object != null)
+                        EverydayObjectGraphic(object: object!, size: 42)
+                      else
+                        Icon(icon, size: 34, color: YaadashtColors.primary),
+                      const SizedBox(height: 6),
+                      Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
+                ),
+                if (selected)
+                  const Positioned(
+                    top: 0,
+                    right: 0,
+                    child: Icon(
+                      Icons.check_circle_rounded,
+                      size: 20,
+                      color: YaadashtColors.primaryDark,
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

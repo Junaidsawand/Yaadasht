@@ -376,7 +376,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityMemoryPairDesc => 'Remember which position held each object before the cards flip.';
 
   @override
-  String get activityMemoryPairInst => 'Remember where each object is placed on the board. When the cards turn over, tap the spot matching the asked object.';
+  String get activityMemoryPairInst => 'Remember where each item sits on the board. After the cards turn over, tap the spot that held the asked item.';
 
   @override
   String get activityAttentionScanTitle => 'Selective Target Identification';
@@ -394,7 +394,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityAttentionRuleDesc => 'Decide whether each displayed number or pair matches the shown rule.';
 
   @override
-  String get activityAttentionRuleInst => 'Read the rule at the top of each step. Tap Match if the numbers follow the rule, or Different if they do not.';
+  String get activityAttentionRuleInst => 'Read the rule shown above each step. Tap \'Match\' if the display follows the rule, or \'Different\' if it does not.';
 
   @override
   String get objectCup => 'Cup';
@@ -658,7 +658,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seqRuleDescending => 'Tap from Largest to Smallest';
 
   @override
-  String get seqRuleFilteredAscending => 'Tap ONLY solid tiles from Smallest to Largest';
+  String get seqRuleFilteredAscending => 'Tap ONLY solid-border tiles from Smallest to Largest (skip dashed tiles)';
 
   @override
   String matrixSelectPrompt(int count) {
@@ -948,4 +948,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardProgressActiveSubtitle => 'Profile summary, domain coverage, and comparability overview';
+
+  @override
+  String selectedCountOnly(int count) {
+    return 'Selected: $count';
+  }
+
+  @override
+  String selectedCountProgress(int selected, int total) {
+    return 'Selected: $selected of $total';
+  }
+
+  @override
+  String pairCardBackSemantics(int slot) {
+    return 'Card $slot';
+  }
+
+  @override
+  String get practiceInstructionsHeading => 'How to do this activity';
 }

@@ -364,28 +364,28 @@ class AppLocalizationsUr extends AppLocalizations {
   String get activityMemoryRecallTitle => 'روزمرہ اشیاء کی یادداشت';
 
   @override
-  String get activityMemoryRecallDesc => 'روزمرہ اشیاء کو غور سے دیکھیں، پھر دیکھی گئی اشیاء منتخب کریں۔';
+  String get activityMemoryRecallDesc => 'روزمرہ استعمال کی اشیاء غور سے دیکھیں، پھر دیکھی گئی اشیاء منتخب کریں۔';
 
   @override
-  String get activityMemoryRecallInst => 'اسکرین پر دکھائی گئی اشیاء کو غور سے دیکھیں۔ مختصر وقفے کے بعد وہی اشیاء منتخب کریں اور تصدیق دبائیں۔';
+  String get activityMemoryRecallInst => 'اسکرین پر دکھائی جانے والی روزمرہ اشیاء کو غور سے دیکھیں۔ مختصر وقفے کے بعد وہی اشیاء منتخب کر کے \'تصدیق کریں\' دبائیں۔';
 
   @override
   String get activityMemoryPairTitle => 'بصری جوڑوں کی شناخت';
 
   @override
-  String get activityMemoryPairDesc => 'کارڈ پلٹنے سے پہلے ہر شے کی جگہ یاد رکھیں۔';
+  String get activityMemoryPairDesc => 'کارڈ چھپنے سے پہلے یاد رکھیں کہ ہر شے کس جگہ رکھی ہے۔';
 
   @override
-  String get activityMemoryPairInst => 'بورڈ پر ہر شے کی جگہ یاد رکھیں۔ کارڈ پلٹنے کے بعد پوچھی گئی شے کی جگہ پر ٹیپ کریں۔';
+  String get activityMemoryPairInst => 'بورڈ پر ہر شے کی جگہ ذہن میں رکھیں۔ کارڈ چھپنے کے بعد پوچھی گئی شے کے خانے پر ٹیپ کریں۔';
 
   @override
   String get activityAttentionScanTitle => 'مطلوبہ نشان کی شناخت';
 
   @override
-  String get activityAttentionScanDesc => 'گرڈ میں اوپر دکھائے گئے تمام مماثل نشانات تلاش کریں۔';
+  String get activityAttentionScanDesc => 'خانوں میں اوپر دکھائے گئے تمام مماثل نشانات تلاش کریں۔';
 
   @override
-  String get activityAttentionScanInst => 'اوپر دکھایا گیا ہدف دیکھیں۔ گرڈ میں ہر مماثل نشان پر ٹیپ کریں اور تصدیق دبائیں۔';
+  String get activityAttentionScanInst => 'اوپر دکھایا گیا ہدف دیکھیں۔ نیچے خانوں میں ہر ملتا ہوا نشان چنیں اور \'تصدیق کریں\' دبائیں۔';
 
   @override
   String get activityAttentionRuleTitle => 'اصول پر مبنی عدد و علامت جانچ';
@@ -394,7 +394,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get activityAttentionRuleDesc => 'فیصلہ کریں کہ دکھایا گیا عدد یا جوڑا دیے گئے اصول کے مطابق ہے یا نہیں۔';
 
   @override
-  String get activityAttentionRuleInst => 'ہر مرحلے کے اوپر دیا گیا اصول پڑھیں۔ اصول پورا ہو تو \'درست\' ورنہ \'مختلف\' دبائیں۔';
+  String get activityAttentionRuleInst => 'ہر مرحلے کے اوپر لکھا اصول پڑھیں۔ اگر عدد اصول کے مطابق ہو تو \'درست\' ورنہ \'مختلف\' دبائیں۔';
 
   @override
   String get objectCup => 'پیالی';
@@ -430,16 +430,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get practiceMemoryPairPrompt => 'مشق: یاد رکھیں کہ پیالی کس کارڈ میں ہے، پھر اس کی جگہ پر ٹیپ کریں۔';
 
   @override
-  String get practiceAttentionScanPrompt => 'مشق: نیچے ستارے کے نشان پر ٹیپ کریں، پھر تصدیق دبائیں۔';
+  String get practiceAttentionScanPrompt => 'مشق: نیچے ستارے کے نشان پر ٹیپ کریں، پھر \'تصدیق کریں\' دبائیں۔';
 
   @override
   String get practiceAttentionRuleTitle => 'اصول سمجھنے کی جانچ';
 
   @override
-  String get practiceAttentionRulePrompt1 => 'جانچ ۱ از ۲ — اصول: اگر عدد 5 ہو تو \'درست\' دبائیں۔';
+  String get practiceAttentionRulePrompt1 => 'جانچ 1 از 2 — اصول: اگر عدد 5 ہو تو \'درست\' دبائیں۔';
 
   @override
-  String get practiceAttentionRulePrompt2 => 'جانچ ۲ از ۲ — اصول: اگر دونوں اعداد یکساں ہوں تو \'درست\' دبائیں۔';
+  String get practiceAttentionRulePrompt2 => 'جانچ 2 از 2 — اصول: اگر دونوں اعداد ایک جیسے ہوں تو \'درست\' دبائیں۔';
 
   @override
   String get practiceCorrectFeedback => 'شاباش! اب آپ سرگرمی شروع کر سکتے ہیں۔';
@@ -505,7 +505,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get ruleIdenticalPair => 'اصول: اگر دونوں اعداد ایک جیسے ہوں تو \'درست\' دبائیں';
 
   @override
-  String get ruleAscendingPlusOne => 'اصول: اگر دوسرا عدد پہلے سے ۱ زیادہ ہو (مثلاً 3 → 4) تو \'درست\' دبائیں';
+  String get ruleAscendingPlusOne => 'اصول: اگر دوسرا عدد پہلے سے 1 زیادہ ہو (مثلاً 3 → 4) تو \'درست\' دبائیں';
 
   @override
   String get confirmAction => 'تصدیق کریں';
@@ -608,25 +608,25 @@ class AppLocalizationsUr extends AppLocalizations {
   String get activityExecSeqDesc => 'نقاط اور اعداد والے خانوں کو بڑھتی، گھٹتی یا منتخب ترتیب میں ٹیپ کریں۔';
 
   @override
-  String get activityExecSeqInst => 'اوپر دیے گئے اصول کے مطابق خانوں کو صحیح ترتیب میں ٹیپ کریں۔ ہر خانے پر نقاط اور عدد دونوں موجود ہیں۔ ٹیپ کرنے سے پہلے ترتیب سوچ لیں۔';
+  String get activityExecSeqInst => 'اوپر دیے گئے اصول کے مطابق خانوں کو صحیح ترتیب میں ٹیپ کریں۔ ہر خانے میں عدد اور نقاط دونوں ہیں۔ ٹیپ کرنے سے پہلے ترتیب سوچ لیں۔';
 
   @override
   String get activityVisMatrixTitle => 'گرڈ پیٹرن یادداشت';
 
   @override
-  String get activityVisMatrixDesc => 'گرڈ میں روشن ہونے والے خانے یاد رکھیں اور وہی پیٹرن منتخب کریں۔';
+  String get activityVisMatrixDesc => 'روشن ہونے والے خانوں کا نقش یاد رکھیں اور پھر وہی خانے منتخب کریں۔';
 
   @override
-  String get activityVisMatrixInst => 'گرڈ میں روشن ہونے والے خانوں کو غور سے دیکھیں۔ غائب ہونے کے بعد وہی خانے منتخب کریں اور تصدیق دبائیں۔';
+  String get activityVisMatrixInst => 'خانوں کے جس نقش کو روشن کیا جائے اسے غور سے دیکھیں۔ چھپنے کے بعد وہی خانے منتخب کر کے \'تصدیق کریں\' دبائیں۔';
 
   @override
   String get activityVisRotateTitle => '۲ڈی شکل موڑ اور شناخت';
 
   @override
-  String get activityVisRotateDesc => 'الٹی آئینہ تصویر کے بغیر اوپر والی شکل کی گھمائی ہوئی مماثل شکل چنیں۔';
+  String get activityVisRotateDesc => 'الٹی آئینہ تصویر کو چھوڑ کر اوپر والی شکل کی گھومی ہوئی درست تصویر چنیں۔';
 
   @override
-  String get activityVisRotateInst => 'اوپر دی گئی شکل دیکھیں۔ نیچے دی گئی شکلوں میں سے وہ شکل منتخب کریں جو گھمانے سے اس سے ملتی ہو—الٹی آئینہ شکل منتخب نہ کریں۔';
+  String get activityVisRotateInst => 'اوپر دی گئی شکل دیکھیں۔ نیچے دی گئی شکلوں میں سے وہ شکل چنیں جو گھمانے سے اوپر والی شکل جیسی ہو—آئینے جیسی الٹی شکل ہرگز نہ چنیں۔';
 
   @override
   String cueRuleLabel(String rule) {
@@ -658,7 +658,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get seqRuleDescending => 'بڑے سے چھوٹے کی طرف ٹیپ کریں';
 
   @override
-  String get seqRuleFilteredAscending => 'صرف ٹھوس بارڈر والے خانے چھوٹے سے بڑے کی طرف ٹیپ کریں';
+  String get seqRuleFilteredAscending => 'صرف مکمل سیدھی لکیر والے خانے چھوٹے سے بڑے کی ترتیب میں ٹیپ کریں';
 
   @override
   String matrixSelectPrompt(int count) {
@@ -669,10 +669,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get rotationQuestionPrompt => 'کون سی گھمائی ہوئی شکل اوپر والی شکل سے ملتی ہے؟';
 
   @override
-  String get practiceExecSwitchPrompt1 => 'جانچ ۱ از ۲ — اصول: شکل۔ \'گول\' پر ٹیپ کریں۔';
+  String get practiceExecSwitchPrompt1 => 'جانچ 1 از 2 — اصول: شکل۔ \'گول\' پر ٹیپ کریں۔';
 
   @override
-  String get practiceExecSwitchPrompt2 => 'جانچ ۲ از ۲ — اصول: سائز۔ \'چھوٹا\' پر ٹیپ کریں۔';
+  String get practiceExecSwitchPrompt2 => 'جانچ 2 از 2 — اصول: سائز۔ \'چھوٹا\' پر ٹیپ کریں۔';
 
   @override
   String get practiceExecSwitchHint => 'مدد: اوپر دیے گئے فعال اصول کے مطابق نمایاں کردہ بٹن دیکھیں۔';
@@ -681,7 +681,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get practiceExecSeqPrompt => 'مشق: پہلے 1، پھر 2، پھر 3 بڑھتی ترتیب میں ٹیپ کریں۔';
 
   @override
-  String get practiceVisMatrixPrompt => 'مشق: روشن ۲ خانے یاد رکھیں، پھر انہیں منتخب کر کے تصدیق دبائیں۔';
+  String get practiceVisMatrixPrompt => 'مشق: روشن 2 خانے یاد رکھیں، پھر انہیں منتخب کر کے \'تصدیق کریں\' دبائیں۔';
 
   @override
   String get practiceVisRotatePrompt => 'مشق: نیچے اوپر والی L-شکل کی گھمائی ہوئی مماثل شکل چنیں (آئینہ شکل نہیں)۔';
@@ -948,4 +948,22 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get cardProgressActiveSubtitle => 'پروفائل خلاصہ، ڈومین احاطہ اور تقابلی جائزہ';
+
+  @override
+  String selectedCountOnly(int count) {
+    return 'منتخب کردہ: $count';
+  }
+
+  @override
+  String selectedCountProgress(int selected, int total) {
+    return 'منتخب کردہ: $selected از $total';
+  }
+
+  @override
+  String pairCardBackSemantics(int slot) {
+    return 'کارڈ $slot';
+  }
+
+  @override
+  String get practiceInstructionsHeading => 'اس سرگرمی کا طریقہ';
 }

@@ -244,7 +244,19 @@ class _VisuospatialPatternMatrixViewState
             ),
           ),
           if (!isStudy) ...[
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
+            Text(
+              l10n.selectedCountProgress(
+                _selectedCells.length,
+                _targetCells.length,
+              ),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: YaadashtColors.primaryDark,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 10),
             FilledButton.icon(
               onPressed:
                   (_selectedCells.isEmpty || widget.locked) ? null : _confirm,
@@ -267,33 +279,38 @@ class _MatrixCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: active ? YaadashtColors.primary : YaadashtColors.surface,
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        key: ValueKey('matrix_cell_$index'),
+    return Semantics(
+      button: onTap != null,
+      selected: active,
+      label: '${index + 1}',
+      child: Material(
+        color: active ? YaadashtColors.primary : YaadashtColors.surface,
         borderRadius: BorderRadius.circular(12),
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color:
-                  active ? YaadashtColors.primaryDark : YaadashtColors.border,
-              width: active ? 2.0 : 1.4,
+        child: InkWell(
+          key: ValueKey('matrix_cell_$index'),
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color:
+                    active ? YaadashtColors.primaryDark : YaadashtColors.border,
+                width: active ? 2.4 : 1.5,
+              ),
             ),
+            child:
+                active
+                    ? const Center(
+                      child: Icon(
+                        Icons.diamond_rounded,
+                        color: Colors.white,
+                        size: 26,
+                      ),
+                    )
+                    : null,
           ),
-          child:
-              active
-                  ? const Center(
-                    child: Icon(
-                      Icons.diamond_rounded,
-                      color: Colors.white,
-                      size: 26,
-                    ),
-                  )
-                  : null,
         ),
       ),
     );
